@@ -621,6 +621,34 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .chip .thumb{color:inherit}
 @media (max-width:620px){ .lupe{width:110px;height:110px} .stmt b{font-size:21px} }
 
+/* ================= Geometrie 2: Parallele, Winkel, Kreis ================= */
+.tag.heftauf i{background:var(--fall)}
+.bigseg{display:flex;width:100%;margin:6px 0 4px}
+.bigseg button{flex:1 1 220px;min-height:54px;font-size:18px;padding:6px 14px}
+.gd.rA .rowB,.gd.rB .rowA{opacity:.14;transition:opacity .3s}
+.gd.rA .rowA text{fill:#0E5A9C}
+.gd.rB .rowB text{fill:#B3261E}
+.zk{cursor:grab;touch-action:none}
+.zk.drag{cursor:grabbing}
+.papertag{display:flex;align-items:center;gap:10px;padding:10px 14px;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(43,108,176,.13) 23px 24px),#FDFDF8;color:#1D2B45;font:500 16px var(--ff);border-bottom:2px solid var(--line-2)}
+.papertag b{font-size:18px}
+.papertag span:first-child{font-size:22px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.artgrid>div{background:var(--panel-2);border-radius:14px;padding:8px 10px;text-align:center;border:2px solid transparent}
+.artgrid svg{width:100%;height:auto;max-width:150px;display:block;margin:0 auto}
+.artgrid b{display:block;font:600 17px var(--ff)}
+.artgrid span{font-size:14.5px;color:var(--ink-2)}
+.wbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}
+.wbtns .btn{justify-content:center}
+.big-val{font:700 34px var(--ff);font-variant-numeric:tabular-nums}
+.duel{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px;border-top:2px solid var(--line-2)}
+.duel>div{flex:1 1 150px;border-radius:14px;padding:8px 12px;background:var(--panel-2);border:3px solid transparent;font:600 17px var(--ff)}
+.duel>div.on{border-color:currentColor}
+.duel b{display:block;font-size:26px}
+.rdtab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+@media (max-width:620px){ .wbtns{grid-template-columns:repeat(2,1fr)} }
+.stage .bigseg button{flex-basis:150px}
+
 /* ===== Jahres-Navigation ===== */
 .rail details.chap{margin:10px 0 4px;border-radius:14px}
 .rail details.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr 16px;gap:8px;align-items:center;padding:9px 8px;border-radius:12px;font:600 15.5px/1.25 var(--ff);color:var(--ink);background:var(--panel-2)}
@@ -635,6 +663,79 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .sublead{font:500 18px/1.45 var(--ff);color:var(--ink-2);margin:14px 0 4px}
 .xref{margin:14px 0;padding:12px 16px;border-radius:14px;border:2px dashed var(--line);font-size:17px;color:var(--ink-2)}
 .xref a{color:var(--ray);font-weight:600}
+/* ===== Sprachhilfe ===== */
+body.tts .say,body.tts .merk .f,body.tts .merk .n,body.tts .lead,body.tts .tafel .q,body.tts .page>h1,body.tts .block>h3,body.tts .hz,body.tts .stmt,body.tts .prose p,body.tts .tips li{cursor:pointer}
+body.tts .lead,body.tts .say,body.tts .merk .f{box-shadow:inset 3px 0 0 var(--owl)}
+.speaking{outline:3px solid var(--owl)!important;outline-offset:3px;border-radius:10px}
+#ttsBtn svg,.spk{width:20px;height:20px;flex:none;vertical-align:-4px}
+#ttsBtn[aria-pressed="true"]{background:var(--owl);color:#fff;border-color:var(--owl)}
+.a-der{--ac:#2B6CB0} .a-die{--ac:#C8392B} .a-das{--ac:#1F8A5B} .a-x{--ac:var(--ink-3)}
+b.a-der,.wsp-legend .a-der{color:#2B6CB0} b.a-die{color:#C8392B} b.a-das{color:#1F8A5B}
+.wsp-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.wsp-legend span{padding:4px 16px;border-radius:999px;color:#fff!important;font:600 18px var(--ff);background:var(--ac)}
+.wsp-legend small{font-size:15px;color:var(--ink-2)}
+.wsp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.wsp-grid.v{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.wsp-c{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 12px;border-radius:14px;border:2px solid var(--line);border-left:8px solid var(--ac);background:var(--panel);font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s}
+.wsp-c:active{transform:scale(.98)}
+.wsp-pic{color:var(--ac);width:66px;height:38px;display:block}
+.wsp-pic svg{width:100%;height:100%;display:block}
+.wsp-w{font:600 22px/1.2 var(--ff)} .wsp-w i{font-style:normal;color:var(--ac)}
+.wsp-pl{font-size:15px;color:var(--ink-2)} .wsp-s{font-size:15.5px;line-height:1.35;color:var(--ink-2)}
+.wsp-h{margin:20px 0 8px;font:600 20px var(--ff)}
+.wsp-satz{display:grid;gap:8px}
+.wsp-sr{text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel-2);font:500 19px/1.35 var(--ff);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}
+.wsp-sr .spk{color:var(--owl)}
+.wsp-game{padding:14px;text-align:center}
+.wsp-q{font:600 30px var(--ff);display:flex;align-items:center;gap:14px;justify-content:center;padding:8px 0 14px}
+.wsp-q .wsp-pic{color:var(--ink-2)}
+.wsp-btns{display:flex;gap:12px;justify-content:center}
+.wsp-btns .btn{min-width:96px;justify-content:center;font-size:22px;color:#fff;background:var(--ac);border-color:var(--ac)}
+.wsp-btns .btn:disabled{opacity:.45}
+.wsp-cnt{font-size:15px;color:var(--ink-2);margin-top:6px}
+.wsp-game .fb{min-height:1.6em;margin-top:10px}
+.btn svg.spk,.wsp-sr svg.spk,#ttsBtn svg.spk{width:22px!important;height:22px!important;max-width:none;display:inline-block}
+/* ================= Dezimalzahlen ================= */
+.dzwrap{background:#FDFDF8;line-height:0;border-bottom:2px solid var(--line-2)}
+.dzsvg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.bigno{font:700 40px/1 var(--ff);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.spkb{min-width:46px;justify-content:center}
+.pvt{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;justify-content:center}
+.pvt .pc{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:74px;padding:6px 8px 8px;border-radius:12px;background:var(--panel-2);border-top:5px solid var(--c)}
+.pvt .pc i{font:600 13.5px var(--ff);font-style:normal;color:var(--c)}
+.pvt .pc b{font:700 34px/1 var(--ff);color:var(--ink)}
+.pvt .pm{display:flex;gap:4px}
+.pvt .pm .btn{min-width:38px;min-height:38px;padding:0;justify-content:center;font-size:22px}
+.pvt .pcomma{font:700 40px/1 var(--ff);align-self:center;padding:0 2px}
+.pvt.mini .pc{min-width:58px;padding:4px 6px}
+.pvt.mini .pc b{font-size:24px}
+.pvt.mini .pc i{font-size:11.5px}
+.pvt.mini .pcomma{font-size:28px}
+.dzctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.dzctx>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.dzctx i{font:600 14px var(--ff);font-style:normal;color:var(--ink-3);text-transform:none}
+.dzctx b{font:700 28px var(--ff)}
+.dzctx span{font-size:15.5px;color:var(--ink-2);line-height:1.4}
+.dzq,.cmpq{font:500 22px var(--ff);text-align:center}
+.cmpq{display:flex;justify-content:center;align-items:center;gap:22px;font:700 44px var(--ff)}
+.cmpq .slot{min-width:64px;height:64px;border-radius:14px;border:3px dashed var(--line);display:grid;place-items:center;color:var(--ink-3)}
+.cmpq .slot.ok{border:3px solid var(--ok);color:var(--ok)} .cmpq .slot.no{border:3px solid var(--fall);color:var(--fall)}
+.wbtns .btn.big{font-size:30px;min-height:60px}
+.cmpv{padding:6px 14px;border-top:2px solid var(--line-2)}
+.cmpr{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:6px 0;font:600 26px var(--ff)}
+.ali{font-variant-numeric:tabular-nums;letter-spacing:1px} .ali .gz{color:var(--ink-3)}
+svg.hq{width:170px!important;height:auto!important;display:block;flex:none}
+.ordd{justify-content:center;min-height:52px;margin-top:10px;align-items:center}
+.ordd .lt{font:700 24px var(--ff);color:var(--ink-3)}
+.pairwrap{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;padding:14px;align-items:center}
+.pairs{display:flex;flex-direction:column;gap:8px}
+.pairs .chip{justify-content:center;min-height:56px}
+.dzhq{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:150px;text-align:center}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:700;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.rdq{display:flex;justify-content:center;font:700 48px/1.1 var(--ff);letter-spacing:2px}
+.rdq .keep{color:var(--ink)} .rdq .dec{color:#C8392B;text-decoration:underline;text-underline-offset:6px} .rdq .rest{color:var(--ink-3)}
+@media (max-width:620px){ .pairwrap{grid-template-columns:1fr 1fr} .dzhq{grid-column:1/-1;order:3} .cmpq{font-size:34px;gap:12px} .pvt .pc{min-width:56px} }
 
 </style>
 </head>
@@ -642,7 +743,7 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 <nav class="rail" aria-label="Stationen">
   <a class="brand" href="#nz-s1"><span id="brandHop"></span><span><b>Mathematik 1. Klasse</b><span>OpenMath · AHS · BG/BRG Knittelfeld</span></span></a>
   <div id="railParts"></div>
-  <div class="theme-t"><button class="btn ghost small" id="themeBtn" type="button">Hell / Dunkel</button><br><button class="btn small fs-btn" id="fsOn" type="button">&#x26F6; Vollbild (iPad)</button></div>
+  <div class="theme-t"><button class="btn ghost small" id="themeBtn" type="button">Hell / Dunkel</button><br><button class="btn ghost small" id="ttsBtn" type="button" aria-pressed="false">Vorlesen</button><br><button class="btn small fs-btn" id="fsOn" type="button">&#x26F6; Vollbild (iPad)</button></div>
 </nav>
 <div class="scrim" id="scrim"></div>
 <div class="fsbar" role="toolbar" aria-label="Vollbild-Steuerung">
@@ -657,6 +758,89 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 </main>
 <script>
 window.OM={pages:[]};
+</script>
+<script>
+/* ================================================================
+   SPRACHHILFE (DaZ): Vorlesen, Wortspeicher, Artikel-Spiel
+   ================================================================ */
+(function(){
+"use strict";
+var D=window.OMdaz={}, synth=window.speechSynthesis||null, voice=null, on=false;
+function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function pickVoice(){ if(!synth) return; var vs=synth.getVoices()||[];
+  voice=vs.filter(function(v){ return /de[-_]AT/i.test(v.lang); })[0]||vs.filter(function(v){ return /^de/i.test(v.lang)&&/Anna|Helena|Petra|Google/i.test(v.name); })[0]||vs.filter(function(v){ return /^de/i.test(v.lang); })[0]||null; }
+if(synth){ pickVoice(); try{ synth.addEventListener("voiceschanged",pickVoice); }catch(e){} }
+var GR={"α":"Alpha","β":"Beta","γ":"Gamma","δ":"Delta","ε":"Epsilon"};
+function clean(t){ return String(t||"")
+  .replace(/[αβγδε]/g,function(c){ return " "+GR[c]+" "; })
+  .replace(/∥/g," ist parallel zu ").replace(/∦/g," ist nicht parallel zu ").replace(/⊥/g," steht normal auf ")
+  .replace(/∉/g," liegt nicht auf ").replace(/∈/g," liegt auf ").replace(/∩/g," geschnitten mit ")
+  .replace(/(\d)\s?°/g,"$1 Grad").replace(/·/g," mal ").replace(/−/g," minus ").replace(/→/g," ")
+  .replace(/\b(\d+),(\d+)\b/g,function(m,a,b){ return a+" Komma "+b.split("").join(" "); })
+  .replace(/\s+/g," ").trim(); }
+D.clean=clean;
+D.can=!!synth;
+D.speak=function(t,elx){ if(!synth) return false; try{ synth.cancel(); var u=new SpeechSynthesisUtterance(clean(t)); u.lang=voice?voice.lang:"de-DE"; if(voice) u.voice=voice; u.rate=.86; u.pitch=1;
+    if(elx){ elx.classList.add("speaking"); u.onend=u.onerror=function(){ elx.classList.remove("speaking"); }; }
+    synth.speak(u); return true; }catch(e){ return false; } };
+/* Vorlese-Modus: Tippen auf einen Text liest ihn vor */
+var SEL=".say,.merk .t,.merk .f,.merk .n,.lead,.tafel .q,.tafel .a,.page>h1,.block>h3,.hz,.stmt,.prose p,.panel h4,.tips li,.fb";
+D.setOn=function(v){ on=!!v; document.body.classList.toggle("tts",on); try{ localStorage.setItem("om-1kl-tts",on?"1":"0"); }catch(e){} if(!on&&synth) synth.cancel(); return on; };
+D.isOn=function(){ return on; };
+document.addEventListener("click",function(e){ if(!on) return; var t=e.target; if(t.closest("button,input,a,select,.hdl,.gd,.zk,svg.sheet")) return;
+  var b=t.closest(SEL); if(!b) return; D.speak(b.innerText,b); },true);
+
+/* Wortspeicher: Karten mit Artikelfarbe, Mehrzahl, Bild, Beispielsatz */
+var SPK="<svg class='spk' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 9h4l5-4v14l-5-4H4z' fill='currentColor'/><path d='M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>"; D.SPK=SPK;
+D.wortspeicher=function(cfg){ var wrap=el("div","wsp");
+  var lg=el("div","wsp-legend","<span class='a-der'>der</span><span class='a-die'>die</span><span class='a-das'>das</span><small>Tipp auf eine Karte: Du hörst das Wort und einen Beispielsatz.</small>"); wrap.appendChild(lg);
+  var grid=el("div","wsp-grid"); wrap.appendChild(grid);
+  cfg.words.forEach(function(w){ var c=el("button","wsp-c a-"+(w.a||"x")); c.type="button";
+    c.innerHTML=(w.pic?"<span class='wsp-pic'>"+w.pic+"</span>":"")+"<span class='wsp-w'>"+(w.a?"<i>"+w.a+"</i> ":"")+w.w+"</span>"+(w.pl?"<span class='wsp-pl'>"+w.pl+"</span>":"")+(w.s?"<span class='wsp-s'>"+w.s+"</span>":"");
+    c.onclick=function(){ D.speak((w.a?w.a+" ":"")+w.w+(w.pl?". Mehrzahl: "+w.pl:"")+". "+(w.s||"").replace(/<[^>]+>/g,""),c); };
+    grid.appendChild(c); });
+  if(cfg.verbs&&cfg.verbs.length){ wrap.appendChild(el("h4","wsp-h","Das tust du")); var vg=el("div","wsp-grid v");
+    cfg.verbs.forEach(function(v){ var c=el("button","wsp-c a-x"); c.type="button"; c.innerHTML="<span class='wsp-w'>"+v.w+"</span><span class='wsp-s'>"+v.s+"</span>"; c.onclick=function(){ D.speak(v.w+". "+v.s.replace(/<[^>]+>/g,""),c); }; vg.appendChild(c); });
+    wrap.appendChild(vg); }
+  if(cfg.satz&&cfg.satz.length){ wrap.appendChild(el("h4","wsp-h","So sagst du es")); var sl=el("div","wsp-satz");
+    cfg.satz.forEach(function(s){ var r=el("button","wsp-sr"); r.type="button"; r.innerHTML=SPK+s; r.onclick=function(){ D.speak(r.innerText,r); }; sl.appendChild(r); });
+    wrap.appendChild(sl); }
+  return wrap; };
+/* Artikel-Spiel */
+D.artikelSpiel=function(words){ var pool=words.filter(function(w){ return w.a; }), box=el("div","wsp-game"), q=el("div","wsp-q"), bt=el("div","wsp-btns"), fb=el("div","fb"), cnt=el("div","wsp-cnt"), cur=null, n=0, good=0;
+  ["der","die","das"].forEach(function(a){ var b=el("button","btn a-"+a,a); b.type="button"; b.onclick=function(){ if(!cur||b.disabled) return; var ok=a===cur.a; n++; if(ok) good++;
+      [].forEach.call(bt.children,function(x){ x.disabled=true; }); fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=(ok?"&#10003; ":"")+"<b class='a-"+cur.a+"'>"+cur.a+" "+cur.w+"</b>"+(cur.pl?", Mehrzahl: "+cur.pl:"");
+      D.speak(cur.a+" "+cur.w); cnt.textContent=good+" von "+n+" richtig"; setTimeout(next,1500); }; bt.appendChild(b); });
+  function next(){ cur=pool[Math.floor(Math.random()*pool.length)]; q.innerHTML=(cur.pic?"<span class='wsp-pic'>"+cur.pic+"</span>":"")+"<b>… "+cur.w+"</b>"; fb.textContent=""; fb.className="fb"; [].forEach.call(bt.children,function(x){ x.disabled=false; }); }
+  box.appendChild(q); box.appendChild(bt); box.appendChild(fb); box.appendChild(cnt); next(); return box; };
+/* kleine Bilder (SVG) */
+function sv(inner,vb){ return "<svg viewBox='"+(vb||"0 0 60 34")+"' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>"+inner+"</g></svg>"; }
+D.pic={
+  punkt:sv("<path d='M25 12l10 10M35 12L25 22'/>"),
+  strecke:sv("<path d='M8 17h44M8 11v12M52 11v12'/>"),
+  strahl:sv("<path d='M8 17h44M8 11v12M46 12l6 5-6 5'/>"),
+  gerade:sv("<path d='M3 17h54'/>"),
+  normal:sv("<path d='M6 26h48M30 4v22M30 19a7 7 0 0 0 7 7'/><circle cx='33' cy='23' r='1' fill='currentColor'/>"),
+  parallel:sv("<path d='M4 10h52M4 24h52'/>"),
+  winkel:sv("<path d='M10 28h44M10 28L42 6M24 28a14 14 0 0 0-2.5-8'/>"),
+  scheitel:sv("<path d='M10 28h44M10 28L42 6'/><circle cx='10' cy='28' r='3' fill='currentColor'/>"),
+  schenkel:sv("<path d='M10 28h44' opacity='.35'/><path d='M10 28L42 6' stroke-width='3'/>"),
+  kreis:sv("<circle cx='30' cy='17' r='13'/>"),
+  mittelpunkt:sv("<circle cx='30' cy='17' r='13' opacity='.35'/><path d='M27 14l6 6M33 14l-6 6'/>"),
+  radius:sv("<circle cx='30' cy='17' r='13' opacity='.35'/><path d='M30 17l12-6'/>"),
+  durchmesser:sv("<circle cx='30' cy='17' r='13' opacity='.35'/><path d='M17 17h26'/>"),
+  sehne:sv("<circle cx='30' cy='17' r='13' opacity='.35'/><path d='M19 10l22 3'/>"),
+  tangente:sv("<circle cx='30' cy='19' r='11' opacity='.35'/><path d='M8 8h44'/>"),
+  geodreieck:sv("<path d='M6 28h48L30 4z'/><path d='M30 28v-6M22 28a8 8 0 0 1 16 0'/>"),
+  zirkel:sv("<path d='M30 4v4M30 8L18 30M30 8l12 22'/><circle cx='30' cy='8' r='2.5'/>"),
+  komma:sv("<text x='30' y='25' font-size='20' text-anchor='middle' fill='currentColor' stroke='none' font-family='sans-serif'>3,5</text>"),
+  zehntel:sv("<rect x='6' y='12' width='48' height='10'/><path d='M10.8 12v10M15.6 12v10M20.4 12v10M25.2 12v10M30 12v10M34.8 12v10M39.6 12v10M44.4 12v10M49.2 12v10'/><rect x='6' y='12' width='4.8' height='10' fill='currentColor'/>"),
+  hundertstel:sv("<rect x='15' y='2' width='30' height='30' opacity='.35'/><rect x='15' y='2' width='3' height='3' fill='currentColor'/>"),
+  tafel:sv("<rect x='4' y='6' width='52' height='22'/><path d='M4 14h52M17 6v22M30 6v22M43 6v22'/><circle cx='30' cy='24' r='1.6' fill='currentColor'/>"),
+  zahlenstrahl:sv("<path d='M4 20h52M8 15v10M30 15v10M52 15v10'/>"),
+  runden:sv("<path d='M8 22h44M8 18v8M52 18v8'/><path d='M22 22c0-10 22-14 28-4' /><path d='M46 14l4 4-5 2'/>")
+};
+})();
 </script>
 <script>
 (function(){
@@ -5198,6 +5382,694 @@ function heft(title,items){ var paper=h("div",{class:"heft"}), rows=[], k=0, ste
   upd(); return wrap; }
 
 /* ================================================================
+   KAPITEL E: DEZIMALZAHLEN
+   Intern rechnen wir in Tausendsteln (ganze Zahlen), damit nichts ungenau wird.
+   ================================================================ */
+function dz(t,p){ var neg=t<0; t=Math.abs(Math.round(t)); var E=Math.floor(t/1000), r=String(t%1000); while(r.length<3) r="0"+r;
+  if(p==null){ r=r.replace(/0+$/,""); } else r=r.slice(0,p);
+  return (neg?"−":"")+fmt(E)+(r.length?","+r:""); }
+function rdz(s){ s=String(s||"").trim().replace(/\s/g,"").replace(".",","); if(!/^\d+(,\d{1,3})?$/.test(s)) return NaN; var a=s.split(","), f=(a[1]||"")+"000"; return +a[0]*1000+ +f.slice(0,3); }
+function digs(t){ t=Math.round(t); return {Z:Math.floor(t/10000)%10,E:Math.floor(t/1000)%10,z:Math.floor(t/100)%10,h:Math.floor(t/10)%10,t:t%10}; }
+function spk(get){ if(!window.OMdaz||!OMdaz.can) return null; var b=h("button",{class:"btn small ghost spkb",type:"button","aria-label":"Vorlesen",html:OMdaz.SPK});
+  b.onclick=function(){ OMdaz.speak(typeof get==="function"?get():get,b); }; return b; }
+function lies(t){ var s=dz(t); var a=s.split(","); return a[0]+(a[1]?" Komma "+a[1].split("").join(" "):""); }
+function dzWords(t){ var d=digs(t), out=[];
+  if(d.Z||d.E) out.push((d.Z*10+d.E)+" Einer"); if(d.z) out.push(d.z+" Zehntel"); if(d.h) out.push(d.h+" Hundertstel"); if(d.t) out.push(d.t+" Tausendstel");
+  return out.length?out.join(", "):"null"; }
+function frac(a,b){ return "<span class='fr'><span>"+a+"</span><span>"+b+"</span></span>"; }
+function dzSvg(w,hh){ var s=svgEl(w,hh); s.setAttribute("class","dzsvg"); return s; }
+function svgPt(svg,e){ var m=svg.getScreenCTM(), p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(m.inverse()); }
+var DZC={E:"#2B6CB0",z:"#1F8A5B",h:"#B45F22",t:"#7C5DC8",Z:"#3A4150"};
+
+/* ---------------- Wortspeicher ---------------- */
+if(window.OMdaz) page({id:"d0", part:20, short:"Wörter für Dezimalzahlen", title:"Wörter für Dezimalzahlen",
+ lead:"Diese Wörter brauchst du im Kapitel. <b class='a-der'>der</b>, <b class='a-die'>die</b>, <b class='a-das'>das</b>: Die Farbe zeigt den Artikel. Tipp auf eine Karte und hör zu.",
+ build:function(root){ var Z=OMdaz, p=Z.pic;
+  var W=[{a:"die",w:"Dezimalzahl",pl:"die Dezimalzahlen",pic:p.komma,s:"3,5 ist eine Dezimalzahl."},
+   {a:"das",w:"Komma",pl:"die Kommas",pic:p.komma,s:"Das Komma trennt die Ganzen von den Teilen."},
+   {a:"der",w:"Einer",pl:"die Einer",s:"Vor dem Komma stehen die Einer."},
+   {a:"das",w:"Zehntel",pl:"die Zehntel",pic:p.zehntel,s:"Zehn Zehntel sind ein Ganzes."},
+   {a:"das",w:"Hundertstel",pl:"die Hundertstel",pic:p.hundertstel,s:"Ein Cent ist ein Hundertstel Euro."},
+   {a:"das",w:"Tausendstel",pl:"die Tausendstel",s:"Ein Millimeter ist ein Tausendstel Meter."},
+   {a:"die",w:"Stelle",pl:"die Stellen",s:"Die 4 steht an der Zehntelstelle."},
+   {a:"die",w:"Ziffer",pl:"die Ziffern",s:"3,25 hat drei Ziffern."},
+   {a:"die",w:"Stellenwerttafel",pl:"die Stellenwerttafeln",pic:p.tafel,s:"Ich schreibe die Zahl in die Stellenwerttafel."},
+   {a:"der",w:"Zahlenstrahl",pl:"die Zahlenstrahlen",pic:p.zahlenstrahl,s:"Ich trage 0,7 am Zahlenstrahl ein."}];
+  var V=[{w:"vergleichen",s:"Ich vergleiche 0,5 und 0,45."},{w:"ordnen",s:"Ich ordne die Zahlen der Größe nach."},{w:"runden",s:"Ich runde 2,46 auf Zehntel."},
+   {w:"ablesen",s:"Ich lese die Zahl am Zahlenstrahl ab."},{w:"anhängen",s:"Ich hänge eine Null an: 0,5 = 0,50."}];
+  var SZ=["3,25 liest man: drei Komma zwei fünf.","0,5 ist größer als 0,45.","0,3 ist kleiner als 0,31.","Die Ziffer 7 steht an der Hundertstelstelle.","2,46 ist gerundet auf Zehntel 2,5.","0,7 sind sieben Zehntel."];
+  root.append(block(null,"Wortspeicher",Z.wortspeicher({words:W,verbs:V,satz:SZ})));
+  root.append(block("spiel","der, die oder das?",stage(Z.artikelSpiel(W))));
+  root.append(merk("Komma oder Punkt?","Bei uns schreibt man ein <b>Komma</b>: 3,25.<br>In vielen Ländern schreibt man einen <b>Punkt</b>: 3.25. Es ist dieselbe Zahl.","Auch der Taschenrechner zeigt oft einen Punkt."));
+ }});
+
+/* ---------------- Teil 20: Stellenwerttafel ---------------- */
+page({id:"d1", part:20, short:"Zwischen 0 und 1", title:"Was liegt zwischen 0 und 1?",
+ lead:"Zwischen zwei natürlichen Zahlen ist noch viel Platz. Nimm die Lupe und schau genau hin.",
+ build:function(root){
+  var X0=14, X1=186, svg=dzSvg(200,58), g=S("g",{},svg), pg=S("g",{},svg), view={a:0,s:100}, v=300, busy=false;
+  var val=h("span",{class:"bigno"}), wds=h("div",{class:"say"}), pvt=h("div",{class:"pvt mini"});
+  function drawAt(a,span){ clr(g); var sp=function(st){ return st/span*(X1-X0); }, L=1; [1,10,100,1000].some(function(c){ if(sp(c)>=14){ L=c; return true; } return false; });
+    S("line",{x1:X0-6,y1:30,x2:X1+6,y2:30,stroke:"#3A4150","stroke-width":.6},g);
+    var hl=Math.floor(v/view.s)*view.s; if(view.s>1&&!busy){ var x1=X0+(hl-a)/span*(X1-X0), x2=X0+(hl+view.s-a)/span*(X1-X0); S("rect",{x:x1,y:24,width:x2-x1,height:12,fill:"rgba(248,212,38,.45)",rx:1},g); }
+    var m=L/10; if(m>=1&&sp(m)>=1.1){ for(var t=Math.ceil(a/m)*m;t<=a+span+1e-6;t+=m){ var x=X0+(t-a)/span*(X1-X0); if(x<X0-.5||x>X1+.5) continue; S("line",{x1:x,y1:27.6,x2:x,y2:32.4,stroke:"#6B7686","stroke-width":.25},g); } }
+    for(var t2=Math.ceil(a/L)*L;t2<=a+span+1e-6;t2+=L){ var x2b=X0+(t2-a)/span*(X1-X0); if(x2b<X0-.5||x2b>X1+.5) continue; var big=t2%(L*10)===0;
+      S("line",{x1:x2b,y1:big?24:25.5,x2:x2b,y2:big?36:34.5,stroke:"#3A4150","stroke-width":big?.6:.4},g);
+      T(x2b,43,dz(t2),{"font-size":big?4.6:3.7,"text-anchor":"middle",fill:big?"#1D2B45":"#4A5568","font-family":"var(--ff)","font-weight":big?700:500},g); }
+    drawPt(a,span); }
+  function drawPt(a,span){ clr(pg); var x=X0+(v-a)/span*(X1-X0); if(x<X0-1||x>X1+1) return;
+    S("path",{d:"M"+x+",29 l-2.6,-6 h5.2Z",fill:"#C8392B"},pg); S("rect",{x:x-11,y:5,width:22,height:10,rx:3,fill:"#C8392B"},pg);
+    T(x,10.2,dz(v),{"font-size":5.2,"text-anchor":"middle","dominant-baseline":"central",fill:"#fff","font-family":"var(--ff)","font-weight":700},pg); }
+  function info(){ val.innerHTML=dz(v); var d=digs(v);
+    wds.innerHTML="<b>"+dz(v)+"</b> sind "+dzWords(v)+"."+(v<1000&&v%10===0&&d.h?"<small>Das sind auch "+(v/10)+" Hundertstel.</small>":v<1000&&d.t?"<small>Das sind auch "+v+" Tausendstel.</small>":"");
+    clr(pvt); [["E",d.E],["z",d.z],["h",d.h],["t",d.t]].forEach(function(c,i){ pvt.append(h("div",{class:"pc",style:"--c:"+DZC[c[0]]},h("i",{},{E:"Einer",z:"Zehntel",h:"Hundertstel",t:"Tausendstel"}[c[0]]),h("b",{},String(c[1])))); if(i===0) pvt.append(h("div",{class:"pcomma"},",")); }); }
+  function draw(){ drawAt(view.a,10*view.s); info(); bIn.disabled=view.s<=1; bOut.disabled=view.s>=100; }
+  async function zoomTo(a1,s1){ busy=true; var a0=view.a, sp0=10*view.s, sp1=10*s1;
+    await animP(900,function(u){ var e=ease(u), sp=Math.exp(Math.log(sp0)+(Math.log(sp1)-Math.log(sp0))*e); drawAt(a0+(a1-a0)*e,sp); });
+    view={a:a1,s:s1}; busy=false; draw(); }
+  var bIn=btn("&#128269; Mit der Lupe hineinschauen",function(){ if(busy||view.s<=1) return; var a1=Math.floor(v/view.s)*view.s; if(a1>=view.a+10*view.s) a1-=view.s; zoomTo(a1,view.s/10); },"prim");
+  var bOut=btn("Zurück",function(){ if(busy||view.s>=100) return; var s1=view.s*10, a1=Math.floor(view.a/(s1*10))*s1*10; zoomTo(a1,s1); },"small");
+  svg.addEventListener("pointerdown",function(e){ if(busy) return; e.preventDefault(); var pid=e.pointerId; function set(ev){ var q=svgPt(svg,ev), t=view.a+(q.x-X0)/(X1-X0)*10*view.s; t=Math.round(t/view.s)*view.s; v=Math.max(view.a,Math.min(view.a+10*view.s,t)); if(v>=1000&&view.s===100) v=Math.min(v,1000); draw(); }
+    set(e); function mv(ev){ if(ev.pointerId===pid) set(ev); } function up(ev){ if(ev.pointerId!==pid) return; window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",up); }
+    window.addEventListener("pointermove",mv); window.addEventListener("pointerup",up); });
+  draw();
+  root.append(block("probier","Der Zahlenstrahl mit Lupe",P("Zieh den roten Zeiger. Mit der Lupe teilst du den gelben Abschnitt noch einmal in <b>10 gleiche Teile</b>."),
+    stage(h("div",{class:"dzwrap"},svg),toolbar(val,spk(function(){ return dz(v); }),h("span",{class:"sp"}),pvt),wds,toolbar(bIn,bOut))));
+  root.append(merk("Zehntel, Hundertstel, Tausendstel","Teilt man 1 in 10 gleiche Teile, ist jeder Teil ein <b>Zehntel</b>: 0,1.<br>Teilt man ein Zehntel in 10 Teile, ist jeder Teil ein <b>Hundertstel</b>: 0,01.<br>Teilt man ein Hundertstel in 10 Teile, ist jeder Teil ein <b>Tausendstel</b>: 0,001.",
+    "Immer wieder dasselbe: 10 kleine Teile sind 1 Teil der nächsten Stelle."));
+  root.append(tafel("Wie viele Hundertstel sind ein Zehntel?","10 Hundertstel.<small>0,1 = 0,10</small>"));
+ }});
+
+page({id:"d2", part:20, short:"Die Stellenwerttafel", title:"Die Stellenwerttafel wird länger",
+ lead:"Die Stellenwerttafel kennst du schon. Jetzt bekommt sie ein Komma und neue Stellen rechts davon.",
+ build:function(root){
+  var st={Z:0,E:2,z:3,h:0,t:0}, K=["Z","E","z","h","t"], NM={Z:"Zehner",E:"Einer",z:"Zehntel",h:"Hundertstel",t:"Tausendstel"}, say=sayBox(""), tab=h("div",{class:"pvt"}), num=h("span",{class:"bigno"});
+  var svg=dzSvg(200,62), gm=S("g",{},svg);
+  function val(){ return st.Z*10000+st.E*1000+st.z*100+st.h*10+st.t; }
+  function model(){ clr(gm); var x=4, y=6;
+    function sq(xx,yy,w,hh,c,op){ S("rect",{x:xx,y:yy,width:w,height:hh,fill:c,"fill-opacity":op||.85,stroke:"#fff","stroke-width":.25},gm); }
+    for(var i=0;i<st.Z;i++){ sq(x+i*2.2,y+i*1.4,20,20,DZC.Z,.25); } if(st.Z) x+=24+st.Z*2.2;
+    for(var j=0;j<st.E;j++){ sq(x,y,20,20,DZC.E); for(var k=1;k<10;k++){ S("line",{x1:x+k*2,y1:y,x2:x+k*2,y2:y+20,stroke:"#fff","stroke-width":.15},gm); S("line",{x1:x,y1:y+k*2,x2:x+20,y2:y+k*2,stroke:"#fff","stroke-width":.15},gm); } x+=21.5; if(x>150){ x=4; y+=24; } }
+    x+=3; for(var a=0;a<st.z;a++){ sq(x,y,2,20,DZC.z); x+=2.8; }
+    x+=3; for(var b=0;b<st.h;b++){ sq(x,y+18-(b%5)*2.6,2,2,DZC.h); if(b%5===4) x+=2.8; } if(st.h%5) x+=2.8;
+    x+=3; for(var c=0;c<st.t;c++){ sq(x+c*1.1,y+18,.6,2,DZC.t,1); }
+    var p0=6+(y>6?24:0)+26; svg.setAttribute("viewBox","0 0 200 "+Math.max(30,p0)); }
+  function draw(){ clr(tab); K.forEach(function(k,i){ var c=h("div",{class:"pc",style:"--c:"+DZC[k]}),
+      up=h("button",{class:"btn small",type:"button","aria-label":NM[k]+" plus"},"+"), dn=h("button",{class:"btn small",type:"button","aria-label":NM[k]+" minus"},"−");
+      up.onclick=function(){ add(i,1); }; dn.onclick=function(){ add(i,-1); };
+      c.append(h("i",{},NM[k]),h("b",{},String(st[k])),h("span",{class:"pm"},dn,up)); tab.append(c); if(k==="E") tab.append(h("div",{class:"pcomma"},",")); });
+    num.innerHTML=dz(val()); model(); }
+  function add(i,d){ var k=K[i];
+    if(d>0){ if(st[k]<9){ st[k]++; say.innerHTML="+1 "+NM[k]+". "; }
+      else if(i>0&&st[K[i-1]]<9){ st[k]=0; st[K[i-1]]++; say.innerHTML="<b>Bündeln:</b> 10 "+NM[k]+" sind 1 "+NM[K[i-1]]+". <small>Die Ziffer für die "+NM[k]+" wird 0. Die Ziffer links daneben wird um 1 größer.</small>"; }
+      else return; }
+    else { if(st[k]>0){ st[k]--; say.innerHTML="−1 "+NM[k]+"."; }
+      else { var j=i-1; while(j>=0&&st[K[j]]===0) j--; if(j<0){ say.innerHTML="Weniger als 0 geht nicht."; return; }
+        st[K[j]]--; for(var q=j+1;q<i;q++) st[K[q]]=9; st[k]=9; say.innerHTML="<b>Entbündeln:</b> 1 "+NM[K[j]]+" wird zu 10 "+NM[K[j+1]]+". Davon nehmen wir eines weg."; } }
+    say.innerHTML+=" <small>Jetzt: "+dz(val())+"</small>"; draw(); }
+  draw(); say.innerHTML="Drück + und −. Was passiert, wenn eine Stelle über 9 kommt?";
+  root.append(block("probier","Die Zahlen-Werkstatt",stage(h("div",{class:"pad",style:"padding-bottom:0"},tab),toolbar(num,spk(function(){ return dz(val()); }),h("span",{class:"sp"}),btn("Neu: 0",function(){ K.forEach(function(k){ st[k]=0; }); draw(); },"small ghost")),h("div",{class:"dzwrap"},svg),say)));
+  root.append(merk("Die Stellenwerttafel","Nach dem Komma kommen die <b style='color:"+DZC.z+"'>Zehntel z</b>, die <b style='color:"+DZC.h+"'>Hundertstel h</b> und die <b style='color:"+DZC.t+"'>Tausendstel t</b>.<br>10 t = 1 h &nbsp; 10 h = 1 z &nbsp; 10 z = 1 E",
+    "So liest man: 23,405 &rarr; „dreiundzwanzig Komma vier null fünf“. Nach dem Komma liest man jede Ziffer einzeln."));
+
+  /* Alltag */
+  var cards=h("div",{class:"dzctx"});
+  [["Preis","2,49 €","2 Euro und 49 Cent. Ein Cent ist ein Hundertstel Euro."],["Länge","1,52 m","1 Meter und 52 Zentimeter. Ein Zentimeter ist ein Hundertstel Meter."],
+   ["Skirennen","1:12,34","1 Minute, 12 Sekunden und 34 Hundertstel. Oft entscheidet eine Hundertstelsekunde über den Sieg."],["Fieber","37,8 °C","37 Grad und 8 Zehntel. Ab 38 °C hat man Fieber."]].forEach(function(c){
+    cards.append(h("div",{},h("i",{},c[0]),h("b",{},c[1]),h("span",{},c[2]))); });
+  root.append(block("schau","Wo begegnen dir Dezimalzahlen?",cards));
+
+  /* Übung mit Platzhalter-Null */
+  var q=h("div",{class:"dzq"}), inp=h("input",{class:"in",type:"text",inputmode:"decimal",autocomplete:"off",placeholder:"?"}), fb=h("div",{class:"fb"}), cur=0, okN=0, stars=h("span",{class:"stars",html:""});
+  function newQ(){ var d={E:rnd(0,9),z:rnd(0,9),h:rnd(0,9),t:rnd(0,9)}; var hole=pick(["z","h"]); d[hole]=0; if(Math.random()<.4) d.t=0; if(d.t===0&&d.h===0) d.h=rnd(1,9); cur=d.E*1000+d.z*100+d.h*10+d.t;
+    var parts=[]; [["E","E"],["z","z"],["h","h"],["t","t"]].forEach(function(k){ if(d[k[0]]) parts.push("<b style='color:"+DZC[k[0]]+"'>"+d[k[0]]+" "+k[1]+"</b>"); });
+    q.innerHTML="Schreib als Dezimalzahl: "+(parts.join(" &nbsp; ")||"0"); inp.value=""; inp.className="in"; fb.textContent=""; }
+  function check(){ var t=rdz(inp.value); if(isNaN(t)){ fb.className="fb no"; fb.textContent="Schreib eine Dezimalzahl, zum Beispiel 3,05."; return; }
+    if(t===cur){ inp.className="in ok"; fb.className="fb ok"; fb.innerHTML="&#10003; Richtig: "+dz(cur); okN++; if(okN%5===0) confetti(25); setTimeout(newQ,1100); return; }
+    inp.className="in no"; fb.className="fb no"; var d=digs(cur);
+    fb.innerHTML=(d.z===0&&String(inp.value).replace(".",",").split(",")[1]&&String(inp.value).replace(".",",").split(",")[1][0]!=="0")?"Wo sind die Zehntel? Es sind <b>0 Zehntel</b>. Schreib eine 0 als Platzhalter.":
+      (d.h===0&&d.t)?"Es sind <b>0 Hundertstel</b>. Auch dafür braucht es eine 0.":"Noch nicht. Schreib jede Ziffer an ihre Stelle: Einer, Komma, Zehntel, Hundertstel, Tausendstel."; }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") check(); });
+  newQ();
+  root.append(block("knobel","Die Null hält den Platz frei",stage(h("div",{class:"pad"},q),toolbar(inp,btn("Prüfen",check,"prim"),h("span",{class:"sp"}),btn("Neue Zahl",newQ,"small")),h("div",{class:"pad0"},fb))));
+  root.append(tafel("Wie schreibt man 4 Einer und 5 Hundertstel?","4,05<small>0 Zehntel. Die Null hält den Platz frei.</small>"));
+ }});
+
+/* ---------------- Teil 21: Darstellen und Vergleichen ---------------- */
+page({id:"d3", part:21, short:"Am Zahlenstrahl", title:"Dezimalzahlen am Zahlenstrahl",
+ lead:"Am Zahlenstrahl siehst du, wo eine Dezimalzahl liegt. Zuerst überlegst du, wie groß ein Teilstrich ist.",
+ build:function(root){
+  var X0=12, X1=188, svg=dzSvg(200,46), g=S("g",{},svg), mk=S("g",{},svg), mode="ab", T0=null, say=sayBox(""), rows=h("div",{class:"eq-rows"}), fb=h("div",{class:"fb"});
+  function X(t){ return X0+(t-T0.a)/(10*T0.s)*(X1-X0); }
+  function newT(){ var lvl=pick([100,100,10]); T0={s:lvl,a:lvl===100?rnd(0,6)*1000:rnd(0,9)*100+pick([0,1000,2000])}; clr(g); clr(mk); clr(rows); fb.textContent="";
+    S("line",{x1:X0-5,y1:22,x2:X1+5,y2:22,stroke:"#3A4150","stroke-width":.6},g);
+    for(var k=0;k<=10;k++){ var t=T0.a+k*T0.s, x=X(t), big=k===0||k===10||k===5; S("line",{x1:x,y1:big?16:18.5,x2:x,y2:big?28:25.5,stroke:"#3A4150","stroke-width":big?.6:.35},g);
+      if(k===0||k===10) T(x,34,dz(t),{"font-size":4.6,"text-anchor":"middle",fill:"#1D2B45","font-family":"var(--ff)","font-weight":700},g); }
+    if(mode==="ab"){ var ks=shuffle([1,2,3,4,6,7,8,9]).slice(0,3).sort(function(a,b){ return a-b; });
+      say.innerHTML="Ein Teilstrich ist hier <b>"+(T0.s===100?"ein Zehntel (0,1)":"ein Hundertstel (0,01)")+"</b> groß. Welche Zahlen zeigen die Pfeile?";
+      ks.forEach(function(k,i){ var t=T0.a+k*T0.s, x=X(t), n="ABC"[i]; S("path",{d:"M"+x+",15 l-2,-5 h4Z",fill:"#C8392B"},mk); T(x,6,n,{"font-size":4.4,"text-anchor":"middle",fill:"#C8392B","font-family":"var(--ff)","font-weight":700},mk);
+        var inp=h("input",{class:"in",type:"text",inputmode:"decimal",autocomplete:"off"}); inp.style.width="5em";
+        inp.addEventListener("change",function(){ var v=rdz(inp.value), ok=v===t; inp.className="in "+(ok?"ok":"no"); inp.dataset.ok=ok?1:"";
+          if(!ok&&!isNaN(v)){ fb.className="fb no"; fb.innerHTML=(T0.s===100&&v===T0.a+k*10)?"Ein Teilstrich ist ein <b>Zehntel</b>, nicht ein Hundertstel.":(T0.s===10&&v===T0.a+k*100)?"Ein Teilstrich ist hier ein <b>Hundertstel</b>.":"Zähl die Teilstriche vom Anfang an."; }
+          if(rows.querySelectorAll("input").length===[].filter.call(rows.querySelectorAll("input"),function(x){ return x.dataset.ok; }).length){ fb.className="fb ok"; fb.innerHTML="&#10003; Alle richtig!"; confetti(20); } });
+        rows.append(h("div",{class:"eqr"},h("span",{},n+" ="),inp)); }); }
+    else { var k2=rnd(1,9), tgt=T0.a+k2*T0.s; T0.tgt=tgt; T0.v=T0.a+5*T0.s; drawM(); say.innerHTML="Zieh den Zeiger auf <b>"+dz(tgt)+"</b>. <small>Ein Teilstrich ist "+(T0.s===100?"0,1":"0,01")+".</small>"; } }
+  function drawM(){ clr(mk); var x=X(T0.v); S("path",{d:"M"+x+",15 l-2.4,-6 h4.8Z",fill:"#2B6CB0"},mk); T(x,5,dz(T0.v),{"font-size":4,"text-anchor":"middle",fill:"#2B6CB0","font-family":"var(--ff)","font-weight":700,opacity:show?1:0},mk); }
+  var show=false;
+  svg.addEventListener("pointerdown",function(e){ if(mode!=="ein") return; e.preventDefault(); var pid=e.pointerId;
+    function set(ev){ var q=svgPt(svg,ev), t=T0.a+Math.round((q.x-X0)/(X1-X0)*10)*T0.s; T0.v=Math.max(T0.a,Math.min(T0.a+10*T0.s,t)); drawM(); }
+    set(e); function mv(ev){ if(ev.pointerId===pid) set(ev); } function up(ev){ if(ev.pointerId!==pid) return; window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",up); }
+    window.addEventListener("pointermove",mv); window.addEventListener("pointerup",up); });
+  var bC=btn("Prüfen",function(){ if(mode!=="ein") return; show=true; drawM(); var ok=T0.v===T0.tgt; fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=ok?"&#10003; Genau richtig!":"Dein Zeiger steht bei "+dz(T0.v)+". Gesucht ist "+dz(T0.tgt)+"."; if(ok){ confetti(15); setTimeout(function(){ show=false; newT(); },1300); } else setTimeout(function(){ show=false; drawM(); },1500); },"prim");
+  var sg=seg([{label:"Ablesen",v:"ab"},{label:"Eintragen",v:"ein"}],function(v){ mode=v; bC.classList.toggle("hide",v!=="ein"); newT(); });
+  bC.classList.add("hide"); newT();
+  root.append(block("probier","Ablesen und Eintragen",stage(toolbar(sg),h("div",{class:"dzwrap"},svg),say,h("div",{class:"pad"},rows,fb),toolbar(bC,h("span",{class:"sp"}),btn("Neue Aufgabe",newT,"small")))));
+  root.append(merk("Teilstriche zählen","Schau zuerst, wie groß ein Teilstrich ist. Liegen zwischen 2 und 3 zehn Teile, ist jeder Teil <b>0,1</b>. Liegen zwischen 2,4 und 2,5 zehn Teile, ist jeder Teil <b>0,01</b>."));
+ }});
+
+function hqSvg(t,col){ /* Hunderterquadrate für eine Zahl bis 2,99 */ var s=svgEl(66,24), E=Math.floor(t/1000), r=Math.round((t%1000)/10);
+  for(var i=0;i<3;i++){ var x=i*22+1; S("rect",{x:x,y:1,width:20,height:20,fill:"none",stroke:"#C5CDD8","stroke-width":.3},s);
+    var n=i<E?100:i===E?r:0; for(var k=0;k<n;k++){ S("rect",{x:x+(Math.floor(k/10))*2+.1,y:1+(9-(k%10))*2+.1,width:1.8,height:1.8,fill:col},s); } }
+  s.setAttribute("class","hq"); return s; }
+
+page({id:"d4", part:21, short:"Welche Zahl ist größer?", title:"Welche Zahl ist größer?",
+ lead:"Achtung, Falle: Eine Dezimalzahl mit mehr Ziffern ist nicht automatisch größer.",
+ build:function(root){
+  var PAIRS=[[500,450],[300,250],[2100,2090],[700,700],[1050,1500],[80,800],[1200,1020],[990,1000],[350,305],[600,590],[40,400],[2500,2050]];
+  var cur=null, q=h("div",{class:"cmpq"}), vis=h("div",{class:"cmpv hide"}), fb=h("div",{class:"fb"}), n=0, good=0, cnt=h("span",{class:"lbl"});
+  function al(t,dec){ var s=dz(t,2), a=s.split(","); return "<span class='ali'><span>"+a[0]+"</span>,<span>"+a[1].slice(0,dec)+"</span><span class='gz'>"+a[1].slice(dec)+"</span></span>"; }
+  function decs(t){ return dz(t).split(",")[1]?dz(t).split(",")[1].length:0; }
+  function newQ(){ var p=pick(PAIRS); cur=Math.random()<.5?p:[p[1],p[0]]; vis.classList.add("hide"); fb.textContent=""; clr(q);
+    q.append(h("b",{},dz(cur[0])),h("span",{class:"slot"},"?"),h("b",{},dz(cur[1]))); bs.forEach(function(b){ b.disabled=false; }); cnt.textContent=good+" von "+n+" richtig"; }
+  var bs=["&lt;","=","&gt;"].map(function(sym,i){ return btn(sym,function(){ var r=cur[0]<cur[1]?0:cur[0]===cur[1]?1:2, ok=i===r; n++; if(ok) good++;
+    bs.forEach(function(b){ b.disabled=true; }); q.querySelector(".slot").innerHTML=["&lt;","=","&gt;"][r]; q.querySelector(".slot").className="slot "+(ok?"ok":"no");
+    var d=Math.max(decs(cur[0]),decs(cur[1]),1); clr(vis); vis.classList.remove("hide");
+    vis.append(h("div",{class:"cmpr"},h("span",{class:"lbl"},"Gleich viele Stellen:"),h("span",{html:al(cur[0],2)}),h("span",{html:["&lt;","=","&gt;"][r]}),h("span",{html:al(cur[1],2)})));
+    vis.append(h("div",{class:"cmpr"},hqSvg(cur[0],"#2B6CB0"),h("span",{html:["&lt;","=","&gt;"][r]}),hqSvg(cur[1],"#C8392B")));
+    fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=(ok?"&#10003; ":"")+"Mit angehängten Nullen sieht man es: "+dz(cur[0],2)+(r===0?" ist kleiner als ":r===1?" ist gleich ":" ist größer als ")+dz(cur[1],2)+".";
+    if(n%8===0&&good>=7) confetti(30); },"big"); });
+  newQ();
+  root.append(block("spiel","Größer, kleiner oder gleich?",stage(h("div",{class:"pad"},q),h("div",{class:"wbtns"},bs),vis,h("div",{class:"pad0"},fb),toolbar(cnt,h("span",{class:"sp"}),btn("Nächstes Paar",newQ,"prim")))));
+  root.append(merk("Dezimalzahlen vergleichen","1. Zuerst die Ganzen vergleichen.<br>2. Dann Stelle für Stelle: Zehntel, Hundertstel, Tausendstel.<br>Tipp: Hänge Nullen an, bis beide gleich viele Stellen haben. <b>0,5 = 0,50 &gt; 0,45</b>",
+    "Nullen am Ende ändern den Wert nicht: 0,7 = 0,70 = 0,700."));
+
+  /* Ordnen */
+  var row=h("div",{class:"chips",style:"justify-content:center"}), done=h("div",{class:"chips ordd"}), fb2=h("div",{class:"fb"}), set=[];
+  function newO(){ clr(row); clr(done); fb2.textContent=""; var base=pick([[300,250,310,35,3000],[1500,1050,1005,1450,150],[900,99,909,990,90],[2400,2040,2004,2440,240]]); set=shuffle(base.slice());
+    var sorted=base.slice().sort(function(a,b){ return a-b; }), k=0;
+    set.forEach(function(t){ var c=h("button",{class:"chip",type:"button",style:"font-size:22px"},dz(t)); c.onclick=function(){ if(c.dataset.d) return; if(t===sorted[k]){ c.dataset.d=1; c.classList.add("ok"); done.append(h("span",{class:"chip ok",style:"font-size:22px"},dz(t))); if(k<4) done.append(h("span",{class:"lt"},"<")); k++;
+        if(k===5){ fb2.className="fb ok"; fb2.innerHTML="&#10003; Richtig geordnet!"; confetti(25); } } else { c.classList.add("no"); setTimeout(function(){ c.classList.remove("no"); },600); fb2.className="fb no"; fb2.innerHTML="Nicht die kleinste. Hänge im Kopf Nullen an und vergleiche Stelle für Stelle."; } };
+      row.append(c); }); }
+  newO();
+  root.append(block("knobel","Ordne von klein nach groß",P("Tipp die Zahlen der Reihe nach an, mit der kleinsten beginnen."),stage(h("div",{class:"pad"},row,done,fb2),toolbar(btn("Neue Zahlen",newO,"small")))));
+  root.append(tafel("Ist 0,8 oder 0,75 größer?","0,8<small>0,8 = 0,80. 80 Hundertstel sind mehr als 75 Hundertstel.</small>"));
+ }});
+
+/* ---------------- Teil 22: Dezimalbrüche ---------------- */
+page({id:"d5", part:22, short:"Zehntel als Bruch", title:"Dezimalzahlen und Zehnerbrüche",
+ lead:"Ein Zehntel kann man auch als Bruch schreiben: 1 durch 10. Brüche mit 10, 100 oder 1000 unten heißen Zehnerbrüche.",
+ build:function(root){
+  var L=h("div",{class:"pairs l"}), R=h("div",{class:"pairs r"}), fb=h("div",{class:"fb"}), sel=null, done=0, vis=h("div",{class:"dzhq"});
+  var POOL=[[300,"3","10"],[70,"7","100"],[250,"25","100"],[125,"125","1000"],[900,"9","10"],[30,"3","100"],[5,"5","1000"],[450,"45","100"],[600,"6","10"],[8,"8","1000"],[60,"6","100"],[75,"75","1000"]];
+  function newP(){ clr(L); clr(R); fb.textContent=""; done=0; sel=null; clr(vis); var tries=0, set;
+    do { set=shuffle(POOL.slice()).slice(0,5); tries++; } while(tries<50&&new Set(set.map(function(x){ return x[0]; })).size<5);
+    set.forEach(function(p){ var a=h("button",{class:"chip",type:"button",style:"font-size:24px"},dz(p[0])); a._v=p[0];
+      a.onclick=function(){ if(a.dataset.d) return; if(sel) sel.classList.remove("sel"); sel=a; a.classList.add("sel"); clr(vis); vis.append(hqSvg(p[0],"#1F8A5B")); vis.append(h("span",{class:"lbl"},dzWords(p[0]))); }; L.append(a); });
+    shuffle(set.slice()).forEach(function(p){ var b=h("button",{class:"chip",type:"button",html:frac(p[1],p[2])}); b._v=+p[1]*(1000/+p[2]);
+      b.onclick=function(){ if(b.dataset.d||!sel) return; if(b._v===sel._v){ [sel,b].forEach(function(x){ x.dataset.d=1; x.classList.remove("sel"); x.classList.add("ok"); }); sel=null; done++; fb.className="fb ok"; fb.innerHTML="&#10003; Passt!";
+          if(done===5){ fb.innerHTML="&#10003; Alle Paare gefunden!"; confetti(30); } }
+        else { b.classList.add("no"); setTimeout(function(){ b.classList.remove("no"); },600); fb.className="fb no"; fb.innerHTML="Schau, an welcher Stelle die letzte Ziffer steht: Zehntel heißt 10 unten, Hundertstel 100, Tausendstel 1000."; } }; R.append(b); }); }
+  newP();
+  root.append(block("spiel","Finde die Paare",P("Tipp links eine Dezimalzahl und rechts den passenden Bruch."),stage(h("div",{class:"pairwrap"},L,vis,R),h("div",{class:"pad0"},fb),toolbar(btn("Neue Paare",newP,"small")))));
+  root.append(merk("Zehnerbrüche","0,3 = drei Zehntel = "+frac(3,10)+"<br>0,07 = sieben Hundertstel = "+frac(7,100)+"<br>0,025 = fünfundzwanzig Tausendstel = "+frac(25,1000),
+    "Die letzte Ziffer zeigt, was unten steht: Zehntel &rarr; 10, Hundertstel &rarr; 100, Tausendstel &rarr; 1000."));
+  root.append(sheet("lehrer","Hinweis zur Reihenfolge",prose("Im Schulbuch kommt vor diesem Abschnitt das Kapitel Brüche. Ohne Bruchrechnung reicht hier der Zehnerbruch als zweite Schreibweise: oben die Ziffern nach dem Komma, unten 10, 100 oder 1000. Kürzen und Erweitern kommen erst mit dem Kapitel Brüche.")));
+  root.append(tafel("Schreib als Dezimalzahl: "+frac(9,100),"0,09<small>9 Hundertstel: die 9 steht an der Hundertstelstelle, bei den Zehnteln steht 0.</small>"));
+ }});
+
+/* ---------------- Teil 23: Runden ---------------- */
+page({id:"d6", part:23, short:"Runden", title:"Dezimalzahlen runden",
+ lead:"Runden funktioniert wie bei den natürlichen Zahlen. Entscheidend ist immer die Ziffer rechts von der Stelle, auf die du rundest.",
+ build:function(root){
+  var unit=100, cur=0, X0=14, X1=186, svg=dzSvg(200,44), g=S("g",{},svg), say=sayBox(""), qn=h("div",{class:"rdq"}), inp=h("input",{class:"in",type:"text",inputmode:"decimal",autocomplete:"off",placeholder:"?"}), fb=h("div",{class:"fb"});
+  var NM={1000:"Ganze",100:"Zehntel",10:"Hundertstel"};
+  function low(){ return Math.floor(cur/unit)*unit; }
+  function res(){ var l=low(); return cur-l>=unit/2?l+unit:l; }
+  function newQ(){ cur=rnd(1,9)*1000+rnd(0,999); if(Math.random()<.25) cur=Math.floor(cur/(unit*10))*unit*10+9*unit+rnd(5,9)*Math.max(1,unit/10)+(unit>=100?rnd(0,unit/10-1):0);
+    if(cur%unit===0) cur+=Math.max(1,unit/10)*3;
+    inp.value=""; inp.className="in"; fb.textContent=""; showQ(); drawL(false); say.innerHTML="Runde auf <b>"+NM[unit]+"</b>. <small>Schau auf die <span style='color:#C8392B'>rote Ziffer</span>: 0 bis 4 abrunden, 5 bis 9 aufrunden.</small>"; }
+  function showQ(){ var s=dz(cur,3), c=s.indexOf(","), pos={1000:c-1,100:c+1,10:c+2}[unit], di=pos+1; if(s[di]===",") di++; clr(qn);
+    s.split("").forEach(function(ch,i){ qn.append(h("span",{class:i===di?"dec":(i<=pos||(ch===","&&i<di))?"keep":"rest"},ch)); }); }
+  function drawL(showRes){ clr(g); var a=low(), s=unit/10, X=function(t){ return X0+(t-a)/unit*(X1-X0); };
+    S("line",{x1:X0-5,y1:22,x2:X1+5,y2:22,stroke:"#3A4150","stroke-width":.6},g);
+    for(var k=0;k<=10;k++){ var x=X(a+k*s), big=k===0||k===10; S("line",{x1:x,y1:big?16:19,x2:x,y2:big?28:25,stroke:k===5?"#C8392B":"#3A4150","stroke-width":big?.6:k===5?.6:.3},g); }
+    [a,a+unit].forEach(function(t){ T(X(t),34,dz(t,unit===1000?0:unit===100?1:2),{"font-size":4.8,"text-anchor":"middle",fill:"#1D2B45","font-family":"var(--ff)","font-weight":700},g); });
+    T(X(a+unit/2),11,"Mitte",{"font-size":3,"text-anchor":"middle",fill:"#C8392B","font-family":"var(--ff)"},g);
+    var xv=X0+(cur-a)/unit*(X1-X0); S("circle",{cx:xv,cy:22,r:1.6,fill:"#2B6CB0"},g); T(xv,40.5,dz(cur),{"font-size":4,"text-anchor":"middle",fill:"#2B6CB0","font-family":"var(--ff)","font-weight":600},g);
+    if(showRes){ var r=res(), xr=X(r); S("path",{d:"M"+xv+",20 Q"+((xv+xr)/2)+",4 "+xr+",20",fill:"none",stroke:"#1F8A5B","stroke-width":.6,"stroke-dasharray":"1.4 1"},g); S("circle",{cx:xr,cy:22,r:1.8,fill:"#1F8A5B"},g); } }
+  function check(){ var t=rdz(inp.value); if(isNaN(t)){ fb.className="fb no"; fb.textContent="Schreib eine Zahl."; return; } var r=res(), digitsOK=String(inp.value).replace(".",",").split(",")[1]||"";
+    drawL(true);
+    if(t===r){ var need=unit===1000?0:unit===100?1:2; inp.className="in ok"; fb.className="fb ok";
+      fb.innerHTML="&#10003; "+dz(cur)+" &asymp; <b>"+dz(r,need)+"</b>"+(digitsOK.length<need?" <small>Beim Runden schreibt man die Null am Ende dazu: "+dz(r,need)+". Sie zeigt, auf welche Stelle gerundet wurde.</small>":""); setTimeout(newQ,1800); return; }
+    inp.className="in no"; fb.className="fb no";
+    fb.innerHTML=t===low()&&r!==low()?"Das ist abgeschnitten. Die rote Ziffer ist 5 oder mehr, also <b>aufrunden</b>.":t===low()+unit&&r===low()?"Die rote Ziffer ist kleiner als 5, also <b>abrunden</b>.":"Schau auf den Zahlenstrahl: Zu welchem Ende liegt der blaue Punkt näher?"; }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") check(); });
+  var sg=seg([{label:"auf Ganze",v:1000},{label:"auf Zehntel",v:100},{label:"auf Hundertstel",v:10}],function(v){ unit=v; newQ(); },1);
+  newQ();
+  root.append(block("probier","Runde selbst",stage(toolbar(sg),h("div",{class:"pad",style:"padding-bottom:0"},qn),h("div",{class:"dzwrap"},svg),say,toolbar(h("span",{class:"read"},"&asymp;",inp),btn("Prüfen",check,"prim"),h("span",{class:"sp"}),btn("Neue Zahl",newQ,"small")),h("div",{class:"pad0"},fb))));
+  root.append(merk("Runden","Schau auf die Ziffer <b>rechts</b> von der Rundungsstelle.<br>0, 1, 2, 3, 4: <b>abrunden</b>. &nbsp; 5, 6, 7, 8, 9: <b>aufrunden</b>.",
+    "2,96 auf Zehntel gerundet ist 3,0. Die 9 wird zu 10, das gibt einen Einer mehr."));
+  var cards=h("div",{class:"dzctx"});
+  [["Tankstelle","1,659 € pro Liter","Bezahlt wird in Cent: 1,659 € &asymp; 1,66 €."],["Zeugnis","Schnitt 2,46","Auf Zehntel gerundet: 2,5."],["Skirennen","1:12,34 und 1:12,35","Hier wird nicht gerundet. Eine Hundertstel entscheidet."]].forEach(function(c){
+    cards.append(h("div",{},h("i",{},c[0]),h("b",{},c[1]),h("span",{html:c[2]}))); });
+  root.append(block("schau","Runden im Alltag",cards));
+  root.append(tafel("Runde 4,95 auf Zehntel.","5,0<small>Die 5 bei den Hundertsteln: aufrunden. Aus 9 Zehnteln werden 10 Zehntel, also ein Einer mehr.</small>"));
+ }});
+
+/* ---------------- Teil 24: Zusammenfassung ---------------- */
+page({id:"dh", part:24, short:"Ab ins Heft: Dezimalzahlen", title:"Ab ins Heft: Dezimalzahlen",
+ lead:"Das Wichtigste aus dem Kapitel auf einer Heftseite.",
+ build:function(root){
+  root.append(heft("Dezimalzahlen",[
+    "<b class='hn'>1</b> Stellenwerttafel: … Z E <b>,</b> z h t &nbsp; (Zehntel, Hundertstel, Tausendstel)",
+    "<b class='hn'>2</b> 10 t = 1 h &nbsp; 10 h = 1 z &nbsp; 10 z = 1 E",
+    "<b class='hn'>3</b> 23,405 liest man: dreiundzwanzig Komma vier null fünf.",
+    "<b class='hn'>4</b> Fehlt eine Stelle, schreibt man 0: 4 E und 5 h = 4,05.",
+    "<b class='hn'>5</b> Vergleichen: Nullen anhängen, dann Stelle für Stelle. &nbsp;0,5 = 0,50 &gt; 0,45",
+    "<b class='hn'>6</b> 0,3 = "+frac(3,10)+" &nbsp; 0,07 = "+frac(7,100)+" &nbsp; 0,125 = "+frac(125,1000),
+    "<b class='hn'>7</b> Runden: Ziffer rechts davon 0–4 abrunden, 5–9 aufrunden. &nbsp;2,46 &asymp; 2,5"]));
+ }});
+
+page({id:"df", part:24, short:"Fehlerjagd & Tafelrunde", title:"Schnapp und die Kommas",
+ lead:"Schnapp, das Krokodil, hat Dezimalzahlen geübt. Jedes Mal ist ihm ein typischer Fehler passiert.",
+ build:function(root){
+  root.append(h("div",{style:"display:flex;justify-content:center;margin:10px 0"},charSvg("schnapp",130)));
+  function fall(t,q,o,a,w){ return panel(t,mcq(q,o,a,w)); }
+  root.append(fall("1 &nbsp;„0,45 ist größer als 0,5, weil 45 größer als 5 ist.“","Was stimmt?",["0,5 = 0,50, und 50 Hundertstel sind mehr als 45 Hundertstel.","Schnapp hat recht.","Die beiden Zahlen sind gleich groß."],0,"Mehr Ziffern heißt nicht größer. Mit angehängter Null sieht man es sofort."));
+  root.append(fall("2 &nbsp;„4 Einer und 7 Hundertstel sind 4,7.“","Was fehlt?",["Die 0 bei den Zehnteln: 4,07.","Gar nichts.","Eine 0 am Ende: 4,70."],0,"4,7 wären 7 Zehntel. Die Null hält die Zehntelstelle frei."));
+  root.append(fall("3 &nbsp;„2,96 auf Zehntel gerundet ist 2,10.“","Was ist richtig?",["3,0","2,9","2,10 stimmt."],0,"Aus 9 Zehnteln werden 10 Zehntel. Das ist ein Einer mehr: 3,0."));
+  root.append(fall("4 &nbsp;„0,07 = 7/10“","Welcher Bruch stimmt?",["7/100","7/10","70/10"],0,"Die 7 steht an der Hundertstelstelle, also 7 Hundertstel."));
+  root.append(fall("5 &nbsp;„3,25 liest man drei Komma fünfundzwanzig.“","Wie liest man es richtig?",["drei Komma zwei fünf","drei Komma fünfundzwanzig","dreihundertfünfundzwanzig"],0,"Nach dem Komma liest man jede Ziffer einzeln."));
+  root.append(block("spiel","Tafelrunde",tafel("Wie viele Zehntel sind 1 Ganzes?","10 Zehntel.",{time:30}),
+    tafel("Welche Ziffer steht in 5,384 an der Hundertstelstelle?","8"),
+    tafel("Schreib als Dezimalzahl: 3 Einer, 9 Tausendstel.","3,009"),
+    tafel("Ordne: 0,6 &nbsp; 0,59 &nbsp; 0,61","0,59 &lt; 0,6 &lt; 0,61"),
+    tafel("Runde 7,349 auf Hundertstel.","7,35"),
+    tafel("Wie viele Cent sind 3,05 €?","305 Cent")));
+ }});
+
+PAGES.forEach(function(d){ d.ch="E"; OM.pages.push(d); });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* ============ Grundhelfer ============ */
+function flat(a,out){ out=out||[];
+  for(var i=0;i<a.length;i++){ var v=a[i];
+    if(v&&typeof v==="object"&&typeof v.length==="number"&&!v.nodeType) flat(v,out); else out.push(v); }
+  return out; }
+function h(tag,attrs){
+  var e=document.createElement(tag), kids=[].slice.call(arguments,2);
+  for(var k in (attrs||{})){ var v=attrs[k];
+    if(v===false||v==null) continue;
+    if(k==="class") e.className=v;
+    else if(k==="html") e.innerHTML=v;
+    else if(k.slice(0,2)==="on"&&typeof v==="function") e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k, v===true?"":v); }
+  flat(kids).forEach(function(k){
+    if(k==null||k===false) return;
+    if(k.nodeType){ e.append(k); return; }
+    var sv=String(k);
+    if(/&(#\d+|[a-zA-Z]{2,8});/.test(sv)){ var sp=document.createElement("span"); sp.innerHTML=sv; while(sp.firstChild) e.append(sp.firstChild); }
+    else e.append(document.createTextNode(sv)); });
+  return e; }
+var NS="http://www.w3.org/2000/svg";
+function S(tag,attrs,parent){ var e=document.createElementNS(NS,tag);
+  for(var k in (attrs||{})) if(attrs[k]!=null) e.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(e); return e; }
+function T(x,y,txt,attrs,parent){ var a=attrs||{}; a.x=x; a.y=y; var t=S("text",a,parent); t.textContent=txt; return t; }
+function svgEl(w,hh){ var s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox","0 0 "+w+" "+hh); s.setAttribute("role","img"); return s; }
+function clr(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+function btn(label,on,cls){ return h("button",{class:"btn "+(cls||""),type:"button",onclick:on,html:label}); }
+function stage(){ var d=h("div",{class:"stage"}); flat([].slice.call(arguments)).forEach(function(k){ if(k) d.append(k); }); return d; }
+function toolbar(){ var d=h("div",{class:"toolbar"}); flat([].slice.call(arguments)).forEach(function(k){ if(k) d.append(k); }); return d; }
+function sayBox(html){ return h("div",{class:"say",html:html||""}); }
+function seg(items,on,initial){
+  var wrap=h("div",{class:"seg",role:"group"});
+  var bs=items.map(function(it,i){
+    var b=h("button",{type:"button","aria-pressed": i===(initial||0)?"true":"false",html:it.label});
+    b.addEventListener("click",function(){ bs.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); on(it.v,it); });
+    wrap.append(b); return b; });
+  wrap.set=function(v){ items.forEach(function(it,i){ bs[i].setAttribute("aria-pressed", it.v===v?"true":"false"); }); };
+  return wrap; }
+var TAGN={schau:"Schau zu",probier:"Probier aus",merk:"Merk dir",spiel:"Spiel",knobel:"Knobeln"};
+function block(kind,title){ var kids=[].slice.call(arguments,2);
+  return h("section",{class:"block"}, kind?h("div",{class:"tag "+kind},h("i"),TAGN[kind]||kind):null, title?h("h3",{html:title}):null, kids); }
+function panel(title){ var kids=[].slice.call(arguments,1); return h("div",{class:"panel"}, title?h("h4",{html:title}):null, kids); }
+function P(html){ return h("p",{html:html}); }
+function prose(){ return h("div",{class:"prose"},[].slice.call(arguments).map(function(x){ return typeof x==="string"?P(x):x; })); }
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function ease(x){ return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }
+function anim(ms,step,done){ var t0=null, stop=false;
+  function f(ts){ if(stop) return; if(t0==null) t0=ts; var u=Math.min(1,(ts-t0)/ms); step(u); if(u<1) requestAnimationFrame(f); else if(done) done(); }
+  requestAnimationFrame(f); return function(){ stop=true; }; }
+function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function animP(ms,step){ return new Promise(function(r){ anim(ms,step,r); }); }
+
+/* Zahlen schreiben: Dreiergruppen mit schmalem Leerzeichen */
+var NB="\u202F";
+function fmt(n){ var s=String(Math.round(n)); return s.replace(/\B(?=(\d{3})+(?!\d))/g,NB); }
+function parseN(s){ s=String(s||"").replace(/[\s\u202F\u2009\u00A0.']/g,""); if(!/^\d+$/.test(s)) return NaN; return +s; }
+var W1=["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+var W10=["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+function w999(n,end){ /* end: steht "eins" am Ende? */
+  var hu=Math.floor(n/100), r=n%100, s="";
+  if(hu) s+=(hu===1?"ein":W1[hu])+"hundert";
+  if(r===0) return s;
+  if(r===1) return s+(end?"eins":"ein");
+  if(r<20) return s+W1[r];
+  var e=r%10, z=Math.floor(r/10);
+  return s+(e?(e===1?"ein":W1[e])+"und":"")+W10[z]; }
+function inWorten(n){
+  if(n===0) return "null";
+  var parts=[], B=[[1e12,"Billion","Billionen","eine"],[1e9,"Milliarde","Milliarden","eine"],[1e6,"Million","Millionen","eine"]];
+  B.forEach(function(b){ var q=Math.floor(n/b[0]); n=n%b[0];
+    if(q) parts.push(q===1? b[3]+" "+b[1] : w999(q,false)+" "+b[2]); });
+  var t=Math.floor(n/1000), r=n%1000, tail="";
+  if(t) tail+=w999(t,false)+"tausend";
+  if(r) tail+=w999(r,true);
+  if(tail) parts.push(tail);
+  return parts.join(" "); }
+function kurzLesen(n){
+  if(n===0) return "0";
+  var parts=[], B=[[1e12,"Billion","Billionen"],[1e9,"Milliarde","Milliarden"],[1e6,"Million","Millionen"],[1e3,"Tausend","Tausend"]];
+  B.forEach(function(b){ var q=Math.floor(n/b[0]); n=n%b[0]; if(q) parts.push(q+" "+(q===1?b[1]:b[2])); });
+  if(n) parts.push(String(n));
+  return parts.join(" "); }
+
+/* ============ Figuren ============ */
+var INK="#1D2B45";
+function eye(g,x,y,r,look){ look=look||[1,0];
+  S("circle",{cx:x,cy:y,r:r,fill:"#fff"},g);
+  S("circle",{cx:x+look[0]*r*.3,cy:y+look[1]*r*.3,r:r*.6,fill:INK},g);
+  S("circle",{cx:x+look[0]*r*.3+r*.22,cy:y+look[1]*r*.3-r*.25,r:r*.2,fill:"#fff"},g); }
+/* Hopsi, das Känguru — Ursprung zwischen den Füßen, schaut nach rechts */
+function drawHopsi(g,o){ o=o||{};
+  var B="var(--hop)", D="var(--hop-d)", L="var(--hop-l)";
+  S("path",{d:"M-12,-18 C-28,-16 -42,-8 -54,6",fill:"none",stroke:B,"stroke-width":11,"stroke-linecap":"round"},g);
+  S("ellipse",{cx:4,cy:-4,rx:21,ry:5.5,fill:D},g);
+  S("ellipse",{cx:-5,cy:-20,rx:14,ry:17,fill:B},g);
+  S("ellipse",{cx:2,cy:-42,rx:16,ry:25,fill:B,transform:"rotate(16 2 -42)"},g);
+  S("ellipse",{cx:8,cy:-40,rx:9,ry:17,fill:L,transform:"rotate(16 8 -40)"},g);
+  S("path",{d:"M3,-33 Q9,-27 16,-32",fill:"none",stroke:D,"stroke-width":1.8,"stroke-linecap":"round"},g);
+  if(o.wave) S("path",{d:"M12,-54 Q24,-66 30,-80",fill:"none",stroke:D,"stroke-width":5.5,"stroke-linecap":"round"},g);
+  else S("path",{d:"M10,-54 Q22,-50 21,-41",fill:"none",stroke:D,"stroke-width":5.5,"stroke-linecap":"round"},g);
+  S("ellipse",{cx:3,cy:-90,rx:5.5,ry:14,fill:B,transform:"rotate(-20 3 -90)"},g);
+  S("ellipse",{cx:12,cy:-91,rx:5.5,ry:14,fill:B,transform:"rotate(10 12 -91)"},g);
+  S("ellipse",{cx:12,cy:-90,rx:2.5,ry:8.5,fill:L,transform:"rotate(10 12 -90)"},g);
+  S("ellipse",{cx:12,cy:-71,rx:13.5,ry:12.5,fill:B},g);
+  S("ellipse",{cx:25,cy:-67,rx:10.5,ry:7.5,fill:B},g);
+  S("ellipse",{cx:26,cy:-65,rx:7.5,ry:4.8,fill:L},g);
+  S("ellipse",{cx:34,cy:-69,rx:3,ry:2.4,fill:INK},g);
+  eye(g,17,-74,4,o.look);
+  S("path",{d:o.sad?"M24,-59 Q28,-62 32,-59":"M23,-61 Q28,-57 32,-62",fill:"none",stroke:INK,"stroke-width":1.6,"stroke-linecap":"round"},g);
+  S("circle",{cx:17,cy:-64,r:3.2,fill:"#F29C9C",opacity:.6},g);
+  return g; }
+/* Schnapp, das Krokodil — Kopf schaut nach rechts, open 0..1 */
+function drawSchnapp(g,open,o){ o=o||{};
+  var a=(open==null?.6:open)*26, B="var(--croc)", D="var(--croc-d)", L="var(--croc-l)";
+  S("ellipse",{cx:-40,cy:-2,rx:18,ry:20,fill:D},g);
+  var lo=S("g",{transform:"rotate("+a+" -34 0)"},g);
+  S("path",{d:"M-44,-2 L40,-2 Q48,-2 48,5 Q48,12 40,12 L-30,15 Q-46,13 -44,-2Z",fill:B},lo);
+  S("path",{d:"M-30,-2 L40,-2 Q44,-2 44,1 L-30,2Z",fill:"#E8818A"},lo);
+  for(var x=-16;x<=34;x+=10) S("path",{d:"M"+x+",-2 l4,-7 l4,7Z",fill:"#fff"},lo);
+  var up=S("g",{transform:"rotate("+(-a)+" -34 0)"},g);
+  S("path",{d:"M-46,0 Q-48,-26 -22,-26 L38,-16 Q54,-13 54,-5 Q54,2 44,2 Z",fill:B},up);
+  for(var x2=-12;x2<=38;x2+=10) S("path",{d:"M"+x2+",1 l4,7 l4,-7Z",fill:"#fff"},up);
+  S("circle",{cx:46,cy:-10,r:1.8,fill:D},up); S("circle",{cx:50,cy:-9,r:1.8,fill:D},up);
+  S("circle",{cx:0,cy:-17,r:2,fill:L},up); S("circle",{cx:12,cy:-15,r:2,fill:L},up); S("circle",{cx:6,cy:-19,r:1.6,fill:L},up);
+  S("circle",{cx:-22,cy:-27,r:12,fill:B},up);
+  eye(up,-20,-29,7.5,o.look||[1,0]);
+  S("path",{d:"M-30,-38 Q-21,-43 -12,-37",fill:"none",stroke:D,"stroke-width":2.2,"stroke-linecap":"round"},up);
+  return g; }
+/* Ottilie, die Eule */
+function drawOttilie(g,o){ o=o||{};
+  var B="var(--owl)", D="var(--owl-d)", L="var(--owl-l)";
+  S("path",{d:"M-24,-66 L-30,-86 L-12,-72Z",fill:D},g); S("path",{d:"M24,-66 L30,-86 L12,-72Z",fill:D},g);
+  S("ellipse",{cx:0,cy:-40,rx:30,ry:38,fill:B},g);
+  S("ellipse",{cx:-28,cy:-36,rx:8,ry:20,fill:D,transform:"rotate(12 -28 -36)"},g);
+  if(o.wave) S("ellipse",{cx:32,cy:-58,rx:8,ry:20,fill:D,transform:"rotate(-40 32 -58)"},g);
+  else S("ellipse",{cx:28,cy:-36,rx:8,ry:20,fill:D,transform:"rotate(-12 28 -36)"},g);
+  S("ellipse",{cx:0,cy:-28,rx:19,ry:22,fill:L},g);
+  [[-7,-34],[7,-34],[0,-26],[-8,-20],[8,-20],[0,-13]].forEach(function(p){ S("path",{d:"M"+(p[0]-3)+","+p[1]+" q3,3 6,0",fill:"none",stroke:B,"stroke-width":1.6,"stroke-linecap":"round"},g); });
+  eye(g,-11,-56,9,o.look||[0,.2]); eye(g,11,-56,9,o.look||[0,.2]);
+  S("circle",{cx:-11,cy:-56,r:11.5,fill:"none",stroke:INK,"stroke-width":2},g);
+  S("circle",{cx:11,cy:-56,r:11.5,fill:"none",stroke:INK,"stroke-width":2},g);
+  S("path",{d:"M-1,-57 Q0,-59 1,-57",fill:"none",stroke:INK,"stroke-width":2},g);
+  S("path",{d:"M-4,-46 L4,-46 L0,-39Z",fill:"#F2A33A"},g);
+  S("path",{d:"M-10,-2 l-4,4 M-10,-2 l0,5 M-10,-2 l4,4 M10,-2 l-4,4 M10,-2 l0,5 M10,-2 l4,4",stroke:"#F2A33A","stroke-width":2.4,"stroke-linecap":"round"},g);
+  return g; }
+/* Rolli, die Kugel — Mittelpunkt bei (0,-r) */
+function drawRolli(g,o){ o=o||{}; var r=o.r||20;
+  var c=S("g",{},g);
+  S("circle",{cx:0,cy:-r,r:r,fill:"var(--roll)",stroke:"var(--roll-d)","stroke-width":2},c);
+  S("path",{d:"M"+(-r*.55)+","+(-r*1.55)+" A"+r*.8+","+r*.8+" 0 0 1 "+(r*.2)+","+(-r*1.8),fill:"none",stroke:"#fff","stroke-width":3,opacity:.6,"stroke-linecap":"round"},c);
+  var face=S("g",{},c);
+  eye(face,-r*.34,-r*1.14,r*.26,o.look||[1,0]); eye(face,r*.34,-r*1.14,r*.26,o.look||[1,0]);
+  S("path",{d:o.oh?"M"+(-r*.1)+","+(-r*.62)+" a"+r*.1+","+r*.12+" 0 1 0 "+r*.2+",0 a"+r*.1+","+r*.12+" 0 1 0 "+(-r*.2)+",0":"M"+(-r*.3)+","+(-r*.72)+" Q0,"+(-r*.45)+" "+(r*.3)+","+(-r*.72),fill:o.oh?INK:"none",stroke:INK,"stroke-width":1.8,"stroke-linecap":"round"},face);
+  return c; }
+var DRAW={hopsi:drawHopsi,schnapp:function(g,o){ return drawSchnapp(g,.55,o); },ottilie:drawOttilie,rolli:drawRolli};
+var BOX={hopsi:"-60 -108 100 118",schnapp:"-62 -48 120 70",ottilie:"-40 -92 80 100",rolli:"-24 -44 48 48"};
+function charSvg(kind,w,o){ var s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox",BOX[kind]); s.setAttribute("aria-hidden","true");
+  s.style.width=(w||60)+"px"; s.style.height="auto"; s.style.display="block"; s.style.overflow="visible";
+  DRAW[kind](S("g",{},s),o); return s; }
+
+/* Sprechblase im SVG */
+function bubbleSvg(g,x,y,txt,o){ o=o||{};
+  var fs=o.fs||17, lines=String(txt).split("\n"), wmax=0;
+  lines.forEach(function(l){ wmax=Math.max(wmax,l.length); });
+  var w=Math.max(60,wmax*fs*.5+26), hh=lines.length*fs*1.25+16;
+  var bx=x-(o.anchor==="right"?w-30:o.anchor==="mid"?w/2:30), by=y-hh-14;
+  var grp=S("g",{class:"bub"},g);
+  S("rect",{x:bx,y:by,width:w,height:hh,rx:14,fill:"var(--panel)",stroke:"var(--line)","stroke-width":2},grp);
+  S("path",{d:"M"+(x-8)+","+(by+hh-1)+" L"+x+","+(y-2)+" L"+(x+8)+","+(by+hh-1)+"Z",fill:"var(--panel)",stroke:"var(--line)","stroke-width":2,"stroke-linejoin":"round"},grp);
+  S("rect",{x:x-7,y:by+hh-3,width:14,height:4,fill:"var(--panel)"},grp);
+  lines.forEach(function(l,i){ T(bx+w/2,by+12+fs*.95+i*fs*1.25,l,{"text-anchor":"middle","font-size":fs,"font-weight":500,fill:"var(--ink)","font-family":"var(--ff)"},grp); });
+  return grp; }
+
+/* ============ Kästen ============ */
+function merk(title,formula,note){
+  return h("div",{class:"merk"},h("div",{class:"owlbox"},charSvg("ottilie",64)),
+    h("b",{class:"t",html:"Merk dir: "+title}), h("div",{class:"f",html:formula}), note?h("div",{class:"n",html:note}):null); }
+function oops(who,claim,fix){
+  return h("div",{class:"oops"},h("div",{class:"who",html:who}),h("div",{class:"claim",html:"&bdquo;"+claim+"&ldquo;"}),h("div",{class:"fix",html:fix})); }
+var SH_ICON={
+  knobel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3a2 2 0 1 0 0 4v3H9v-2a2 2 0 1 1 0-4z"/><path d="M15 14h4v6H5v-6h4"/></svg>',
+  wissen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9l-4.3 3.1L15.6 17 12 14.4 8.4 17l.9-4.9L5 9l5.1-1.4z"/></svg>',
+  lehrer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>'};
+var SH_NAME={knobel:"Zum Knobeln",wissen:"Schon gewusst?",lehrer:"Für die Lehrkraft"};
+var SH_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+function sheet(kind,title){ var kids=[].slice.call(arguments,2);
+  var inner=h("div",{class:"sh-in"},kids), body=h("div",{class:"sh-b"},h("div",{},inner));
+  var head=h("button",{class:"sh-h",type:"button","aria-expanded":"false"},h("span",{class:"sh-i",html:SH_ICON[kind]}),
+    h("span",{class:"sh-t"},h("b",{},SH_NAME[kind]),h("span",{html:title})),h("span",{class:"sh-c",html:SH_CHEV}));
+  var box=h("section",{class:"sheet "+kind},head,body);
+  head.addEventListener("click",function(){ var on=box.classList.toggle("on"); head.setAttribute("aria-expanded",on?"true":"false"); });
+  return box; }
+
+/* ============ Konfetti ============ */
+var CF=["#E48A3A","#3F9C5C","#7C5DC8","#EDB22C","#2F7FC9","#F29C9C"];
+function confetti(n){ n=n||40;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for(var i=0;i<n;i++){ var d=document.createElement("div"); d.className="confetti";
+    d.style.left=(Math.random()*100)+"vw"; d.style.background=pick(CF);
+    d.style.setProperty("--dx",(Math.random()*200-100)+"px"); d.style.setProperty("--r",(Math.random()*720-360)+"deg");
+    d.style.animationDelay=(Math.random()*.5)+"s"; d.style.animationDuration=(1.4+Math.random()*1.2)+"s";
+    document.body.append(d); (function(dd){ setTimeout(function(){ dd.remove(); },3200); })(d); } }
+
+/* ============ Tafelfrage ============ */
+var TFN=0;
+function tafel(q,a,o){ o=o||{};
+  var nr=++TFN, secs=o.time||30, left=0, timer=null;
+  var owl=h("div",{class:"owlbox"}); var owlSvg=charSvg("ottilie",82); owl.append(owlSvg);
+  var qd=h("div",{class:"q",html:q});
+  var ad=h("div",{class:"a",html:a});
+  var up=h("div",{class:"up"},h("b",{},"Tafeln hoch!"));
+  var ring=svgEl(36,36); S("circle",{cx:18,cy:18,r:14,fill:"none",stroke:"rgba(244,241,230,.25)","stroke-width":4},ring);
+  var arc=S("circle",{cx:18,cy:18,r:14,fill:"none",stroke:"var(--chalk-y)","stroke-width":4,"stroke-dasharray":"88 88","stroke-dashoffset":0,transform:"rotate(-90 18 18)","stroke-linecap":"round"},ring);
+  var cnum=h("span",{},secs+" s");
+  var clock=h("span",{class:"clock"},ring,cnum);
+  function setClock(){ cnum.textContent=left+" s"; arc.setAttribute("stroke-dashoffset",String(88*(1-left/secs))); }
+  var tsel=h("span",{style:"display:inline-flex;gap:4px"});
+  [15,30,60].forEach(function(s){ var b=h("button",{class:"cbtn",type:"button","aria-pressed":s===secs?"true":"false"},s+" s");
+    b.onclick=function(){ if(timer) return; secs=s; left=s; setClock(); [].forEach.call(tsel.children,function(x){ x.setAttribute("aria-pressed","false"); }); b.setAttribute("aria-pressed","true"); };
+    tsel.append(b); });
+  var go=h("button",{class:"cbtn go",type:"button"},"Los – schreibt!");
+  var sol=h("button",{class:"cbtn",type:"button"},"Auflösen");
+  var big=h("button",{class:"cbtn",type:"button",title:"Groß anzeigen"},"Groß");
+  var box;
+  function finish(){ clearInterval(timer); timer=null; left=0; setClock(); go.textContent="Nochmal";
+    up.classList.remove("on"); void up.offsetWidth; up.classList.add("on");
+    owlSvg.classList.remove("shake"); void owlSvg.getBoundingClientRect(); owlSvg.classList.add("shake"); }
+  go.onclick=function(){
+    if(timer){ finish(); return; }
+    ad.classList.remove("on"); left=secs; setClock(); go.textContent="Fertig!";
+    timer=setInterval(function(){ left--; setClock(); if(left<=0) finish(); },1000); };
+  sol.onclick=function(){ if(timer) finish(); ad.classList.toggle("on"); sol.textContent=ad.classList.contains("on")?"Verstecken":"Auflösen"; };
+  big.onclick=function(){ var on=box.classList.toggle("big"); big.textContent=on?"Klein":"Groß"; document.body.style.overflow=on?"hidden":""; };
+  var board=h("div",{class:"board"},owl,h("div",{class:"tt"},"Tafelfrage "+nr),qd,ad,
+    h("div",{class:"ctl"},tsel,clock,go,sol,big),up);
+  box=h("section",{class:"tafel"},board);
+  box.addEventListener("keydown",function(e){ if(e.key==="Escape"&&box.classList.contains("big")) big.onclick(); });
+  setClock(); cnum.textContent=secs+" s";
+  return box; }
+
+/* ============ Richtig / Falsch ============ */
+function richtigFalsch(items,o){ o=o||{};
+  var box=h("div",{class:"rf"}), fb=h("div",{class:"fb"}), done=0, good=0;
+  items.forEach(function(it){
+    var w=h("div",{class:"w hide",html:it.w}), row;
+    var bR=btn("richtig",function(){ ans(true); },"small"), bF=btn("falsch",function(){ ans(false); },"small");
+    function ans(v){ if(row.dataset.d) return; row.dataset.d=1; done++;
+      var ok=(v===it.r); if(ok) good++;
+      row.classList.add(ok?"ok":"no"); bR.disabled=bF.disabled=true;
+      (v?bR:bF).prepend(h("span",{class:"mark "+(ok?"ok":"no")},ok?"✓":"✗"));
+      w.innerHTML=(it.r?"<b>Richtig.</b> ":"<b>Falsch.</b> ")+it.w; w.classList.remove("hide");
+      if(done===items.length){ fb.className="fb "+(good===items.length?"ok":"no");
+        fb.innerHTML=good===items.length?"Alles richtig!":good+" von "+items.length+" richtig. Lies dir die Erklärungen durch.";
+        if(good===items.length) confetti(30); } }
+    row=h("div",{class:"row"},h("div",{html:it.s}),h("div",{class:"bb"},bR,bF),w);
+    box.append(row); });
+  return h("div",{},box,fb); }
+
+/* ============ Zahlenstrahl ============ */
+/* nl(svg,{x0,x1,y,lo,step,n,label:fn(i)->bool, color}) zeichnet Strahl ab Wert lo, n Striche */
+function numberLine(g,o){
+  var x0=o.x0, x1=o.x1, y=o.y, n=o.n, gap=(x1-x0-30)/n, col=o.color||"var(--ink)";
+  var X=function(v){ return x0+(v-o.lo)/o.step*gap; };
+  S("line",{x1:x0-(o.cut?20:0),y1:y,x2:x1,y2:y,stroke:col,"stroke-width":3,"stroke-linecap":"round"},g);
+  S("path",{d:"M"+(x1+2)+","+y+" l-14,-8 v16Z",fill:col},g);
+  if(!o.cut) S("line",{x1:x0,y1:y-12,x2:x0,y2:y+12,stroke:col,"stroke-width":3},g);
+  for(var i=0;i<=n;i++){ var x=x0+i*gap, lab=o.label?o.label(i):true;
+    if(i>0||o.cut) S("line",{x1:x,y1:y-(lab?10:7),x2:x,y2:y+(lab?10:7),stroke:col,"stroke-width":lab?2.5:2},g);
+    if(lab) T(x,y+34,fmt(o.lo+i*o.step),{"text-anchor":"middle","font-size":o.fs||20,"font-weight":500,fill:"var(--ink)"},g); }
+  return {X:X,gap:gap}; }
+
+/* ============ Sterne ============ */
+function starSvg(on){ return '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="'+(on?"var(--roll)":"none")+'" stroke="var(--roll-d)" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
+
+/* ============ Seitenmodell ============ */
+var PAGES=[]; function page(d){ PAGES.push(d); }
+/* Hüpf-Animation: g bekommt translate(x,y) scale(s) */
+function place(g,x,y,s,flip,rot){ g.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+") scale("+((flip?-1:1)*(s||1))+","+(s||1)+")"+(rot?" rotate("+rot+")":"")); }
+function hopTo(g,x0,x1,y,hgt,ms,s){ var flip=x1<x0;
+  return animP(ms,function(u){ var e=u; var x=x0+(x1-x0)*e, yy=y-4*hgt*e*(1-e);
+    place(g,x,yy,s,flip); }); }
+
+
+/* ============ Neue Figur: Nussi, das Eichhörnchen ============ */
+function drawNut(g,x,y,s){ s=s||1; var n=S("g",{transform:"translate("+x+","+y+") scale("+s+")"},g);
+  S("ellipse",{cx:0,cy:2,rx:8,ry:9,fill:"#B9773B",stroke:"#7A4A1E","stroke-width":1.4},n);
+  S("path",{d:"M-9,-2 Q0,-12 9,-2 Q0,-5 -9,-2Z",fill:"#7A4A1E"},n);
+  S("path",{d:"M0,-8 l1,-4",stroke:"#7A4A1E","stroke-width":2,"stroke-linecap":"round"},n);
+  S("ellipse",{cx:-3,cy:3,rx:2,ry:3.4,fill:"#fff",opacity:.35},n);
+  return n; }
+function drawNussi(g,o){ o=o||{};
+  var B="var(--nut)", D="var(--nut-d)", L="var(--nut-l)";
+  S("path",{d:"M-4,-8 C-46,-4 -58,-44 -40,-70 C-28,-90 -4,-96 4,-82 C-8,-76 -22,-62 -18,-44 C-14,-28 -2,-22 -4,-8Z",fill:L,stroke:D,"stroke-width":2},g);
+  S("path",{d:"M-12,-20 C-34,-24 -42,-48 -30,-66",fill:"none",stroke:D,"stroke-width":2,opacity:.5,"stroke-linecap":"round"},g);
+  S("ellipse",{cx:6,cy:-3,rx:13,ry:4.5,fill:D},g);
+  S("ellipse",{cx:5,cy:-26,rx:15,ry:20,fill:B},g);
+  S("ellipse",{cx:10,cy:-24,rx:8,ry:13,fill:L},g);
+  S("path",{d:"M4,-74 L2,-90 L12,-78Z",fill:D},g); S("path",{d:"M14,-74 L16,-90 L22,-76Z",fill:D},g);
+  S("circle",{cx:13,cy:-56,r:14,fill:B},g);
+  S("ellipse",{cx:25,cy:-51,rx:7.5,ry:5.8,fill:L},g);
+  S("circle",{cx:31,cy:-52,r:2.6,fill:INK},g);
+  eye(g,17,-59,3.8,o.look||[1,0]);
+  S("path",{d:o.sad?"M22,-44 Q26,-47 30,-44":"M21,-46 Q25,-42 29,-46",fill:"none",stroke:INK,"stroke-width":1.6,"stroke-linecap":"round"},g);
+  S("circle",{cx:19,cy:-49,r:3,fill:"#F29C9C",opacity:.55},g);
+  if(o.nut!==false) drawNut(g,22,-34,1);
+  S("path",{d:"M12,-38 Q20,-34 18,-28",fill:"none",stroke:D,"stroke-width":5,"stroke-linecap":"round"},g);
+  if(o.huh){ T(34,-80,"?",{"font-size":26,"font-weight":700,fill:"var(--owl)"},g); T(44,-92,"?",{"font-size":18,"font-weight":700,fill:"var(--owl)"},g); }
+  return g; }
+DRAW.nussi=drawNussi; BOX.nussi="-60 -100 100 108";
+/* Zauberhut für Ottilie (wird nach Ottilie in dieselbe Gruppe gezeichnet) */
+function drawHat(g){
+  S("path",{d:"M-24,-78 Q-4,-98 2,-132 Q8,-108 26,-80Z",fill:"#2E3E8C"},g);
+  S("ellipse",{cx:1,cy:-78,rx:32,ry:7,fill:"#24306E"},g);
+  [[0,-110],[10,-94],[-10,-90]].forEach(function(p,i){ T(p[0],p[1],"\u2605",{"font-size":i?9:12,fill:"#F5D660","text-anchor":"middle"},g); }); }
+DRAW.zauber=function(g,o){ drawOttilie(g,o); drawHat(g); return g; }; BOX.zauber="-40 -136 80 144";
+/* Schlangenkopf */
+function snakeHead(){ var s=svgEl(90,70); s.setAttribute("class","shead"); s.style.width="78px"; s.style.height="auto"; s.style.overflow="visible";
+  S("path",{d:"M0,44 Q20,30 40,36 Q66,20 80,34 Q88,44 78,54 Q62,64 40,54 Q20,56 0,58Z",fill:"var(--croc)"},s);
+  S("path",{d:"M84,44 l10,-3 m-10,3 l10,4",stroke:"#E8818A","stroke-width":2.4,"stroke-linecap":"round"},s);
+  eye(s,62,36,5,[1,0]); return s; }
+
+
+/* ============ Sortierspiel in Kästen ============ */
+function sortBins(items,bins,o){ o=o||{}; /* items: [[html,binIndex,erklärung?]] bins: [[symbol,label]] */
+  var sel=null, pile=h("div",{class:"chips",style:"justify-content:center"}), fb=h("div",{class:"fb"}), n=0, bx=[];
+  var cards=shuffle(items).map(function(it){ var c=h("button",{class:"chip",type:"button",style:"font-size:18px;font-weight:500",html:it[0]}); c._b=it[1]; c._w=it[2];
+    c.onclick=function(){ if(c.dataset.d) return; if(sel) sel.classList.remove("sel"); sel=c; c.classList.add("sel"); bx.forEach(function(b){ b.classList.add("hot"); }); };
+    pile.append(c); return c; });
+  var row=h("div",{class:"bins"});
+  bins.forEach(function(b,i){ var p=h("div",{class:"pile"}), el=h("div",{class:"bin",role:"button",tabindex:"0"},h("h5",{html:"<big>"+b[0]+"</big>"+b[1]}),p);
+    el.onclick=function(){ if(!sel) return; var c=sel;
+      if(c._b===i){ c.dataset.d=1; c.classList.remove("sel"); c.classList.add("ok"); c.style.fontSize="15px"; c.style.minHeight="36px"; p.append(c); n++;
+        fb.className="fb ok"; fb.innerHTML="&#10003; "+(c._w||"Passt.");
+        if(n===items.length){ fb.innerHTML="&#10003; Alles einsortiert!"; confetti(35); } }
+      else { c.classList.remove("wiggle"); void c.offsetWidth; c.classList.add("wiggle"); fb.className="fb no"; fb.innerHTML="&#10007; Da passt es nicht. Lies das Wort noch einmal genau."; }
+      sel=null; bx.forEach(function(x){ x.classList.remove("hot"); }); };
+    bx.push(el); row.append(el); });
+  return panel(null,pile,row,fb); }
+
+/* ============ Multiple Choice ============ */
+function mcq(q,opts,a,w){ var box=h("div",{class:"mc"}), fb=h("div",{class:"fb"}), done=false;
+  opts.forEach(function(o,i){ var b=h("button",{class:"chip",type:"button",html:o});
+    b.onclick=function(){ if(done) return;
+      if(i===a){ done=true; b.classList.add("ok"); fb.className="fb ok"; fb.innerHTML="&#10003; "+w; }
+      else { b.classList.add("no"); fb.className="fb no"; fb.innerHTML="&#10007; Das ist es nicht. Schau noch einmal genau hin."; } };
+    box.append(b); });
+  return h("div",{},q?h("div",{style:"font-size:19px;font-weight:500",html:q}):null,box,fb); }
+
+/* ============ Textaufgabe mit Hilfen ============ */
+var TAN=0;
+function textAufgabe(o){ /* o:{title, story(html mit <mark class=n|w|f>), hints:[html], a:number|{q,r}, unit, antwort, extra} */
+  var nr=++TAN, st=h("div",{class:"story",html:o.story}), hb=h("div",{}), k=0, fb=h("div",{class:"fb"});
+  var inp=h("input",{class:"in",inputmode:"numeric",style:"width:7em","aria-label":"Ergebnis"});
+  var ans=h("div",{class:"hide hint",style:"border-color:var(--ok)",html:"<b class='k' style='color:var(--ok)'>Antwortsatz</b>"+o.antwort});
+  var mk=btn("Wichtiges markieren",function(){ st.classList.toggle("mk"); mk.innerHTML=st.classList.contains("mk")?"Markierung aus":"Wichtiges markieren"; },"ghost small");
+  var hBtn=btn("Hilfe 1",function(){ if(k>=o.hints.length) return; hb.append(h("div",{class:"hint",html:"<b class='k'>Hilfe "+(k+1)+"</b>"+o.hints[k]})); k++;
+    hBtn.innerHTML=k<o.hints.length?"Hilfe "+(k+1):"Keine Hilfe mehr"; hBtn.disabled=k>=o.hints.length; },"small");
+  function check(){ var v=parseN(inp.value); if(isNaN(v)){ fb.className="fb"; fb.textContent="Gib eine Zahl ein."; return; }
+    if(v===o.a){ inp.className="in ok"; fb.className="fb ok"; fb.innerHTML="&#10003; Richtig! Jetzt fehlt nur noch der Antwortsatz. Schreib ihn in dein Heft, dann vergleiche."; ans.classList.remove("hide"); confetti(20); }
+    else { inp.className="in no"; fb.className="fb no"; fb.innerHTML="&#10007; Noch nicht."+(o.wrong&&o.wrong[v]?" "+o.wrong[v]:" Hol dir eine Hilfe oder rechne noch einmal nach."); } }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") check(); });
+  return h("div",{class:"panel"},h("div",{class:"ta-head"},h("span",{class:"nr"},"Textaufgabe "+nr),o.title?h("b",{style:"font-size:20px",html:o.title}):null),
+    st,o.extra||null,hb,h("div",{style:"display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px"},mk,hBtn,h("span",{style:"flex:1"}),inp,o.unit?h("span",{class:"unit"},o.unit):null,btn("Prüfen",check,"prim")),fb,ans); }
+
+/* ============ Tipp-Karten ============ */
+function tips(list){ return h("div",{class:"tips"},list.map(function(t,i){ return h("div",{class:"tip"},h("b",{class:"h"},h("span",{class:"c"},String(i+1)),h("span",{html:t[0]})),h("div",{html:t[1]})); })); }
+
+
+function heft(title,items){ var paper=h("div",{class:"heft"}), rows=[], k=0, stepMode=false;
+  paper.append(h("div",{class:"hh"},h("span",{class:"ht"},title),h("span",{class:"hd"},"Datum: ________")));
+  items.forEach(function(it){ var r=h("div",{class:"hz"}); if(typeof it==="string") r.innerHTML=it; else r.append(it); rows.push(r); paper.append(r); });
+  var bNext=btn("Nächste Zeile",function(){ if(k<rows.length){ rows[k].classList.remove("hid"); rows[k].classList.add("in"); k++; } upd(); },"prim");
+  var bMode=btn("Zeile für Zeile",function(){ stepMode=!stepMode; k=stepMode?0:rows.length; rows.forEach(function(r,i){ r.classList.toggle("hid",stepMode); r.classList.remove("in"); }); upd(); },"");
+  var bBig=btn("Groß (Beamer)",function(){ var on=wrap.classList.toggle("big"); bBig.innerHTML=on?"Klein":"Groß (Beamer)"; document.body.style.overflow=on?"hidden":""; },"ghost");
+  var bPrint=btn("Drucken",function(){ document.body.classList.add("prt"); wrap.classList.add("prtme"); setTimeout(function(){ try{ window.print(); }catch(e){} },50); },"ghost");
+  window.addEventListener("afterprint",function(){ document.body.classList.remove("prt"); wrap.classList.remove("prtme"); });
+  function upd(){ bNext.classList.toggle("hide",!stepMode); bNext.disabled=k>=rows.length; bMode.innerHTML=stepMode?"Alles zeigen":"Zeile für Zeile"; }
+  var wrap=h("div",{class:"heftwrap"},toolbar(bMode,bNext,h("span",{class:"sp"}),bBig,bPrint),paper);
+  wrap.addEventListener("keydown",function(e){ if(e.key==="Escape"&&wrap.classList.contains("big")) bBig.onclick(); });
+  upd(); return wrap; }
+
+/* ================================================================
    GEOMETRIE-ENGINE: Blatt, Geodreieck, Stift, 1:1-Eichung
    Alle Koordinaten auf dem Blatt sind Millimeter.
    ================================================================ */
@@ -5466,6 +6338,138 @@ function calHint(){ var el=h("div",{class:"calhint"});
 
 /* Arbeitsmodus: am Bildschirm oder mit echtem Geodreieck */
 function modeSeg(on){ return seg([{label:"Am Bildschirm",v:"screen"},{label:"Mit echtem Geodreieck (1:1)",v:"real"}],on,0); }
+
+/* ================================================================
+   ENGINE 2: Winkel, Bögen, Zirkel
+   Winkel in Grad, mathematisch gezählt (gegen den Uhrzeigersinn).
+   ================================================================ */
+function pol(c,r,deg){ var a=deg*Math.PI/180; return {x:c.x+r*Math.cos(a),y:c.y-r*Math.sin(a)}; }
+function mdeg(v){ return -Math.atan2(v.y,v.x)*180/Math.PI; }
+function n360(a){ a%=360; return a<0?a+360:a; }
+function degStr(a){ return String(Math.round(a))+"°"; }
+function arcD(c,r,a0,a1){ var sw=n360(a1-a0); if(sw<.01) sw=360;
+  if(sw>=359.99){ return "M"+(c.x+r).toFixed(2)+","+c.y.toFixed(2)+" a"+r+","+r+" 0 1 0 "+(-2*r)+",0 a"+r+","+r+" 0 1 0 "+(2*r)+",0"; }
+  var p=pol(c,r,a0), q=pol(c,r,a1);
+  return "M"+p.x.toFixed(2)+","+p.y.toFixed(2)+" A"+r+","+r+" 0 "+(sw>180?1:0)+" 0 "+q.x.toFixed(2)+","+q.y.toFixed(2); }
+function wedgeD(c,r,a0,a1){ var sw=n360(a1-a0); if(sw<.01||sw>=359.99) return arcD(c,r,0,360);
+  var p=pol(c,r,a0); return "M"+c.x.toFixed(2)+","+c.y.toFixed(2)+" L"+p.x.toFixed(2)+","+p.y.toFixed(2)+" "+arcD(c,r,a0,a1).replace(/^M[^A]*/,"")+"Z"; }
+function gArc(g,c,r,a0,a1,o){ o=o||{}; return S("path",{d:arcD(c,r,a0,a1),fill:"none",stroke:o.col||GEO_INK,"stroke-width":o.w||.4,"stroke-dasharray":o.dash||null,"stroke-linecap":"round"},g); }
+function gCirc(g,c,r,o){ o=o||{}; return S("circle",{cx:c.x.toFixed(2),cy:c.y.toFixed(2),r:r,fill:o.fill||"none",stroke:o.col||GEO_INK,"stroke-width":o.w||.4,"stroke-dasharray":o.dash||null,opacity:o.op==null?null:o.op},g); }
+/* Winkel: Bogen von a0 gegen den Uhrzeigersinn bis a1, mit Füllung und Beschriftung */
+function gAngle(g,Sp,a0,a1,o){ o=o||{}; var r=o.r||9, gr=S("g",{},g), c=o.col||GEO_RED;
+  if(o.fill!==false) S("path",{d:wedgeD(Sp,r,a0,a1),fill:o.fill||c,opacity:o.fop||.16},gr);
+  var sw=n360(a1-a0);
+  if(Math.abs(sw-90)<.01&&!o.noRight){ var m=pol(Sp,r*.42,a0+45); S("path",{d:arcD(Sp,r,a0,a1),fill:"none",stroke:c,"stroke-width":o.w||.42},gr); S("circle",{cx:m.x,cy:m.y,r:.6,fill:c},gr); }
+  else S("path",{d:arcD(Sp,r,a0,a1),fill:"none",stroke:c,"stroke-width":o.w||.42},gr);
+  if(o.lab){ var lp=pol(Sp,o.lr||(r+5.2),a0+(sw<.01?360:sw)/2); gLabel(gr,lp,o.lab,{col:c,fs:o.fs||4.6}); }
+  return gr; }
+var WART=[{k:"spitz",n:"spitzer Winkel",col:"#1F8A5B",t:"zwischen 0° und 90°"},{k:"recht",n:"rechter Winkel",col:"#2B6CB0",t:"genau 90°"},
+  {k:"stumpf",n:"stumpfer Winkel",col:"#B45F22",t:"zwischen 90° und 180°"},{k:"gestreckt",n:"gestreckter Winkel",col:"#7C5DC8",t:"genau 180°"},
+  {k:"erhaben",n:"erhabener Winkel",col:"#C8392B",t:"zwischen 180° und 360°"},{k:"voll",n:"voller Winkel",col:"#3A4150",t:"genau 360°"}];
+function wArt(a){ a=Math.round(a); return a<90?WART[0]:a===90?WART[1]:a<180?WART[2]:a===180?WART[3]:a<360?WART[4]:WART[5]; }
+
+/* Geodreieck auf einen Winkel legen: Null auf S, Kante auf einem Schenkel, der Winkel liegt unter dem Geodreieck */
+function snapAngle(gg,Sp,onEdge,all){ var z=gg.zero(); if(vdist(z,Sp)>4) return null; var cur=-gg.st.a, best=null, bd=99;
+  onEdge.forEach(function(t){ [t,t+180].forEach(function(th){ var dv=Math.abs(normA(th-cur,0)); if(dv>8) return;
+    var ok=(all||[]).every(function(s){ return n360(s-th)<=180.01; }); if(!ok) return; if(dv<bd){ bd=dv; best=th; } }); });
+  return best==null?null:{x:Sp.x,y:Sp.y,a:-best}; }
+function rowsHi(gg,row){ gg.el.classList.toggle("rA",row==="A"); gg.el.classList.toggle("rB",row==="B"); }
+
+/* ---------- Zirkel ---------- */
+function Zirkel(sh,o){ o=o||{}; var st={N:o.N||{x:100,y:60},r:o.r||20,a:o.a||0}, LG=o.leg||46;
+  var g=S("g",{class:"zk"},o.layer||sh.tool), mode="none", trace=null, tpts=[], cov=new Array(360).fill(false), sweep=0;
+  var zk={el:g,st:st};
+  function geom(){ var u=pol({x:0,y:0},1,st.a), Lp=vadd(st.N,vmul(u,st.r)), mid=vmul(vadd(st.N,Lp),.5), n=pol({x:0,y:0},1,st.a+90);
+    var hh=Math.sqrt(Math.max(LG*LG-st.r*st.r/4,16)), H=vadd(mid,vmul(n,hh)), G=vadd(H,vmul(n,10)); return {u:u,L:Lp,H:H,G:G,n:n}; }
+  function leg(p0,p1,w0,w1,fill,stroke){ var d=vnorm(vsub(p1,p0)), q={x:-d.y,y:d.x};
+    var pts=[vadd(p0,vmul(q,w0/2)),vadd(p1,vmul(q,w1/2)),vsub(p1,vmul(q,w1/2)),vsub(p0,vmul(q,w0/2))];
+    return S("path",{d:"M"+pts.map(function(p){ return p.x.toFixed(2)+","+p.y.toFixed(2); }).join(" L")+"Z",fill:fill,stroke:stroke||"none","stroke-width":.25,"stroke-linejoin":"round"},g); }
+  function render(){ clr(g); var m=geom(), N=st.N, L=m.L, H=m.H;
+    var sh0=S("g",{transform:"translate(1.2,1.8)",opacity:.22,filter:"url(#"+sh.id+"b)"},g);
+    [[H,N],[H,L],[H,m.G]].forEach(function(s){ S("line",{x1:s[0].x,y1:s[0].y,x2:s[1].x,y2:s[1].y,stroke:"#000","stroke-width":3.4,"stroke-linecap":"round"},sh0); });
+    var dN=vnorm(vsub(N,H)), nTip=vsub(N,vmul(dN,4.2));
+    leg(H,nTip,4.4,2.2,"#5B6775","#36404B"); S("line",{x1:H.x,y1:H.y,x2:nTip.x,y2:nTip.y,stroke:"rgba(255,255,255,.45)","stroke-width":.5},g);
+    S("line",{x1:nTip.x,y1:nTip.y,x2:N.x,y2:N.y,stroke:"#9AA6B2","stroke-width":.7,"stroke-linecap":"round"},g);
+    var dL=vnorm(vsub(L,H)), p1=vsub(L,vmul(dL,11)), p2=vsub(L,vmul(dL,3.2));
+    leg(H,p1,4.4,3,"#5B6775","#36404B"); S("line",{x1:H.x,y1:H.y,x2:p1.x,y2:p1.y,stroke:"rgba(255,255,255,.45)","stroke-width":.5},g);
+    leg(p1,vsub(L,vmul(dL,7)),3.4,3.4,"#2F7DBA","#1F5C8C");
+    leg(vsub(L,vmul(dL,7)),p2,3.2,1.6,"#E9C79C","#C49C6A");
+    leg(p2,L,1.6,.25,"#2E3440");
+    var gG=S("g",{},g); leg(H,m.G,3.8,3.2,"#2E3440");
+    S("circle",{cx:m.G.x,cy:m.G.y,r:2.1,fill:"#3E4652"},gG);
+    for(var i=1;i<5;i++){ var p=vadd(H,vmul(vsub(m.G,H),.2*i)), q={x:-m.n.y,y:m.n.x}; S("line",{x1:p.x+q.x*1.6,y1:p.y+q.y*1.6,x2:p.x-q.x*1.6,y2:p.y-q.y*1.6,stroke:"#55606C","stroke-width":.35},g); }
+    S("circle",{cx:H.x,cy:H.y,r:4.6,fill:"url(#"+sh.id+"k)",stroke:"#36404B","stroke-width":.35},g);
+    S("circle",{cx:H.x,cy:H.y,r:1.3,fill:"#36404B"},g);
+    S("circle",{class:"zkgrip",cx:m.G.x,cy:m.G.y,r:7,fill:"rgba(0,0,0,0)"},g);
+    if(o.onRender) o.onRender(zk,m); }
+  zk.geom=geom; zk.render=render;
+  zk.lead=function(){ return geom().L; };
+  zk.set=function(t){ if(t.N) st.N={x:t.N.x,y:t.N.y}; if(t.r!=null) st.r=t.r; if(t.a!=null) st.a=t.a; render(); };
+  zk.moveTo=function(t,ms){ var s0={x:st.N.x,y:st.N.y,r:st.r,a:st.a}, t1={x:t.N?t.N.x:s0.x,y:t.N?t.N.y:s0.y,r:t.r!=null?t.r:s0.r,a:t.a!=null?t.a:s0.a};
+    return animP(ms||700,function(u){ var e=ease(u); st.N={x:s0.x+(t1.x-s0.x)*e,y:s0.y+(t1.y-s0.y)*e}; st.r=s0.r+(t1.r-s0.r)*e; st.a=s0.a+(t1.a-s0.a)*e; render(); }); };
+  zk.mode=function(m){ mode=m; g.style.cursor=m==="none"?"default":"grab"; };
+  zk.newTrace=function(col){ trace=S("polyline",{fill:"none",stroke:col||GEO_INK,"stroke-width":.42,"stroke-linecap":"round","stroke-linejoin":"round",points:""},o.ink||sh.ink); tpts=[]; cov=new Array(360).fill(false); sweep=0; };
+  zk.coverage=function(){ return cov.filter(Boolean).length; };
+  zk.sweep=function(){ return sweep; };
+  function addTrace(a0,a1){ if(!trace) return; var n=Math.max(1,Math.ceil(Math.abs(a1-a0)/2));
+    for(var i=1;i<=n;i++){ var a=a0+(a1-a0)*i/n; tpts.push(pol(st.N,st.r,a)); }
+    for(var bb=Math.floor(Math.min(a0,a1));bb<Math.max(a0,a1);bb++) cov[Math.floor(n360(bb))%360]=true;
+    if(tpts.length===n) tpts.unshift(pol(st.N,st.r,a0));
+    sweep+=Math.abs(a1-a0); trace.setAttribute("points",tpts.map(function(p){ return p.x.toFixed(2)+","+p.y.toFixed(2); }).join(" ")); }
+  zk.spinTo=function(a1,ms){ var a0=st.a; var last=a0;
+    return animP(ms||1200,function(u){ var a=a0+(a1-a0)*ease(u); addTrace(last,a); last=a; st.a=a; render(); }); };
+  var pid=null, off=null, lastAng=0;
+  g.addEventListener("pointerdown",function(e){ if(mode==="none"||pid!=null) return; e.preventDefault(); e.stopPropagation(); pid=e.pointerId; sh.busy=true; var p=sh.toW(e);
+    off=vsub(st.N,p); lastAng=mdeg(vsub(p,st.N)); g.classList.add("drag");
+    window.addEventListener("pointermove",mv); window.addEventListener("pointerup",up); window.addEventListener("pointercancel",up); if(o.onGrab) o.onGrab(zk,mode); });
+  function mv(e){ if(e.pointerId!==pid) return; e.preventDefault(); var p=sh.toW(e);
+    if(mode==="move"){ var N=vadd(p,off); N.x=Math.max(4,Math.min(sh.W-4,N.x)); N.y=Math.max(4,Math.min(sh.H-4,N.y)); if(o.snapN){ var s=o.snapN(N); if(s) N=s; } st.N=N; render(); }
+    else if(mode==="open"){ var t=o.openTo?o.openTo(p,zk):{r:vdist(p,st.N),a:mdeg(vsub(p,st.N))}; if(t){ st.r=t.r; st.a=t.a; render(); } }
+    else if(mode==="spin"){ var an=mdeg(vsub(p,st.N)), d=normA(an-lastAng,0); lastAng=an; var a0=st.a; st.a+=d; addTrace(a0,st.a); render(); }
+    if(o.onMove) o.onMove(zk,mode); }
+  function up(e){ if(e.pointerId!==pid) return; pid=null; sh.busy=false; g.classList.remove("drag");
+    window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",up); window.removeEventListener("pointercancel",up); if(o.onUp) o.onUp(zk,mode); }
+  render(); return zk; }
+
+/* ---------- Aufgaben fürs Heft (auf Papier) ---------- */
+function paperCard(title,gens){ var sh=Sheet({w:200,h:110}), say=sayBox(""), sol=h("div",{class:"hide"},sh.wrap), cur=null, k=-1;
+  function next(){ k=(k+1)%gens.length; cur=gens[k](); say.innerHTML="<b>Aufgabe:</b> "+cur.t+"<small>Zeichne in dein Heft. Dann vergleiche mit der Lösung.</small>"; sol.classList.add("hide"); bS.textContent="Lösung zeigen"; }
+  var bS=btn("Lösung zeigen",function(){ var show=sol.classList.contains("hide"); if(show){ clr(sh.given); clr(sh.ink); clr(sh.marks); cur.sol(sh); } sol.classList.toggle("hide",!show); bS.textContent=show?"Lösung verbergen":"Lösung zeigen"; },"small");
+  next();
+  return block("heftauf",title,stage(h("div",{class:"papertag"},h("span",{},"&#9998;"),h("b",{},"Auf Papier"),h("span",{},"mit Bleistift, Geodreieck und Zirkel")),say,sol,toolbar(bS,h("span",{class:"sp"}),btn("Nächste Aufgabe",next,"prim")))); }
+
+/* ---------------- Wortspeicher Geometrie (nur in der Jahresdatei mit Sprachhilfe) ---------------- */
+if(window.OMdaz) page({id:"w0", part:0, short:"Wörter der Geometrie", title:"Wörter der Geometrie",
+ lead:"Diese Wörter brauchst du in diesem Kapitel. Die Farbe zeigt den Artikel: <b class='a-der'>der</b>, <b class='a-die'>die</b>, <b class='a-das'>das</b>. Tipp auf eine Karte, dann hörst du das Wort.",
+ build:function(root){ var Z=OMdaz, p=Z.pic;
+  var W=[{a:"der",w:"Punkt",pl:"die Punkte",pic:p.punkt,s:"Der Punkt P liegt auf der Geraden g."},
+   {a:"die",w:"Strecke",pl:"die Strecken",pic:p.strecke,s:"Die Strecke AB ist 5 cm lang."},
+   {a:"der",w:"Strahl",pl:"die Strahlen",pic:p.strahl,s:"Ein Strahl hat einen Anfangspunkt."},
+   {a:"die",w:"Gerade",pl:"die Geraden",pic:p.gerade,s:"Eine Gerade hat kein Ende."},
+   {a:"das",w:"Geodreieck",pl:"die Geodreiecke",pic:p.geodreieck,s:"Ich lege das Geodreieck an."},
+   {a:"die",w:"Normale",pl:"die Normalen",pic:p.normal,s:"Die Normale steht normal auf g."},
+   {a:"der",w:"Abstand",pl:"die Abstände",pic:p.normal,s:"Der Abstand von P zu g ist 3 cm."},
+   {a:"die",w:"Parallele",pl:"die Parallelen",pic:p.parallel,s:"f ist eine Parallele zu g."},
+   {a:"der",w:"Winkel",pl:"die Winkel",pic:p.winkel,s:"Der Winkel α ist 40° groß."},
+   {a:"der",w:"Scheitel",pl:"die Scheitel",pic:p.scheitel,s:"Die Null liegt auf dem Scheitel."},
+   {a:"der",w:"Schenkel",pl:"die Schenkel",pic:p.schenkel,s:"Ein Winkel hat zwei Schenkel."},
+   {a:"der",w:"Kreis",pl:"die Kreise",pic:p.kreis,s:"Ich zeichne einen Kreis mit dem Zirkel."},
+   {a:"der",w:"Mittelpunkt",pl:"die Mittelpunkte",pic:p.mittelpunkt,s:"M ist der Mittelpunkt des Kreises."},
+   {a:"der",w:"Radius",pl:"die Radien",pic:p.radius,s:"Der Radius ist 3 cm lang."},
+   {a:"der",w:"Durchmesser",pl:"die Durchmesser",pic:p.durchmesser,s:"Der Durchmesser ist doppelt so lang wie der Radius."},
+   {a:"der",w:"Zirkel",pl:"die Zirkel",pic:p.zirkel,s:"Ich stelle den Zirkel auf 3 cm ein."},
+   {a:"die",w:"Sehne",pl:"die Sehnen",pic:p.sehne,s:"Die Sehne verbindet zwei Punkte auf dem Kreis."},
+   {a:"die",w:"Tangente",pl:"die Tangenten",pic:p.tangente,s:"Die Tangente berührt den Kreis in einem Punkt."}];
+  var V=[{w:"zeichnen",s:"Ich zeichne eine Gerade."},{w:"messen",s:"Ich messe die Strecke."},{w:"anlegen",s:"Ich lege das Geodreieck an der Geraden an."},
+   {w:"markieren",s:"Ich markiere den Punkt mit einem Kreuz."},{w:"verbinden",s:"Ich verbinde A und B."},{w:"beschriften",s:"Ich beschrifte den Punkt mit P."},
+   {w:"einstechen",s:"Ich steche den Zirkel in M ein."},{w:"ablesen",s:"Ich lese 50° ab."}];
+  var SZ=["Der Punkt P liegt auf der Geraden g.","Der Punkt Q liegt nicht auf der Geraden g.","Die Gerade n steht normal auf g.","Die Gerade f ist parallel zu g.",
+   "Der Winkel α ist 65° groß. Er ist ein spitzer Winkel.","Der Kreis hat den Mittelpunkt M und den Radius 3 cm.","Die Strecke AB ist 4,5 cm lang."];
+  root.append(block(null,"Wortspeicher",Z.wortspeicher({words:W,verbs:V,satz:SZ})));
+  root.append(block("spiel","der, die oder das?",stage(Z.artikelSpiel(W))));
+  root.append(sheet("lehrer","Für Kinder mit Deutsch als Zweitsprache",prose("Oben links in der Leiste gibt es den Knopf <b>Vorlesen</b>. Ist er an, liest das iPad jeden Text vor, auf den man tippt: Merksätze, Erklärungen, Tafelfragen.",
+   "Die Farben für der, die, das sind in allen Kapiteln gleich. Die Satzmuster eignen sich zum Nachsprechen und als Vorlage für die Antworten bei den Tafelfragen.")));
+ }});
 
 /* ================================================================
    STATIONEN
@@ -5917,6 +6921,614 @@ page({id:"n5", part:12, short:"Fehlerjagd & Tafelrunde", title:"Schnapp hat geze
     tafel("Zeichne eine Gerade g und einen Punkt P mit d(g, P) = 3 cm.","Normale durch P zeichnen, auf ihr 3 cm abmessen.<small>Kontrolle: Der Abstand wird im rechten Winkel gemessen.</small>",{time:60})));
  }});
 
+/* ================================================================
+   STATIONEN 13 PARALLELE · 14 WINKEL
+   ================================================================ */
+TAGN.heftauf="Ins Heft";
+function geoAway(geo,sh){ return geo.set({x:sh.W/2,y:sh.H+70,a:0},600); }
+function cm1(v){ return (Math.round(v)/10).toFixed(1).replace(".",",").replace(",0",""); }
+
+/* ---------------- Teil 13: Parallele ---------------- */
+page({id:"p1", part:13, short:"Was heißt parallel?", title:"Immer gleich weit weg",
+ lead:"Ottilie sucht Punkte, die genau so weit von der Geraden g entfernt sind wie der Punkt R. Wo liegen all diese Punkte?",
+ build:function(root){
+  var sh=Sheet({w:200,h:120}), L={p:{x:100,y:62},d:dirOf(-8)}, n={x:-L.d.y,y:L.d.x}, R=vadd(vadd(L.p,vmul(L.d,-58)),vmul(n,-20)), dR=20;
+  var gT=S("g",{},sh.given), gP=S("g",{},sh.ink), gS=S("g",{},sh.marks), good={"-1":0,"1":0}, shown={"-1":false,"1":false}, nrm={};
+  gInf(gT,L,sh.bounds,{col:GEO_BLUE,w:.5}); gLabel(gT,vadd(clipLine(L,{x0:6,y0:6,x1:194,y1:114})[1],{x:-3,y:5}),"g",{col:GEO_BLUE,it:true});
+  gCross(gT,R,"R",{col:GEO_RED,off:{x:-3.6,y:-3}}); var fR=lineFoot(R,L); gLine(gT,R,fR,{col:GEO_RED,w:.35,dash:"1.2 1"}); gLabel(gT,vadd(vmul(vadd(R,fR),.5),vmul(L.d,-6)),"2 cm",{col:GEO_RED,fs:3.8});
+  var say=sayBox("Tipp auf das Blatt und setz einen Punkt, der <b>genau 2 cm</b> von g entfernt ist. <small>Ottilie misst sofort nach. Grün heißt: passt.</small>");
+  sh.svg.addEventListener("pointerdown",function(e){ if(e.target.closest(".hdl")) return; var p=sh.toW(e), d=lineDist(p,L), side=lineSide(p,L)>0?1:-1;
+    if(p.y<3||p.y>117) return; var ok=Math.abs(d-dR)<=2.2, f0=lineFoot(p,L), nv=vnorm(vsub(p,f0));
+    if(ok){ p=vadd(f0,vmul(nv,dR)); good[side]++; nrm[side]=nv; }
+    var f2=lineFoot(p,L); gLine(gP,p,f2,{col:ok?GEO_GREEN:GEO_RED,w:.3,dash:"1 1",op:.7}); gCross(gP,p,null,{col:ok?GEO_GREEN:GEO_RED,s:1.3});
+    if(!ok) gLabel(gP,vadd(p,{x:0,y:-4}),mm(d)+" mm",{col:GEO_RED,fs:3.2});
+    var sides=Object.keys(good).filter(function(k){ return good[k]>=4; });
+    if(ok&&good[side]>=4&&!shown[side]){ shown[side]=true; var Lp={p:vadd(L.p,vmul(nrm[side],dR)),d:L.d};
+      var ln=gInf(gS,Lp,sh.bounds,{col:GEO_GREEN,w:.55}); ln.style.strokeDasharray="400"; ln.style.strokeDashoffset="400"; ln.style.transition="stroke-dashoffset 1.2s"; setTimeout(function(){ ln.style.strokeDashoffset="0"; },30);
+      say.innerHTML=sides.length<2?"Siehst du es? Die grünen Punkte liegen alle auf <b>einer Geraden</b>. Sie ist überall 2 cm von g entfernt und trifft g nie. <small>Gibt es auf der anderen Seite von g auch solche Punkte?</small>":
+        "Es gibt <b>zwei</b> Geraden mit lauter Punkten im Abstand 2 cm: eine über g und eine unter g. Beide sind <b>parallel</b> zu g."; if(sides.length===2) confetti(35); }
+    else if(!ok) say.innerHTML="Der Punkt ist <b>"+mm(d)+" mm</b> von g entfernt. Gesucht sind 20 mm. <small>Der Abstand wird immer im rechten Winkel gemessen.</small>";
+    else if(!shown[side]) say.innerHTML="Passt! Noch "+(4-good[side])+" Punkt"+(4-good[side]===1?"":"e")+" auf dieser Seite. <small>Setz sie ruhig weit auseinander.</small>"; });
+  root.append(block("probier","Setz Punkte im Abstand 2 cm",stage(sh.wrap,say,toolbar(btn("Von vorn",function(){ clr(gP); clr(gS); good={"-1":0,"1":0}; shown={"-1":false,"1":false}; say.innerHTML="Tipp auf das Blatt und setz einen Punkt, der <b>genau 2 cm</b> von g entfernt ist."; },"small")))));
+  root.append(merk("Parallel","Zwei Geraden sind <b>parallel</b>, wenn sie überall gleich weit voneinander entfernt sind. Sie haben <b>keinen</b> Schnittpunkt.<br>Man schreibt <b>f &#8741; g</b>. Nicht parallel: <b>f &#8742; h</b>.",
+    "Alle Punkte, die von g genau 2 cm entfernt sind, liegen auf <b>zwei</b> Parallelen zu g."));
+
+  /* B: parallel oder nicht? An zwei Stellen messen */
+  var sh2=Sheet({w:200,h:100}), g1={p:{x:100,y:70},d:{x:1,y:0}}, ang=4, off=34, gB=S("g",{},sh2.given), gM=S("g",{},sh2.marks), say2=sayBox(""), hA;
+  function hL(){ return {p:{x:100,y:70-off},d:dirOf(-ang)}; }
+  function draw2(){ clr(gB); clr(gM); var h2=hL();
+    gInf(gB,g1,sh2.bounds,{col:GEO_BLUE,w:.5}); gLabel(gB,{x:192,y:74.5},"g",{col:GEO_BLUE,it:true});
+    gInf(gB,h2,sh2.bounds,{col:GEO_OWL,w:.5}); var e=clipLine(h2,{x0:4,y0:4,x1:196,y1:96}); gLabel(gB,vadd(e[1],{x:-3,y:-4}),"h",{col:GEO_OWL,it:true});
+    [40,160].forEach(function(x){ var q=lineX({p:{x:x,y:0},d:{x:0,y:1}},h2); if(!q) return; var f={x:x,y:70}; gLine(gM,q,f,{col:GEO_RED,w:.4}); gRight(gM,f,{x:1,y:0},{x:0,y:-1},{r:3,w:.3,col:GEO_RED});
+      gLabel(gM,{x:x+(x<100?-8:8),y:(q.y+70)/2},mm(70-q.y)+" mm",{col:GEO_RED,fs:3.8}); });
+    var X=lineX(g1,h2), a=Math.abs(ang);
+    say2.innerHTML=a<.01?"Links und rechts gleich weit: <b>h &#8741; g</b>. Die beiden Geraden treffen einander nie.":
+      "Links "+mm(70-lineX({p:{x:40,y:0},d:{x:0,y:1}},h2).y)+" mm, rechts "+mm(70-lineX({p:{x:160,y:0},d:{x:0,y:1}},h2).y)+" mm: <b>h &#8742; g</b>. "+(X?"Weit "+(X.x>100?"rechts":"links")+" außerhalb des Blattes schneiden sie einander, "+cm1(Math.abs(X.x-100))+" cm von der Mitte entfernt.":"")+
+      "<small>Dreh h am Griff. Bei 0° rastet sie ein.</small>"; }
+  hA=dragHandle(sh2,sh2.marks.parentNode,function(){ return vadd(hL().p,vmul(hL().d,80)); },function(p){ var a=mdeg(vsub(p,hL().p)); if(p.x<100) a=a-180; a=normA(a,0); ang=Math.abs(a)<.6?0:Math.max(-12,Math.min(12,a)); draw2(); },{r:5});
+  draw2();
+  root.append(block("probier","Parallel oder nur fast?",P("Mit dem Auge sieht man es oft nicht. Darum misst man den Abstand <b>an zwei Stellen</b>, die weit auseinander liegen."),stage(sh2.wrap,say2)));
+  root.append(block("spiel","In welchen Buchstaben stecken Parallelen?",P("Tipp einen Buchstaben an und dann die richtige Kiste."),
+    sortBins([["E",0,"Die drei waagrechten Striche sind parallel."],["H",0,"Die zwei senkrechten Striche sind parallel."],["N",0,"Die zwei senkrechten Striche sind parallel."],["Z",0,"Der obere und der untere Strich sind parallel."],["U",0,"Die zwei senkrechten Striche sind parallel."],["F",0,"Die zwei waagrechten Striche sind parallel."],
+      ["A",1,"Die Striche treffen einander oben."],["V",1,"Die Striche treffen einander unten."],["X",1,"Die Striche schneiden einander."],["T",1,"Die Striche stehen normal aufeinander, nicht parallel."],["L",1,"Die Striche stehen normal aufeinander."],["K",1,"Kein Strich ist zu einem anderen parallel."]].map(function(x){ return ["<span style='font:700 34px var(--ff);letter-spacing:0'>"+x[0]+"</span>",x[1],x[2]]; }),
+      [["&#8741;","hat Parallelen"],["&#8742;","keine Parallelen"]])));
+  root.append(tafel("Wie viele Schnittpunkte haben zwei parallele Geraden?","Keinen."));
+  root.append(tafel("Nenne drei Dinge in der Klasse, die parallele Kanten haben.","Zum Beispiel: Tafel, Heft, Fensterrahmen, Tischkanten, Linien im Heft."));
+ }});
+
+page({id:"p2", part:13, short:"Parallele konstruieren", title:"Eine Parallele konstruieren",
+ lead:"Für Parallelen hat das Geodreieck die <b>Hilfslinien</b>. Sie laufen alle parallel zur Zeichenkante.",
+ build:function(root){
+  var box={x:20,y:6,w:160,h:104}, sh=Sheet({w:200,h:126,crop:box}), gT=S("g",{},sh.given), res=S("g",{},sh.marks), T0=null, kind="P", mode="screen", sides={}, drawn=false;
+  var cb=critBar(["1 &nbsp;Hilfslinie liegt auf g","2 &nbsp;Kante geht durch P"]), say=sayBox("");
+  function gyOf(gg){ return gg.toLocal(lineFoot(gg.zero(),T0.L)).y; }
+  function snapP(gg){ if(!T0) return null; var E=gg.edge(); if(lineAngle(E.d,T0.L.d)>6) return null;
+    var th=dirDeg(T0.L.d), a=normA(th,gg.st.a); if(Math.abs(a-gg.st.a)>90) a=normA(th+180,gg.st.a);
+    var t={x:gg.st.x,y:gg.st.y,a:a}, up=vrot({x:0,y:1},a), z={x:t.x,y:t.y};
+    function locY(p){ return vrot(vsub(p,z),-a).y; }
+    var gy=locY(lineFoot(z,T0.L)); if(gy>-1) return null;
+    if(kind==="P"){ var yP=locY(T0.P); if(Math.abs(yP)>4) return null; z=vadd(z,vmul(up,yP)); }
+    else { var k=Math.round(-gy/5); if(k<2||k>14||Math.abs(gy+5*k)>2.5) return null; z=vadd(z,vmul(up,gy+5*k)); }
+    return {x:z.x,y:z.y,a:a}; }
+  var geo=Geo(sh,{x:100,y:190,a:0,snap:snapP,onChange:upd,onMove:upd});
+  geo.task=function(){ return T0; };
+  function newTask(){ clr(gT); clr(res); clr(sh.ink); sides={}; drawn=false; bDraw.disabled=false;
+    var t=randLineTask(sh,box,14,38); T0={L:t.L}; var nn={x:-T0.L.d.y,y:T0.L.d.x};
+    if(kind==="P"){ T0.P=t.P; T0.d=lineDist(t.P,T0.L); }
+    else { T0.d=pick([15,20,25,30]); T0.L={p:{x:100,y:58+rnd(-3,3)},d:dirOf(rnd(-25,25))}; }
+    gInf(gT,T0.L,sh.bounds,{col:GEO_BLUE,w:.5}); var e=clipLine(T0.L,{x0:box.x+6,y0:box.y+6,x1:box.x+box.w-6,y1:box.y+box.h-6}); gLabel(gT,vadd(e[1],{x:-3,y:-4}),"g",{col:GEO_BLUE,it:true});
+    if(kind==="P") gCross(gT,T0.P,"P",{off:{x:3,y:-3.4}});
+    cb.set(0,""); cb.set(1,""); cb.querySelectorAll("span")[1].innerHTML=kind==="P"?"2 &nbsp;Kante geht durch P":"2 &nbsp;Kante ist "+cm1(T0.d)+" cm von g entfernt";
+    if(mode==="screen") geo.set({x:100,y:190,a:0}); else txtReal(); upd(geo); }
+  function upd(gg){ if(mode!=="screen"||!T0) return; var E=gg.edge(), ang=lineAngle(E.d,T0.L.d), gy=gyOf(gg);
+    var c1=ang<.8&&gy<-1, c2=kind==="P"?Math.abs(gg.toLocal(T0.P).y)<.6:Math.abs(gy+T0.d)<.6;
+    cb.set(0,c1?"ok":ang<6?"near":""); cb.set(1,c1&&c2?"ok":"");
+    if(drawn) return;
+    say.innerHTML=c1&&c2?"Gut angelegt! Tipp auf <b>Linie ziehen</b>.":c1?(kind==="P"?"Die Hilfslinien laufen parallel zu g. Jetzt <b>schieb</b> das Geodreieck, bis die Kante durch P geht. <small>g muss dabei unter dem Geodreieck bleiben.</small>":
+      "Parallel ist es schon. Schieb das Geodreieck, bis g genau auf der Hilfslinie mit der kleinen <b>"+cm1(T0.d)+"</b> liegt. <small>Die kleinen Zahlen sagen, wie viele Zentimeter die Hilfslinie von der Kante weg ist.</small>"):
+      "Zieh das Geodreieck herauf und dreh es, bis eine <b>Hilfslinie</b> genau auf g liegt. <small>Das Geodreieck liegt dabei über g, die Kante zeigt zu "+(kind==="P"?"P":"der Seite, wo die Parallele hin soll")+".</small>"; }
+  var bDraw=btn("&#9999;&#65039; Linie ziehen",async function(){ bDraw.disabled=true; await geo.drawEdge(-74,74); var E=geo.edge(); drawn=true; await wait(200); await geoAway(geo,sh); evaluate(E); },"prim");
+  function evaluate(E){ var a=lineAngle(E.d,T0.L.d), d=lineDist(E.p,T0.L), side=lineSide(E.p,T0.L)>0?1:-1;
+    if(kind==="P"){ var dP=lineDist(T0.P,E);
+      if(a<1&&dP<.8){ gLabel(res,vadd(clipLine(E,{x0:box.x+8,y0:box.y+8,x1:box.x+box.w-8,y1:box.y+box.h-8})[1],{x:-3,y:-4}),"f",{it:true}); say.innerHTML="Geschafft: <b>f &#8741; g</b> und P &isin; f. <small>Durch P gibt es genau eine Parallele zu g.</small>"; confetti(25); }
+      else say.innerHTML="Fast. Deine Linie "+(a>=1?"ist um "+a.toFixed(1).replace(".",",")+"° schief":"geht "+dP.toFixed(1).replace(".",",")+" mm an P vorbei")+". <small>Tipp auf „Radieren“ und versuch es noch einmal.</small>"; }
+    else { if(a<1&&Math.abs(d-T0.d)<.8){ sides[side]=true; var n=Object.keys(sides).length;
+        say.innerHTML=n<2?"Richtig: Die Linie ist parallel zu g und "+cm1(T0.d)+" cm entfernt. <small>Es gibt aber noch eine zweite Lösung! Wo?</small>":"Beide Lösungen gefunden! <b>Alle Punkte im Abstand "+cm1(T0.d)+" cm von g</b> liegen auf diesen zwei Parallelen."; if(n===2) confetti(30);
+        if(n<2){ drawn=false; bDraw.disabled=false; if(mode==="screen") geo.set({x:100,y:190,a:0}); } }
+      else say.innerHTML="Noch nicht. Deine Linie "+(a>=1?"ist nicht parallel ("+a.toFixed(1).replace(".",",")+"° schief).":"ist "+mm(d)+" mm von g entfernt, verlangt sind "+mm(T0.d)+" mm.")+" <small>Tipp auf „Radieren“.</small>"; } }
+  var pad=penPad(sh,{onStroke:function(pts,el){ var f=fitLine(pts); if(f.dev>1.4){ el.setAttribute("stroke",GEO_RED); say.innerHTML="Die Linie ist nicht ganz gerade. Zieh den Stift an der Kante entlang."; return; } evaluate({p:f.p,d:f.d}); }});
+  function txtReal(){ say.innerHTML="Leg dein <b>echtes Geodreieck</b> aufs iPad: eine Hilfslinie auf g, die Kante "+(kind==="P"?"durch P":"im Abstand "+cm1(T0.d)+" cm")+". Dann zieh mit dem Stift die Parallele."; }
+  var calh=calHint(), ctl=toolbar(geoControls(geo)); calh.classList.add("hide");
+  var ms=modeSeg(function(v){ mode=v; var real=v==="real"; sh.setReal(real); geo.show(!real); pad.set(real); cb.classList.toggle("hide",real); calh.classList.toggle("hide",!real); bDraw.classList.toggle("hide",real); ctl.classList.toggle("hide",real); newTask(); });
+  var ks=seg([{label:"Parallele durch P",v:"P"},{label:"Parallele im Abstand d",v:"d"}],function(v){ kind=v; newTask(); });
+  newTask();
+  root.append(block("probier","Methode 1: mit den Hilfslinien",stage(toolbar(ks),toolbar(ms),sh.wrap,cb,say,calh,toolbar(bDraw,btn("Radieren",function(){ clr(sh.ink); clr(res); drawn=false; bDraw.disabled=false; if(mode==="screen") geo.set({x:100,y:190,a:0}); upd(geo); },"small"),h("span",{class:"sp"}),btn("Neue Aufgabe",newTask,"small")),ctl)));
+
+  /* Methode 2 als Animation */
+  var sh2=Sheet({w:200,h:96}), L2={p:{x:100,y:78},d:dirOf(-6)}, n2={x:-L2.d.y,y:L2.d.x}, g2=Geo(sh2,{x:100,y:170,a:0,active:false}), m2=S("g",{},sh2.marks), say2=sayBox(""), step=0, busy=false;
+  if(lineSide(vadd(L2.p,n2),L2)>0) n2=vmul(n2,-1); n2=vdot(n2,{x:0,y:-1})>0?n2:vmul(n2,-1);
+  gInf(sh2.given,L2,sh2.bounds,{col:GEO_BLUE,w:.5}); gLabel(sh2.given,vadd(lineFoot({x:188,y:0},L2),{x:0,y:4.5}),"g",{col:GEO_BLUE,it:true});
+  var X1=lineFoot({x:62,y:0},L2), X2=lineFoot({x:142,y:0},L2), A1=vadd(X1,vmul(n2,30)), A2=vadd(X2,vmul(n2,30)), aM=dirDeg(L2.d);
+  var TXT=["Wir zeichnen eine Parallele zu g im Abstand <b>3 cm</b>. Tipp auf <b>Nächster Schritt</b>.",
+    "<b>1.</b> Mittellinie auf g legen, an der Kante 3 cm abmessen und einen Punkt markieren.",
+    "<b>2.</b> Weiter rechts noch einmal: Mittellinie auf g, 3 cm abmessen, zweiten Punkt markieren.",
+    "<b>3.</b> Die Kante durch beide Punkte legen und die Parallele ziehen.",
+    "<b>Fertig:</b> f &#8741; g und d(g, f) = 3 cm. <small>Diese Methode brauchst du, wenn der Abstand keine Hilfslinie hat, zum Beispiel 3,7 cm.</small>"];
+  async function stepGo(){ if(busy) return; busy=true; step++;
+    if(step===1||step===2){ var X=step===1?X1:X2, A=step===1?A1:A2; await g2.set({x:X.x,y:X.y,a:aM+90},800); await wait(250);
+      var t=g2.toLocal(A); gCross(m2,A,step===1?"A":"B",{col:GEO_RED,off:{x:3.4,y:-2}}); await wait(300); }
+    else if(step===3){ await g2.set({x:(A1.x+A2.x)/2,y:(A1.y+A2.y)/2,a:aM},900); await wait(200); await g2.drawEdge(-74,74,sh2.ink); await wait(200); await g2.set({x:100,y:170,a:0},700);
+      gLabel(m2,vadd(A2,vmul(L2.d,24)),"f",{it:true}); [X1,X2].forEach(function(X,i){ var A=i?A2:A1; gLine(m2,X,A,{col:GEO_RED,w:.35,dash:"1.2 1"}); gRight(m2,X,L2.d,n2,{r:3,w:.3,col:GEO_RED}); }); }
+    else if(step>=4){ step=4; }
+    say2.innerHTML=TXT[step]; bN.disabled=step>=4; busy=false; }
+  var bN=btn("Nächster Schritt",stepGo,"prim");
+  function reset(){ if(busy) return; step=0; clr(m2); clr(sh2.ink); g2.set({x:100,y:170,a:0}); say2.innerHTML=TXT[0]; bN.disabled=false; }
+  reset();
+  root.append(block("schau","Methode 2: zwei Punkte im richtigen Abstand",stage(sh2.wrap,say2,toolbar(bN,btn("Von vorn",reset,"small")))));
+  root.append(panel("So konstruierst du eine Parallele",tips([["Methode 1","Eine Hilfslinie auf g legen. Das Geodreieck verschieben, bis die Kante durch P geht oder den richtigen Abstand hat. Zeichnen."],
+    ["Methode 2","Mit der Mittellinie auf g zweimal den Abstand abmessen. Die beiden Punkte verbinden."],
+    ["Kontrolle","Den Abstand an zwei Stellen nachmessen. Er muss gleich sein."]])));
+  root.append(paperCard("Konstruieren im Heft",[
+    function(){ return {t:"Zeichne eine Gerade g und einen Punkt P, der 3 cm von g entfernt ist. Konstruiere die Parallele f zu g durch P.",sol:function(s){ var g0={p:{x:100,y:80},d:dirOf(-10)}, nn={x:-g0.d.y,y:g0.d.x}; if(nn.y>0) nn=vmul(nn,-1); var Pp=vadd(vadd(g0.p,vmul(g0.d,-20)),vmul(nn,30));
+      gInf(s.given,g0,s.bounds,{col:GEO_BLUE,w:.5}); gLabel(s.given,vadd(lineFoot({x:186,y:0},g0),{x:0,y:4.5}),"g",{col:GEO_BLUE,it:true}); gCross(s.given,Pp,"P",{off:{x:3,y:-3.4}});
+      gInf(s.ink,{p:Pp,d:g0.d},s.bounds,{w:.5}); gLabel(s.ink,vadd(lineFoot({x:186,y:0},{p:Pp,d:g0.d}),{x:0,y:-4}),"f",{it:true}); var F=lineFoot(Pp,g0); gLine(s.marks,Pp,F,{col:GEO_RED,w:.35,dash:"1.2 1"}); gLabel(s.marks,vadd(vmul(vadd(Pp,F),.5),{x:-7,y:0}),"3 cm",{col:GEO_RED,fs:4}); }}; },
+    function(){ return {t:"Zeichne eine Gerade g. Zeichne <b>alle</b> Punkte, die von g genau 2,5 cm entfernt sind.",sol:function(s){ var g0={p:{x:100,y:55},d:dirOf(8)}, nn={x:-g0.d.y,y:g0.d.x};
+      gInf(s.given,g0,s.bounds,{col:GEO_BLUE,w:.5}); gLabel(s.given,vadd(lineFoot({x:186,y:0},g0),{x:0,y:4.5}),"g",{col:GEO_BLUE,it:true});
+      [1,-1].forEach(function(k){ var q={p:vadd(g0.p,vmul(nn,25*k)),d:g0.d}; gInf(s.ink,q,s.bounds,{w:.5,col:GEO_GREEN}); var F=g0.p, A=q.p; gLine(s.marks,vadd(F,vmul(g0.d,-40)),vadd(A,vmul(g0.d,-40)),{col:GEO_RED,w:.35,dash:"1.2 1"}); });
+      gLabel(s.marks,{x:100,y:104},"Zwei Parallelen, je 2,5 cm von g entfernt",{col:GEO_GREEN,fs:4.2}); }}; },
+    function(){ return {t:"Zeichne zwei parallele Geraden a und b mit d(a, b) = 4 cm. Zeichne eine Gerade c, die parallel zu a ist und von b genau 1 cm entfernt ist. Wie viele Lösungen gibt es?",sol:function(s){ var a={p:{x:100,y:85},d:{x:1,y:0}}, b={p:{x:100,y:45},d:{x:1,y:0}};
+      gInf(s.given,a,s.bounds,{col:GEO_BLUE,w:.5}); gInf(s.given,b,s.bounds,{col:GEO_BLUE,w:.5}); gLabel(s.given,{x:190,y:89},"a",{col:GEO_BLUE,it:true}); gLabel(s.given,{x:190,y:49},"b",{col:GEO_BLUE,it:true});
+      [35,55].forEach(function(y,i){ gInf(s.ink,{p:{x:100,y:y},d:{x:1,y:0}},s.bounds,{w:.5,col:GEO_GREEN}); gLabel(s.ink,{x:12,y:y-3.5},i?"c₂":"c₁",{col:GEO_GREEN,it:true}); });
+      gLabel(s.marks,{x:100,y:104},"Zwei Lösungen: 1 cm über b oder 1 cm unter b",{col:GEO_GREEN,fs:4.2}); }}; }]));
+  root.append(tafel("Durch einen Punkt P: Wie viele Parallelen zu g gibt es?","Genau eine."));
+ }});
+
+page({id:"ph", part:13, short:"Ab ins Heft: Parallele", title:"Ab ins Heft: Parallele",
+ lead:"Das Wichtigste zu Parallelen auf einer Heftseite.",
+ build:function(root){
+  var C="#1D2B45", R="#C8392B";
+  function fPar(s){ gLine(s,{x:3,y:5},{x:49,y:5},{col:C,w:.5}); gLine(s,{x:3,y:16},{x:49,y:16},{col:C,w:.5}); gLabel(s,{x:51,y:4},"f",{col:C,fs:4,it:true}); gLabel(s,{x:51,y:15.5},"g",{col:C,fs:4,it:true});
+    [12,38].forEach(function(x){ gLine(s,{x:x,y:5},{x:x,y:16},{col:R,w:.35,dash:"1 .8"}); }); gLabel(s,{x:25,y:10.5},"gleich weit",{col:R,fs:3}); }
+  function fSet(s){ gLine(s,{x:3,y:11},{x:49,y:11},{col:C,w:.5}); gLine(s,{x:3,y:3},{x:49,y:3},{col:"#1F8A5B",w:.5}); gLine(s,{x:3,y:19},{x:49,y:19},{col:"#1F8A5B",w:.5}); gLabel(s,{x:51,y:10.5},"g",{col:C,fs:4,it:true});
+    gLine(s,{x:40,y:3},{x:40,y:11},{col:R,w:.35}); gLine(s,{x:40,y:11},{x:40,y:19},{col:R,w:.35}); gLabel(s,{x:44.5,y:7},"d",{col:R,fs:3.4,it:true}); gLabel(s,{x:44.5,y:15},"d",{col:R,fs:3.4,it:true}); }
+  root.append(heft("Parallele",[
+    "<b class='hn'>1</b> Zwei Geraden sind <b>parallel</b>, wenn sie überall gleich weit voneinander entfernt sind. Sie haben keinen Schnittpunkt.",hfig(56,20,fPar),
+    "<b class='hn'>2</b> f &#8741; g: f ist parallel zu g. &nbsp; f &#8742; h: f ist nicht parallel zu h.",
+    "<b class='hn'>3</b> Der Abstand zweier Parallelen: d(f, g) = 2 cm.",
+    "<b class='hn'>4</b> So konstruiere ich eine Parallele:",
+    "<span class='hs'>Methode 1: Hilfslinie auf g legen, Kante durch P schieben, zeichnen.<br>Methode 2: zweimal mit der Mittellinie den Abstand abmessen, die Punkte verbinden.</span>",
+    "<b class='hn'>5</b> Alle Punkte, die von g den Abstand d haben, liegen auf <b>zwei</b> Parallelen zu g.",hfig(56,22,fSet),
+    "<b class='hn'>6</b> Kontrolle: Abstand an zwei Stellen messen."]));
+ }});
+
+/* ---------------- Teil 14: Winkel ---------------- */
+function artIcon(a){ var s=svgEl(60,40), Sp={x:30,y:30}, A=wArt(a);
+  S("line",{x1:Sp.x,y1:Sp.y,x2:Sp.x+26,y2:Sp.y,stroke:GEO_INK,"stroke-width":1.4,"stroke-linecap":"round"},s);
+  if(a<360){ var q=pol(Sp,26,a); S("line",{x1:Sp.x,y1:Sp.y,x2:q.x,y2:q.y,stroke:GEO_INK,"stroke-width":1.4,"stroke-linecap":"round"},s); }
+  gAngle(s,Sp,0,a===360?359.99:a,{r:a>180?8:10,col:A.col,w:1.1,fop:.22}); return s; }
+
+page({id:"k1", part:14, short:"Winkel und Winkelarten", title:"Was ist ein Winkel?",
+ lead:"Zwei Strahlen mit demselben Anfangspunkt bilden einen Winkel. Dreh den roten Schenkel und schau, was passiert.",
+ build:function(root){
+  var sh=Sheet({w:200,h:100,grid:false}), Sp={x:100,y:51}, al=50, showB=false, parts=false, gW=S("g",{},sh.given), say=sayBox(""), val=h("span",{class:"big-val"});
+  function draw(){ clr(gW); var A=wArt(al), q=pol(Sp,44,al);
+    gLine(gW,Sp,pol(Sp,54,0),{w:.7}); if(al<360) gLine(gW,Sp,q,{w:.7,col:GEO_RED});
+    gAngle(gW,Sp,0,al>=360?359.99:al,{r:al>180?14:18,col:A.col,w:.6,fop:.2,lab:"α",fs:5.2,lr:al>180?20:24});
+    if(showB&&al<360){ gAngle(gW,Sp,al,360,{r:al>180?24:10,col:"#7C5DC8",w:.6,fop:.12,lab:"β",fs:5,lr:al>180?30:15}); }
+    S("circle",{cx:Sp.x,cy:Sp.y,r:1.1,fill:GEO_INK},gW);
+    if(parts){ gLabel(gW,vadd(Sp,{x:-5,y:5}),"S",{fs:5}); gLabel(gW,pol(Sp,48,-6),"Schenkel",{fs:3.8}); if(al<360) gLabel(gW,pol(Sp,50,al+8),"Schenkel",{fs:3.8,col:GEO_RED}); gLabel(gW,pol(Sp,(al>180?14:18)+11,al/2+12),"Winkelbogen",{fs:3.4,col:A.col}); }
+    val.innerHTML="α = "+al+"°"+(showB&&al<360?" &nbsp; <span style='color:#7C5DC8'>β = "+(360-al)+"°</span>":"");
+    say.innerHTML="<b style='color:"+A.col+"'>"+A.n.charAt(0).toUpperCase()+A.n.slice(1)+"</b>: "+A.t+"."+(showB&&al<360?"<small>α und β ergeben zusammen den vollen Winkel: "+al+"° + "+(360-al)+"° = 360°.</small>":"<small>Zieh am Kreis am Ende des roten Schenkels. Der Winkel springt in 5°-Schritten.</small>"); }
+  var last=al;
+  dragHandle(sh,sh.marks,function(){ return pol(Sp,44,al>=360?0:al); },function(p){ var t=n360(mdeg(vsub(p,Sp))), d=normA(t-n360(last),0), na=Math.max(5,Math.min(360,last+d)); last=na; var r=Math.round(na/5)*5; if(r!==al){ al=r; draw(); } },{r:5.5,end:function(){ last=al; }});
+  draw();
+  var bB=btn("Den anderen Winkel zeigen",function(){ showB=!showB; bB.innerHTML=showB?"Nur α zeigen":"Den anderen Winkel zeigen"; draw(); },"small");
+  var bP=btn("Teile benennen",function(){ parts=!parts; draw(); },"small");
+  root.append(block("probier","Die Winkelscheibe",stage(sh.wrap,toolbar(val),say,toolbar(bP,bB,h("span",{class:"sp"}),
+    seg([{label:"30°",v:30},{label:"90°",v:90},{label:"135°",v:135},{label:"180°",v:180},{label:"250°",v:250},{label:"360°",v:360}],function(v){ al=v; last=v; draw(); },-1)))));
+  root.append(merk("Winkel","Ein Winkel besteht aus dem <b>Scheitel</b> S und zwei <b>Schenkeln</b>. Der <b>Winkelbogen</b> zeigt, welcher Winkel gemeint ist.",
+    "Winkel bekommen griechische Buchstaben: &alpha; Alpha, &beta; Beta, &gamma; Gamma, &delta; Delta, &epsilon; Epsilon."));
+  var grid=h("div",{class:"artgrid"}); [[50],[90],[130],[180],[250],[360]].forEach(function(x){ var A=wArt(x[0]); grid.append(h("div",{},artIcon(x[0]),h("b",{style:"color:"+A.col},A.n.charAt(0).toUpperCase()+A.n.slice(1)),h("span",{},A.t))); });
+  root.append(block("schau","Die sechs Winkelarten",grid));
+
+  /* Blitzrunde */
+  var shQ=Sheet({w:200,h:90,grid:false}), gQ=S("g",{},shQ.given), cur=0, nQ=0, good=0, fbQ=h("div",{class:"fb"}), cnt=h("span",{class:"lbl"});
+  var pool=[20,35,45,60,75,90,90,105,120,140,160,180,200,230,270,300,330,360];
+  function newQ(){ clr(gQ); fbQ.textContent=""; cur=pick(pool); var rot=rnd(0,359), C2={x:100,y:48};
+    gLine(gQ,C2,pol(C2,38,rot),{w:.7}); if(cur<360) gLine(gQ,C2,pol(C2,38,rot+cur),{w:.7}); gAngle(gQ,C2,rot,cur>=360?rot+359.99:rot+cur,{r:cur>180?8:11,col:GEO_OWL,w:.55,fop:.18});
+    S("circle",{cx:C2.x,cy:C2.y,r:1,fill:GEO_INK},gQ); bs.forEach(function(b){ b.disabled=false; b.classList.remove("ok","no"); }); cnt.textContent="Frage "+(nQ+1)+" von 10 · "+good+" richtig"; }
+  var bs=WART.map(function(A,i){ return btn(A.k,function(){ var r=wArt(cur), ok=r===A; nQ++; if(ok) good++;
+    bs.forEach(function(b){ b.disabled=true; }); bs[i].classList.add(ok?"ok":"no"); if(!ok) bs[WART.indexOf(r)].classList.add("ok");
+    fbQ.className="fb "+(ok?"ok":"no"); fbQ.innerHTML=(ok?"&#10003; ":"")+"Der Winkel hat "+cur+"°: ein "+r.n+".";
+    if(nQ>=10){ fbQ.innerHTML+=" <b>Ergebnis: "+good+" von 10.</b>"; if(good>=9) confetti(40); nQ=0; good=0; setTimeout(newQ,2200); } else setTimeout(newQ,1300); },"small"); });
+  newQ();
+  root.append(block("spiel","Blitzrunde: Welche Winkelart?",stage(shQ.wrap,h("div",{class:"wbtns"},bs),h("div",{class:"pad0"},fbQ),toolbar(cnt))));
+  root.append(tafel("Welchen Winkel bilden die Uhrzeiger um 3 Uhr?","90°, einen rechten Winkel."));
+  root.append(tafel("Und um 6 Uhr?","180°, einen gestreckten Winkel."));
+ }});
+
+/* gemeinsamer Winkel-Aufgabengenerator */
+function angTask(kind){ var al=kind==="spitz"?rnd(3,17)*5+rnd(-2,2):kind==="stumpf"?rnd(19,35)*5+rnd(-2,2):rnd(39,67)*5+rnd(-2,2); al=Math.max(12,Math.min(340,al));
+  return {al:al,t0:rnd(-30,40)}; }
+
+page({id:"k2", part:14, short:"Winkel messen", title:"Winkel messen",
+ lead:"Die Winkelskala hat zwei Zahlenreihen. Welche ist die richtige? Das hängt davon ab, an welchem Schenkel die Null liegt.",
+ build:function(root){
+  /* A: welche Zahlenreihe */
+  var shA=Sheet({w:200,h:96}), SA={x:100,y:84}, aA=50, gA=S("g",{},shA.given), geoA=Geo(shA,{x:SA.x,y:SA.y,a:0,active:false}), sayA=sayBox("");
+  gLine(gA,SA,pol(SA,78,0),{w:.6}); gLine(gA,SA,pol(SA,78,aA),{w:.6,col:GEO_RED}); gAngle(gA,SA,0,aA,{r:9,col:GEO_RED,lab:"α",lr:13});
+  gLabel(gA,pol(SA,82,3),"a",{it:true}); gLabel(gA,pol(SA,82,aA+3),"b",{it:true,col:GEO_RED});
+  function showA(v){ if(v==="a"){ geoA.set({x:SA.x,y:SA.y,a:0},600); rowsHi(geoA,"A"); sayA.innerHTML="Die Kante liegt auf dem Schenkel <b>a</b>. Die <b style='color:#0E5A9C'>blaue Reihe</b> beginnt bei a mit 0. Dort liest du ab: <b>α = 50°</b>."; }
+    else if(v==="b"){ geoA.set({x:SA.x,y:SA.y,a:-(aA+180)},600); rowsHi(geoA,"B"); sayA.innerHTML="Jetzt liegt die Kante auf dem Schenkel <b>b</b>. Hier beginnt die <b style='color:#B3261E'>rote Reihe</b> mit 0. Auch sie zeigt <b>α = 50°</b>."; }
+    else { geoA.set({x:SA.x,y:SA.y,a:0},400); rowsHi(geoA,""); sayA.innerHTML="Beim Schenkel b stehen zwei Zahlen: <b>50</b> und <b>130</b>. Welche stimmt? <small>Schau zuerst: Ist der Winkel spitz oder stumpf? Er ist spitz, also kleiner als 90°. Es sind 50°.</small>"; } }
+  root.append(block("schau","Die Zwei-Zahlen-Falle",stage(toolbar(seg([{label:"Kante auf a",v:"a"},{label:"Kante auf b",v:"b"},{label:"Falle zeigen",v:"f"}],showA)),shA.wrap,sayA)));
+  showA("a");
+  root.append(merk("Winkel messen","1. Die <b>Null</b> auf den Scheitel S legen.<br>2. Die <b>Kante</b> auf einen Schenkel legen. Das Geodreieck liegt auf dem Winkel.<br>3. Am anderen Schenkel ablesen, in der Reihe, die bei deinem Schenkel mit <b>0</b> beginnt.",
+    "Vorher schätzen: Ist der Winkel kleiner als 90° (spitz), nimm die kleinere Zahl. Ist er größer (stumpf), nimm die größere."));
+
+  /* B: selbst messen */
+  var sh=Sheet({w:200,h:118}), gT=S("g",{},sh.given), lp=lupe(sh,7), task=null, kind="spitz", score=0;
+  var cb=critBar(["Null liegt auf S","Kante liegt auf einem Schenkel"]), say=sayBox(""), inp=inputMm("?"), fb=h("div",{class:"fb"}), stars=h("span",{class:"stars",html:starsHtml(0)});
+  function newTask(){ var t=angTask(kind); var big=t.al>180, m=big?360-t.al:t.al; task={al:t.al,m:m,S:{x:100+rnd(-10,10),y:big?62:78},a0:t.t0}; task.a1=task.a0+t.al; clr(gT);
+    var ms=big?[task.a1,task.a0]:[task.a0,task.a1];
+    task.rays=[task.a0,task.a1]; gLine(gT,task.S,pol(task.S,70,task.a0),{w:.55}); gLine(gT,task.S,pol(task.S,70,task.a1),{w:.55});
+    gAngle(gT,task.S,task.a0,task.a1,{r:big?7:10,col:GEO_RED,lab:"α",lr:big?12:15}); S("circle",{cx:task.S.x,cy:task.S.y,r:.9,fill:GEO_INK},gT); gLabel(gT,vadd(task.S,{x:0,y:5}),"S",{fs:4.4});
+    inp.value=""; inp.className="in"; fb.textContent=""; rowsHi(geo,""); geo.set({x:100,y:180,a:0}); upd(geo); }
+  function snapK(gg){ if(!task) return null; var inner=task.al>180?[task.a1,task.a0+360]:[task.a0,task.a1]; return snapAngle(gg,task.S,task.rays,task.al>180?[task.a1,task.a0+360].map(function(x){ return x; }):task.rays); }
+  function geoOK(gg){ var z=gg.zero(); if(vdist(z,task.S)>.6) return 0; var th=-gg.st.a, onE=null;
+    task.rays.forEach(function(r){ var d=n360(r-th); if(d<.8||d>359.2) onE="A"; else if(Math.abs(d-180)<.8) onE="B"; }); return onE?1+(onE==="A"?0:1):0; }
+  function upd(gg){ if(!task) return; var z=gg.zero(), dz=vdist(z,task.S), st=geoOK(gg); cb.set(0,dz<.6?"ok":dz<4?"near":""); cb.set(1,st?"ok":"");
+    var other=null; if(st){ var th=-gg.st.a; task.rays.forEach(function(r){ var d=n360(r-th); if(d>.8&&d<359.2&&Math.abs(d-180)>.8) other=r; }); }
+    lp.show(!!other); if(other) lp.focus(pol(task.S,49,other));
+    say.innerHTML=st?"Gut angelegt. Lies am anderen Schenkel ab. <small>Die Lupe hilft dir. Denk an die Zwei-Zahlen-Falle!</small>":dz<.6?"Die Null passt. Dreh das Geodreieck, bis die Kante auf einem Schenkel liegt. <small>Das Geodreieck muss auf dem Winkel liegen.</small>":"Zieh das Geodreieck herauf und leg die <b>Null</b> auf den Scheitel S."+(task.al>180?" <small>α ist größer als 180°. Miss zuerst den anderen, kleineren Winkel.</small>":""); }
+  var geo=Geo(sh,{x:100,y:180,a:0,snap:snapK,onChange:upd,onMove:upd});
+  geo.task=function(){ return task; };
+  function check(){ var v=readNum(inp.value); if(isNaN(v)){ fb.className="fb no"; fb.textContent="Schreib eine Zahl."; return; }
+    var ok=Math.abs(v-task.al)<=1, st=geoOK(geo);
+    if(ok){ inp.className="in ok"; score++; stars.innerHTML=starsHtml(Math.min(3,score)); fb.className="fb ok"; fb.innerHTML="&#10003; Richtig! α = "+task.al+"°, ein "+wArt(task.al).n+"."+(task.al>180?" <small>360° − "+task.m+"° = "+task.al+"°</small>":""); if(score===3) confetti(30); return; }
+    inp.className="in no"; fb.className="fb no";
+    if(task.al<180&&Math.abs(v-(180-task.al))<=1){ fb.innerHTML="Das ist die Zahl aus der <b>anderen Reihe</b>. Ist der Winkel spitz oder stumpf? "+(task.al<90?"Spitz, also unter 90°.":"Stumpf, also über 90°."); if(st) rowsHi(geo,st===1?"A":"B"); }
+    else if(task.al>180&&Math.abs(v-task.m)<=1) fb.innerHTML="Das ist der kleine Winkel. Gesucht ist α auf der anderen Seite: <b>360° − "+task.m+"°</b>.";
+    else if(task.al>180&&Math.abs(v-(180-task.m))<=1) fb.innerHTML="Zwei Fehler auf einmal: falsche Zahlenreihe, und α ist der große Winkel. Miss den kleinen Winkel genau und rechne 360° minus.";
+    else fb.innerHTML=st?"Noch nicht. Zähl von der letzten Zehnerzahl die kleinen Striche weiter.":"Leg zuerst das Geodreieck richtig an. Beide Prüfpunkte müssen grün sein."; }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") check(); });
+  root.append(block("probier","Miss selbst",stage(toolbar(seg([{label:"Spitz",v:"spitz"},{label:"Stumpf",v:"stumpf"},{label:"Größer als 180°",v:"erhaben"}],function(v){ kind=v; newTask(); })),sh.wrap,cb,say,
+    toolbar(h("span",{class:"read"},"α =",inp,"°"),btn("Prüfen",check,"prim"),stars,h("span",{class:"sp"}),btn("Neuer Winkel",newTask,"small")),h("div",{class:"pad0"},fb),toolbar(geoControls(geo)))));
+  newTask();
+  root.append(merk("Winkel über 180°","Das Geodreieck reicht nur bis 180°. Miss den anderen Winkel &beta; und rechne <b>&alpha; = 360° − &beta;</b>.","Beispiel: &beta; = 120°, also &alpha; = 360° − 120° = 240°."));
+  root.append(tafel("Der Winkel ist stumpf. Am Schenkel stehen 65 und 115. Welche Zahl stimmt?","115°<small>Stumpf heißt größer als 90°.</small>"));
+ }});
+
+page({id:"k3", part:14, short:"Winkel zeichnen", title:"Winkel zeichnen",
+ lead:"Beim Zeichnen gehst du genauso vor wie beim Messen. Nur markierst du die Gradzahl selbst.",
+ build:function(root){
+  var sh=Sheet({w:200,h:118}), gT=S("g",{},sh.given), res=S("g",{},sh.marks), mk=S("g",{},sh.marks), lp=lupe(sh,6), T0=null, kind="spitz", mark=null, phase=0;
+  var cb=critBar(["1 &nbsp;Null auf S, Kante auf a","2 &nbsp;Gradzahl markiert","3 &nbsp;Verbunden"]), say=sayBox(""), pre=h("div",{class:"pad0 hide"}), preIn=inputMm("?"), preFb=h("span",{class:"lbl"});
+  function snapD(gg){ return T0&&phase<2?snapAngle(gg,T0.S,[T0.a0],[]):null; }
+  var geo=Geo(sh,{x:100,y:180,a:0,snap:snapD,onChange:upd,onMove:upd});
+  geo.task=function(){ return T0; };
+  function onEdge(gg){ var z=gg.zero(); if(!T0||vdist(z,T0.S)>.6) return 0; var d=n360(T0.a0+gg.st.a); return d<.8||d>359.2?1:Math.abs(d-180)<.8?2:0; }
+  function newTask(){ clr(gT); clr(res); clr(mk); clr(sh.ink); mark=null; phase=0; geo.locked=false; rowsHi(geo,"");
+    var t=angTask(kind); T0={al:t.al,a0:t.t0+(kind==="erhaben"?0:rnd(-20,20)),S:{x:100+rnd(-12,12),y:kind==="erhaben"?66:84}}; T0.draw=T0.al>180?360-T0.al:T0.al;
+    gLine(gT,T0.S,pol(T0.S,70,T0.a0),{w:.55}); gLabel(gT,pol(T0.S,74,T0.a0-4),"a",{it:true}); S("circle",{cx:T0.S.x,cy:T0.S.y,r:.9,fill:GEO_INK},gT); gLabel(gT,vadd(T0.S,{x:0,y:5}),"S",{fs:4.4});
+    pre.classList.toggle("hide",T0.al<=180); preIn.value=""; preIn.className="in"; preFb.textContent="";
+    if(T0.al>180){ phase=-1; say.innerHTML="Zeichne <b>α = "+T0.al+"°</b> am Schenkel a. <small>Das Geodreieck geht nur bis 180°. Welchen Winkel zeichnest du stattdessen?</small>"; }
+    geo.set({x:100,y:180,a:0}); cb.set(0,""); cb.set(1,""); cb.set(2,""); upd(geo); }
+  function upd(gg){ if(!T0||phase===-1) return; var e=onEdge(gg); cb.set(0,e?"ok":"");
+    if(e&&phase===0){ phase=1; geo.locked=true; }
+    if(phase===0) say.innerHTML="Zeichne <b>"+(T0.al>180?"&beta; = "+T0.draw:"α = "+T0.al)+"°</b> am Schenkel a. <small>Leg die Null auf S und die Kante auf a.</small>";
+    if(phase===1) say.innerHTML="Gut angelegt. <b>Tipp auf das gelbe Band</b> bei "+T0.draw+"° und setz eine Markierung. <small>Welche Zahlenreihe beginnt bei a mit 0?</small>"; }
+  sh.svg.addEventListener("pointerdown",function(e){ if(phase!==1) return; var p=sh.toW(e), q=geo.toLocal(p), r=Math.hypot(q.x,q.y); if(r<36||r>60||q.y>1) return;
+    e.preventDefault(); var pid=e.pointerId; sh.busy=true; place(p);
+    function mv(ev){ if(ev.pointerId!==pid) return; place(sh.toW(ev)); }
+    function upF(ev){ if(ev.pointerId!==pid) return; sh.busy=false; window.removeEventListener("pointermove",mv); window.removeEventListener("pointerup",upF); lp.show(false); if(mark!=null){ cb.set(1,"ok"); say.innerHTML="Markiert. Tipp auf <b>Verbinden</b>. <small>Oder setz die Markierung neu.</small>"; bV.disabled=false; } }
+    window.addEventListener("pointermove",mv); window.addEventListener("pointerup",upF); });
+  function place(p){ var q=geo.toLocal(p), phi=Math.round(Math.max(0,Math.min(180,Math.atan2(-q.y,q.x)*180/Math.PI))); mark=phi; clr(mk);
+    var A=geo.toWorld({x:54*Math.cos(phi*Math.PI/180),y:-54*Math.sin(phi*Math.PI/180)}), B=geo.toWorld({x:58*Math.cos(phi*Math.PI/180),y:-58*Math.sin(phi*Math.PI/180)});
+    gLine(mk,A,B,{col:GEO_RED,w:.5}); S("circle",{cx:B.x,cy:B.y,r:.7,fill:GEO_RED},mk); lp.show(true); lp.focus(A); T0.mp=B; }
+  var bV=btn("Verbinden",async function(){ if(mark==null) return; bV.disabled=true; phase=2; geo.locked=false; var e=onEdge(geo), drawn=e===1?mark:180-mark, side=e===1?1:-1;
+    var dirM=mdeg(vsub(T0.mp,T0.S)); await geoAway(geo,sh); var end=pol(T0.S,70,dirM), ln=gLine(sh.ink,T0.S,T0.S,{w:.55}), pen=pencilIcon(sh.top); pen.setAttribute("opacity",1);
+    await animP(800,function(u){ var q=vadd(T0.S,vmul(vsub(end,T0.S),ease(u))); ln.setAttribute("x2",q.x); ln.setAttribute("y2",q.y); pen.setAttribute("transform","translate("+q.x+","+q.y+")"); }); pen.remove();
+    cb.set(2,"ok"); var sw=n360(dirM-T0.a0), lo=sw<=180?T0.a0:dirM, hi=sw<=180?dirM:T0.a0+360, real=Math.min(sw,360-sw);
+    if(Math.abs(real-T0.draw)<=1){ if(T0.al>180){ var big0=sw<=180?dirM:T0.a0, big1=sw<=180?T0.a0+360:dirM; gAngle(res,T0.S,big0,big1,{r:9,col:GEO_RED,lab:"α",lr:14}); gAngle(res,T0.S,lo,hi,{r:12,col:GEO_OWL,fop:.08,lab:"β",lr:17});
+        say.innerHTML="Geschafft! Du hast &beta; = "+T0.draw+"° gezeichnet. Der Winkel auf der anderen Seite ist <b>α = "+T0.al+"°</b>. <small>Den Winkelbogen für α zeichnest du außen herum.</small>"; }
+      else { gAngle(res,T0.S,lo,hi,{r:10,col:GEO_RED,lab:"α",lr:15}); say.innerHTML="Geschafft: <b>α = "+T0.al+"°</b>. <small>Jetzt noch den Winkelbogen und α dazuschreiben.</small>"; }
+      confetti(25); }
+    else if(Math.abs(real-(180-T0.draw))<=1) say.innerHTML="Dein Winkel hat "+Math.round(real)+"° statt "+T0.draw+"°. Du hast in der <b>falschen Zahlenreihe</b> gelesen. <small>Nimm die Reihe, die beim Schenkel a mit 0 beginnt. Tipp auf „Neue Aufgabe“ oder „Noch einmal“.</small>";
+    else say.innerHTML="Dein Winkel hat "+Math.round(real)+"°. Verlangt waren "+T0.draw+"°. <small>Tipp auf „Noch einmal“.</small>"; },"prim");
+  function again(){ clr(res); clr(mk); clr(sh.ink); mark=null; phase=0; geo.locked=false; bV.disabled=true; cb.set(1,""); cb.set(2,""); geo.set({x:100,y:180,a:0}); upd(geo); }
+  preIn.addEventListener("keydown",function(e){ if(e.key==="Enter") preCheck(); });
+  function preCheck(){ var v=readNum(preIn.value); if(Math.abs(v-T0.draw)<=0){ preIn.className="in ok"; preFb.innerHTML="&#10003; 360° − "+T0.al+"° = "+T0.draw+"°. Diesen Winkel zeichnest du."; phase=0; upd(geo); }
+    else { preIn.className="in no"; preFb.innerHTML="Rechne 360° − "+T0.al+"°."; } }
+  pre.append(toolbar(h("span",{class:"read"},"360° − "+"α =",preIn,"°"),btn("Prüfen",preCheck,"small"),preFb));
+  bV.disabled=true;
+  root.append(block("probier","Zeichne den Winkel",stage(toolbar(seg([{label:"Spitz",v:"spitz"},{label:"Stumpf",v:"stumpf"},{label:"Größer als 180°",v:"erhaben"}],function(v){ kind=v; newTask(); })),
+    sh.wrap,cb,say,pre,toolbar(bV,btn("Noch einmal",again,"small"),h("span",{class:"sp"}),btn("Neue Aufgabe",newTask,"small")),toolbar(geoControls(geo)))));
+  newTask();
+  root.append(panel("So zeichnest du einen Winkel",tips([["Anlegen","Null auf den Scheitel S, Kante auf den Schenkel a."],["Markieren","In der Reihe, die bei a mit 0 beginnt, die Gradzahl suchen und einen kleinen Strich machen."],
+    ["Verbinden","Geodreieck drehen, Kante durch S und die Markierung legen, zweiten Schenkel zeichnen. Winkelbogen und Namen dazu."],["Über 180°","Zuerst 360° − α rechnen und diesen Winkel zeichnen. Der Bogen für α kommt außen herum."]])));
+  var GA=[35,65,90,110,145,220,300];
+  root.append(paperCard("Winkel ins Heft",GA.map(function(a){ return function(){ return {t:"Zeichne den Winkel <b>α = "+a+"°</b>. Beschrifte Scheitel, Schenkel und Winkelbogen.",sol:function(s){ var Sp={x:100,y:a>180?58:88}, r0=0;
+    gLine(s.ink,Sp,pol(Sp,70,r0),{w:.55}); gLine(s.ink,Sp,pol(Sp,70,a),{w:.55}); gAngle(s.marks,Sp,r0,a,{r:a>180?8:12,col:GEO_RED,lab:"α = "+a+"°",lr:a>180?22:26,fs:4.4});
+    if(a>180) gAngle(s.marks,Sp,a,360,{r:14,col:GEO_OWL,fop:.06,lab:"β = "+(360-a)+"°",lr:30,fs:4}); gLabel(s.marks,vadd(Sp,{x:-4,y:4.5}),"S",{fs:4.4}); }}; }; })));
+ }});
+
+page({id:"k4", part:14, short:"Schätzen und Torwinkel", title:"Schätzen und Winkel im Alltag",
+ lead:"Wer Winkel gut schätzen kann, merkt sofort, wenn beim Messen etwas nicht stimmt. Und beim Fußball entscheidet der Winkel, ob ein Schuss ins Tor geht.",
+ build:function(root){
+  /* Schätz-Duell */
+  var sh=Sheet({w:200,h:90,grid:false}), g=S("g",{},sh.given), r=S("g",{},sh.marks), tm=[{n:"Team Rot",c:"#C8392B",s:0},{n:"Team Blau",c:"#2B6CB0",s:0}], who=0, round=0, cur=0, open=true;
+  var boxes=tm.map(function(t){ var b=h("div",{style:"color:"+t.c},t.n,h("b",{},"0")); return b; }), duel=h("div",{class:"duel"},boxes), inp=inputMm("?"), say=sayBox("");
+  function newR(){ clr(g); clr(r); open=true; cur=rnd(4,34)*5+rnd(-2,2); var rot=rnd(0,180), C={x:100,y:58}; g._rot=rot;
+    gLine(g,C,pol(C,46,rot),{w:.8}); gLine(g,C,pol(C,46,rot+cur),{w:.8}); gAngle(g,C,rot,rot+cur,{r:10,col:GEO_OWL,fop:.15,w:.6}); S("circle",{cx:C.x,cy:C.y,r:1.1,fill:GEO_INK},g);
+    boxes.forEach(function(b,i){ b.classList.toggle("on",i===who); }); inp.value=""; inp.focus&&0;
+    say.innerHTML="<b style='color:"+tm[who].c+"'>"+tm[who].n+"</b> schätzt: Wie groß ist der Winkel? <small>Runde "+(Math.floor(round/2)+1)+" von 5. Wer am Ende weniger Abweichung hat, gewinnt.</small>"; }
+  function guess(){ if(!open) return; var v=readNum(inp.value); if(isNaN(v)) return; open=false; var d=Math.abs(Math.round(v)-cur); tm[who].s+=d; boxes[who].querySelector("b").textContent=String(tm[who].s);
+    var C={x:100,y:58}; gLabel(r,pol(C,22,g._rot+cur/2),cur+"°",{col:GEO_GREEN,fs:6});
+    say.innerHTML="Geschätzt: "+Math.round(v)+"°. Richtig: <b>"+cur+"°</b>. "+(d===0?"Volltreffer!":d<=5?"Super, nur "+d+"° daneben!":d+"° daneben.");
+    round++; who=1-who;
+    if(round>=10){ var w=tm[0].s===tm[1].s?null:tm[0].s<tm[1].s?tm[0]:tm[1]; say.innerHTML+=" <b>"+(w?w.n+" gewinnt!":"Unentschieden!")+"</b>"; if(w) confetti(40); bN.innerHTML="Neues Duell"; }
+  }
+  inp.addEventListener("keydown",function(e){ if(e.key==="Enter") guess(); });
+  var bN=btn("Nächster Winkel",function(){ if(round>=10){ round=0; who=0; tm.forEach(function(t){ t.s=0; }); boxes.forEach(function(b){ b.querySelector("b").textContent="0"; }); bN.innerHTML="Nächster Winkel"; } else if(open) return; newR(); },"small");
+  newR();
+  root.append(block("spiel","Schätz-Duell für zwei Teams",stage(duel,sh.wrap,say,toolbar(h("span",{class:"read"},"Schätzung:",inp,"°"),btn("Aufdecken",guess,"prim"),h("span",{class:"sp"}),bN))));
+
+  /* Torwinkel */
+  var shF=Sheet({w:200,h:124,grid:false}), gF=S("g",{},shF.given), gL=S("g",{},shF.marks), P1={x:84,y:12}, P2={x:116,y:12}, X=150, y=96, best=0;
+  for(var i=0;i<7;i++) S("rect",{x:-10,y:i*20-6,width:220,height:20,fill:i%2?"#5FA463":"#6BB06F"},gF);
+  S("rect",{x:40,y:12,width:120,height:40,fill:"none",stroke:"#fff","stroke-width":.7},gF); S("line",{x1:-10,y1:12,x2:210,y2:12,stroke:"#fff","stroke-width":.7},gF);
+  S("path",{d:"M"+P1.x+",12 L"+P1.x+",5 L"+P2.x+",5 L"+P2.x+",12",fill:"rgba(255,255,255,.35)",stroke:"#fff","stroke-width":1},gF);
+  S("line",{x1:X,y1:18,x2:X,y2:120,stroke:"#E5484D","stroke-width":.9,"stroke-dasharray":"2.4 1.6"},gF);
+  function th(yy){ var Sp={x:X,y:yy}; return Math.abs(normA(mdeg(vsub(P1,Sp))-mdeg(vsub(P2,Sp)),0)); }
+  var yBest=18; for(var t=18;t<=120;t+=.5) if(th(t)>th(yBest)) yBest=t; var maxA=th(yBest);
+  var sayF=sayBox("");
+  function drawF(){ clr(gL); var Sp={x:X,y:y}, a=th(y);
+    S("path",{d:"M"+P1.x+","+P1.y+" L"+Sp.x+","+Sp.y+" L"+P2.x+","+P2.y+"Z",fill:"rgba(255,230,90,.35)"},gL);
+    gLine(gL,Sp,P1,{col:"#fff",w:.5}); gLine(gL,Sp,P2,{col:"#fff",w:.5});
+    var a1=mdeg(vsub(P2,Sp)), a2=mdeg(vsub(P1,Sp)); gAngle(gL,Sp,a1,a2,{r:9,col:"#FFE45A",fop:.5,w:.6,lab:Math.round(a)+"°",lr:15,fs:5});
+    S("circle",{cx:Sp.x,cy:Sp.y,r:3.6,fill:"#C8392B",stroke:"#fff","stroke-width":.6},gL); T(Sp.x,Sp.y+.2,"9",{"font-size":3.6,fill:"#fff","text-anchor":"middle","dominant-baseline":"central","font-family":"var(--ff)","font-weight":700},gL);
+    S("circle",{cx:Sp.x-5,cy:Sp.y-3,r:1.7,fill:"#fff",stroke:"#333","stroke-width":.3},gL);
+    if(a>best) best=a; var near=Math.abs(a-maxA)<.3;
+    sayF.innerHTML="Der Schusswinkel ist <b>"+Math.round(a)+"°</b>."+(near?" <b>Das ist der größte Winkel auf der Linie!</b> <small>Weiter weg wird er kleiner. Aber auch ganz nah an der Torlinie wird er kleiner. Überraschend, oder?</small>":
+      "<small>Je größer der Winkel, desto leichter trifft man ins Tor. Schieb die Stürmerin auf der roten Linie. Wo ist der Winkel am größten?</small>"); }
+  dragHandle(shF,shF.top,function(){ return {x:X,y:y}; },function(p){ y=Math.round(Math.max(18,Math.min(118,p.y))*2)/2; if(Math.abs(y-yBest)<1.2) y=yBest; drawF(); },{r:6});
+  drawF();
+  root.append(block("probier","Wo trifft die Stürmerin am leichtesten?",stage(shF.wrap,sayF)));
+  root.append(tafel("Wie groß ist der Winkel zwischen den Uhrzeigern um 1 Uhr?","30°<small>Die Uhr hat 12 Stunden. 360° : 12 = 30°.</small>"));
+ }});
+
+page({id:"kh", part:14, short:"Ab ins Heft: Winkel", title:"Ab ins Heft: Winkel",
+ lead:"Alles Wichtige über Winkel auf einer Heftseite.",
+ build:function(root){
+  var C="#1D2B45", R="#C8392B";
+  function fW(s){ var Sp={x:8,y:20}; gLine(s,Sp,{x:50,y:20},{col:C,w:.5}); gLine(s,Sp,pol(Sp,40,40),{col:C,w:.5}); gAngle(s,Sp,0,40,{r:9,col:R,lab:"α",lr:13,fs:4});
+    gLabel(s,{x:6,y:23.5},"S",{col:C,fs:3.6}); gLabel(s,{x:44,y:23.5},"Schenkel",{col:C,fs:3}); gLabel(s,pol(Sp,44,47),"Schenkel",{col:C,fs:3}); }
+  function fArt(s){ [[30,0],[90,1],[130,2],[180,3],[250,4]].forEach(function(x,i){ var Sp={x:8+i*12.5,y:x[0]>180?12:16}, A=WART[x[1]]; gLine(s,Sp,pol(Sp,8,0),{col:C,w:.4}); gLine(s,Sp,pol(Sp,8,x[0]),{col:C,w:.4}); gAngle(s,Sp,0,x[0],{r:3,col:A.col,w:.35}); }); }
+  root.append(heft("Winkel",[
+    "<b class='hn'>1</b> Ein Winkel hat einen <b>Scheitel</b> S und zwei <b>Schenkel</b>. Namen: &alpha;, &beta;, &gamma;, &delta;, &epsilon;",hfig(56,24,fW),
+    "<b class='hn'>2</b> Winkelarten: spitz (unter 90°), recht (90°), stumpf (zwischen 90° und 180°), gestreckt (180°), erhaben (über 180°), voll (360°).",hfig(70,22,fArt),
+    "<b class='hn'>3</b> Messen: Null auf S, Kante auf einen Schenkel, in der Reihe ablesen, die bei diesem Schenkel mit 0 beginnt.",
+    "<span class='hs'>Vorher schätzen: spitz &rarr; kleinere Zahl, stumpf &rarr; größere Zahl.</span>",
+    "<b class='hn'>4</b> Zeichnen: Null auf S, Kante auf a, Gradzahl markieren, verbinden, Bogen und Namen dazu.",
+    "<b class='hn'>5</b> Über 180°: &alpha; = 360° − &beta;. &nbsp;Beispiel: 360° − 140° = 220°."]));
+ }});
+
+/* ================================================================
+   STATIONEN 15 KREIS · Fehlerjagd 13–15
+   ================================================================ */
+function drawPony(g,P,flip){ var gr=S("g",{transform:"translate("+P.x.toFixed(2)+","+P.y.toFixed(2)+") scale("+(flip?-1:1)+",1)"},g), B="#B8733A", D="#7A4520", M2="#4A2A14";
+  S("ellipse",{cx:-9,cy:13,rx:9,ry:2,fill:"rgba(0,0,0,.18)"},gr);
+  [[-15,6],[-12.5,6.5],[-5.5,6.5],[-3,6]].forEach(function(l){ S("rect",{x:l[0],y:l[1],width:1.9,height:6.4,rx:.8,fill:D},gr); S("rect",{x:l[0]-.1,y:l[1]+5.3,width:2.1,height:1.4,rx:.5,fill:"#2E2018"},gr); });
+  S("path",{d:"M-17,3.2 C-20.5,4 -21.5,8 -19.8,10.6 C-19.2,7.8 -18.3,6 -16.6,5",fill:M2},gr);
+  S("ellipse",{cx:-9.4,cy:3.6,rx:8.6,ry:4.6,fill:B},gr);
+  S("path",{d:"M-3.6,1.6 C-2.6,-2.6 -1,-5.8 1.2,-7.4 L4.2,-5.2 C2.6,-3.4 1.4,-0.4 .8,3.6Z",fill:B},gr);
+  S("path",{d:"M.2,-7.6 C2.4,-9.4 5.6,-8.8 7.4,-6.4 C8.4,-5 8.2,-3.4 6.8,-3 C5.4,-2.6 3.4,-3.4 1.8,-4.4Z",fill:B},gr);
+  S("ellipse",{cx:7,cy:-3.9,rx:1.2,ry:1,fill:"#E3B48A"},gr);
+  S("path",{d:"M1.6,-8.2 L2.2,-10.8 L3.4,-8.4Z",fill:D},gr);
+  S("path",{d:"M-3.8,1.2 C-3,-3 -1.4,-6.4 1.2,-8.6 C1.8,-9 2.6,-8.6 2.4,-8 C.4,-6.4 -1.2,-3.4 -1.8,.8Z",fill:M2},gr);
+  S("circle",{cx:4.4,cy:-6,r:.55,fill:"#1B1B1B"},gr);
+  S("path",{d:"M2.2,-7.2 L6.6,-4.6 M2.8,-3.6 L4.6,-6.6",stroke:"#C8392B","stroke-width":.45,fill:"none"},gr);
+  return gr; }
+
+page({id:"c1", part:15, short:"Pony Paul am Pflock", title:"Pony Paul am Pflock",
+ lead:"Pony Paul ist mit einem 3 m langen Seil an einem Pflock festgebunden. Wie weit kommt er? Und wie sieht die Fläche aus, die er abgrasen kann?",
+ build:function(root){
+  var sh=Sheet({w:200,h:120,grid:false}), M={x:100,y:60}, R=40, P={x:120,y:60}, last=P, cov=new Array(36).fill(false), done=false;
+  var gM=S("g",{},sh.given), eat=S("g",{},sh.given), rim=S("g",{},sh.given), lay=S("g",{},sh.ink), say=sayBox("Zieh Paul herum. Das Seil ist 3 m lang. <small>Lauf mit ihm so weit hinaus, wie das Seil reicht, einmal ganz rundherum.</small>");
+  S("rect",{x:-10,y:-10,width:220,height:140,fill:"#CFE3A4"},gM);
+  for(var i=0;i<140;i++){ var x=rnd(0,200), y=rnd(0,120); S("path",{d:"M"+x+","+y+" l-.6,-2.2 M"+x+","+y+" l.4,-2.6 M"+x+","+y+" l1.2,-1.8",stroke:"#8DB55B","stroke-width":.35,fill:"none"},gM); }
+  function draw(){ clr(lay); var flip=P.x<M.x;
+    var hp=vadd(P,{x:flip?-7:7,y:-3.6}); S("path",{d:"M"+M.x+","+M.y+" Q"+((M.x+hp.x)/2)+","+((M.y+hp.y)/2+(vdist(M,P)<R-1?6:0))+" "+hp.x+","+hp.y,stroke:"#9A7B4F","stroke-width":.7,fill:"none"},lay);
+    S("circle",{cx:M.x,cy:M.y,r:2.2,fill:"#7A5230",stroke:"#4A3018","stroke-width":.4},lay); S("circle",{cx:M.x,cy:M.y,r:.9,fill:"#A57B50"},lay);
+    drawPony(lay,vadd(P,{x:flip?7:-7,y:0}),flip); }
+  dragHandle(sh,sh.marks,function(){ return P; },function(p){ var v=vsub(p,M), l=vlen(v); if(l>R) p=vadd(M,vmul(v,R/l)); P=p;
+    if(vdist(P,last)>2.2){ S("circle",{cx:P.x,cy:P.y,r:4,fill:"#E6D9A2",opacity:.85},eat); last=P; }
+    if(vdist(P,M)>R-.8){ var b=Math.floor(n360(mdeg(vsub(P,M)))/10); if(!cov[b]){ cov[b]=true; gCirc(rim,P,.9,{fill:"#3F6B2A",col:"none"}); } }
+    var c=cov.filter(Boolean).length; if(!done&&c>=31){ done=true; reveal(); }
+    else if(!done) say.innerHTML=c?"Weiter so! Noch "+(36-c)+" Stellen am Rand fehlen. <small>Die dunklen Punkte zeigen, wo Paul ganz außen war.</small>":say.innerHTML;
+    draw(); },{r:8});
+  async function reveal(){ var ln=gCirc(rim,M,R,{col:"#1D4E89",w:.7}); var Lr=2*Math.PI*R; ln.style.strokeDasharray=Lr; ln.style.strokeDashoffset=Lr; ln.style.transition="stroke-dashoffset 1.6s"; setTimeout(function(){ ln.style.strokeDashoffset=0; },30);
+    await wait(1700); gLine(rim,M,pol(M,R,30),{col:GEO_RED,w:.6}); gLabel(rim,pol(M,R/2,42),"r = 3 m",{col:GEO_RED,fs:4.6}); gLabel(rim,vadd(M,{x:-4,y:5}),"M",{fs:4.6});
+    say.innerHTML="Alle Punkte, die genau 3 m vom Pflock entfernt sind, bilden eine <b>Kreislinie</b>. Der Pflock ist der <b>Mittelpunkt M</b>, das Seil ist der <b>Radius r</b>. <small>Die Wiese, die Paul abgrasen kann, ist die Kreisfläche.</small>"; confetti(35); }
+  draw();
+  root.append(block("probier","Lauf mit Paul rundherum",stage(sh.wrap,say,toolbar(btn("Von vorn",function(){ clr(eat); clr(rim); cov=new Array(36).fill(false); done=false; P={x:120,y:60}; draw(); say.innerHTML="Zieh Paul herum. Das Seil ist 3 m lang."; },"small")))));
+  root.append(merk("Kreis","Alle Punkte, die vom <b>Mittelpunkt M</b> gleich weit entfernt sind, bilden eine <b>Kreislinie k</b>. Dieser Abstand heißt <b>Radius r</b>.","Der <b>Durchmesser d</b> geht durch M von einer Seite zur anderen. Er ist doppelt so lang wie der Radius: <b>d = 2 · r</b> und <b>r = d : 2</b>."));
+
+  /* r und d */
+  var sh2=Sheet({w:200,h:100}), C={x:100,y:52}, r=30, g2=S("g",{},sh2.given), say2=sayBox("");
+  function draw2(){ clr(g2); gCirc(g2,C,r,{w:.55}); gLine(g2,pol(C,r,180),pol(C,r,0),{col:GEO_BLUE,w:.6}); gLine(g2,C,pol(C,r,60),{col:GEO_RED,w:.6});
+    gLabel(g2,vadd(pol(C,r/2,60),{x:-4.4,y:-1}),"r",{col:GEO_RED,it:true}); gLabel(g2,vadd(pol(C,r*.6,0),{x:0,y:4}),"d",{col:GEO_BLUE,it:true}); gCross(g2,C,null,{s:1.1}); gLabel(g2,vadd(C,{x:-3,y:4}),"M",{fs:4.2}); gLabel(g2,pol(C,r+5,135),"k",{it:true});
+    say2.innerHTML="<b style='color:#C8392B'>r = "+cm1(r)+" cm</b> &nbsp; <b style='color:#2B6CB0'>d = "+cm1(2*r)+" cm</b> <small>Der Durchmesser ist immer doppelt so lang wie der Radius. Zieh am Punkt.</small>"; }
+  dragHandle(sh2,sh2.marks,function(){ return pol(C,r,60); },function(p){ var v=Math.round(vdist(p,C)/5)*5; r=Math.max(10,Math.min(45,v)); draw2(); },{r:5});
+  draw2();
+  root.append(block("probier","Radius und Durchmesser",stage(sh2.wrap,say2)));
+
+  /* Tabelle r und d */
+  var rows=h("div",{class:"rdtab"}), fb=h("div",{class:"fb"});
+  function genT(){ clr(rows); fb.textContent=""; var n=0, okN=0;
+    [["cm",2,9],["mm",15,45],["cm",3,12],["m",2,20]].forEach(function(u,i){ var giveR=i%2===0, v=rnd(u[1],u[2]); if(u[0]==="mm") v=Math.round(v/5)*5; if(!giveR&&v%2) v++;
+      var ans=giveR?2*v:v/2, inp=inputMm("?"); inp.style.width="4em";
+      inp.addEventListener("change",function(){ var x=readNum(inp.value), ok=x===ans; inp.className="in "+(ok?"ok":"no"); if(ok&&!inp.dataset.ok){ inp.dataset.ok=1; okN++; if(okN===4){ fb.className="fb ok"; fb.innerHTML="&#10003; Alles richtig!"; confetti(20); } }
+        if(!ok){ fb.className="fb no"; fb.innerHTML=giveR?"Vom Radius zum Durchmesser: mal 2.":"Vom Durchmesser zum Radius: durch 2."; } });
+      rows.append(h("div",{class:"eqr"},h("span",{},(giveR?"r = ":"d = ")+v+" "+u[0]+" &rarr; ".replace("&rarr;","→")+(giveR?"d = ":"r = ")),inp,h("span",{class:"lbl"},u[0]))); }); }
+  genT();
+  root.append(block("knobel","Ergänze",stage(h("div",{class:"pad"},rows,fb),toolbar(btn("Neue Zahlen",genT,"small")))));
+  root.append(tafel("Ein Kreis hat den Durchmesser 10 cm. Wie lang ist der Radius?","5 cm<small>r = d : 2</small>"));
+ }});
+
+page({id:"c2", part:15, short:"Kreise mit dem Zirkel", title:"Kreise mit dem Zirkel zeichnen",
+ lead:"Mit dem Zirkel wird jeder Kreis rund. Es kommt auf drei Dinge an: richtig einstellen, genau einstechen, gleichmäßig drehen.",
+ build:function(root){
+  var sh=Sheet({w:200,h:130}), Z0={x:40,y:118}, M={x:132,y:60}, task=null, step=0, gT=S("g",{},sh.given), res=S("g",{},sh.marks), say=sayBox(""), cb=critBar(["1 &nbsp;Eingestellt","2 &nbsp;Eingestochen","3 &nbsp;Gedreht"]);
+  var geo=Geo(sh,{x:Z0.x,y:Z0.y,a:0,active:false});
+  var zk=Zirkel(sh,{N:Z0,r:12,a:0,openTo:function(p){ var x=Math.round(Math.max(Z0.x+5,Math.min(Z0.x+70,p.x))); return {r:x-Z0.x,a:0}; },
+    snapN:function(N){ return vdist(N,M)<3.5?{x:M.x,y:M.y}:null; },onMove:mv,onUp:up});
+  function newTask(){ var useD=Math.random()<.5, r=pick([20,30,40,50]); task={r:r,d:useD}; step=1; clr(res); clr(sh.ink); clr(gT);
+    gCross(gT,M,"M",{off:{x:3.4,y:-3}}); geo.set({x:Z0.x,y:Z0.y,a:0}); zk.set({N:Z0,r:12,a:0}); zk.mode("open"); cb.set(0,""); cb.set(1,""); cb.set(2,""); bOk.disabled=false;
+    say.innerHTML="Zeichne einen Kreis mit <b>"+(useD?"d = "+cm1(2*r)+" cm":"r = "+cm1(r)+" cm")+"</b> um M. <small><b>Schritt 1:</b> Die Nadel steckt in der Null. Zieh den Zirkel auf, bis die Mine beim richtigen Wert steht.</small>"; }
+  function mv(z,m){ if(m==="open") bOk.innerHTML="Eingestellt: "+cm1(z.st.r)+" cm";
+    if(m==="spin"){ var c=z.coverage(); if(c>=356&&step===3){ step=4; finish(); } } }
+  function up(z,m){ if(m==="move"&&step===2&&vdist(z.st.N,M)<.01){ step=3; cb.set(1,"ok"); z.mode("spin"); z.newTrace(); say.innerHTML="<b>Schritt 3:</b> Eingestochen! Jetzt dreh den Zirkel am Griff <b>einmal ganz herum</b>. <small>Halte den Zirkel oben am Griff, nicht an den Beinen.</small>"; } }
+  var bOk=btn("Eingestellt: 1,2 cm",async function(){ if(step!==1) return; if(zk.st.r!==task.r){
+      say.innerHTML=task.d&&zk.st.r===2*task.r?"Achtung: d = "+cm1(2*task.r)+" cm ist der <b>Durchmesser</b>. Der Zirkel braucht den <b>Radius</b>: r = d : 2 = "+cm1(task.r)+" cm.":"Der Zirkel steht auf "+cm1(zk.st.r)+" cm. Verlangt "+(task.d?"ist r = d : 2 = "+cm1(task.r)+" cm":"sind "+cm1(task.r)+" cm")+"."; return; }
+    step=2; cb.set(0,"ok"); bOk.disabled=true; await geoAway(geo,sh); zk.mode("move");
+    say.innerHTML="<b>Schritt 2:</b> Richtig eingestellt. Jetzt heb den Zirkel hoch und stich die Nadel genau in <b>M</b> ein. <small>Zieh den Zirkel zu M. In der Nähe rastet die Nadel ein.</small>"; },"prim");
+  function finish(){ zk.mode("none"); cb.set(2,"ok"); gLine(res,M,pol(M,task.r,35),{col:GEO_RED,w:.5}); gLabel(res,pol(M,task.r/2,52),"r = "+cm1(task.r)+" cm",{col:GEO_RED,fs:4}); gLabel(res,pol(M,task.r+5,128),"k",{it:true});
+    zk.moveTo({N:{x:40,y:96},r:24,a:20},700); say.innerHTML="Fertig: ein Kreis k mit "+(task.d?"d = "+cm1(2*task.r)+" cm, also ":"")+"r = "+cm1(task.r)+" cm. <small>Im Heft beschriftest du M, k und r.</small>"; confetti(30); }
+  newTask();
+  root.append(block("probier","Die Zirkel-Werkstatt",stage(sh.wrap,cb,say,toolbar(bOk,h("span",{class:"sp"}),btn("Neue Aufgabe",newTask,"small")))));
+  root.append(panel("So hältst du den Zirkel",tips([["Einstellen","Nadel in die Null des Geodreiecks, Mine auf den Radius. Nicht den Durchmesser einstellen!"],
+    ["Mine","Die Mine muss spitz sein und genau so lang wie die Nadel."],
+    ["Drehen","Nur oben am Griff halten. Den Zirkel ein wenig in die Drehrichtung neigen und in einem Zug herumdrehen."]])));
+
+  /* Zirkelblume */
+  var sh2=Sheet({w:200,h:120}), C={x:100,y:60}, R=28, z2=Zirkel(sh2,{N:{x:30,y:100},r:R,a:30}), say2=sayBox("Die Zirkelblume besteht nur aus Kreisbögen mit demselben Radius. <small>Tipp auf „Zeig’s mir“.</small>"), busy=false, sp=1;
+  async function bloom(){ if(busy) return; busy=true; clr(sh2.ink); clr(sh2.marks);
+    say2.innerHTML="<b>1.</b> Einen Kreis zeichnen. Den Zirkel danach nicht mehr verstellen!"; await z2.moveTo({N:C,r:R,a:90},700/sp); z2.newTrace(); await z2.spinTo(450,1600/sp);
+    gCross(sh2.marks,C,null,{s:1});
+    for(var k=0;k<6;k++){ var Pk=pol(C,R,90+60*k), base=90+60*k+180;
+      say2.innerHTML="<b>2.</b> Nadel auf den Kreis stechen"+(k?" (in den letzten Schnittpunkt)":"")+" und einen Bogen durch M ziehen. <small>Bogen "+(k+1)+" von 6</small>";
+      await z2.moveTo({N:Pk,r:R,a:base-60},650/sp); z2.newTrace(GEO_OWL); await z2.spinTo(base+60,900/sp); }
+    await z2.moveTo({N:{x:30,y:100},r:R,a:30},600/sp);
+    say2.innerHTML="Fertig! Sechs Bögen, ein Radius. <small>Probier es im Heft mit r = 3 cm. Male die Blütenblätter bunt an.</small>"; busy=false; }
+  root.append(block("schau","Die Zirkelblume",stage(sh2.wrap,say2,toolbar(btn("Zeig’s mir",bloom,"prim"),seg([{label:"normal",v:1},{label:"schnell",v:2.5}],function(v){ sp=v; }),h("span",{class:"sp"})))));
+  root.append(paperCard("Kreise ins Heft",[
+    function(){ return {t:"Zeichne einen Kreis mit <b>r = 2,5 cm</b>. Beschrifte M, r und k.",sol:function(s){ var c={x:100,y:56}; gCirc(s.ink,c,25,{w:.5}); gLine(s.marks,c,pol(c,25,30),{col:GEO_RED,w:.45}); gLabel(s.marks,pol(c,13,48),"r",{col:GEO_RED,it:true}); gCross(s.marks,c,"M",{off:{x:-3.5,y:3}}); gLabel(s.marks,pol(c,30,130),"k",{it:true}); }}; },
+    function(){ return {t:"Zeichne einen Kreis mit <b>d = 7 cm</b>. Tipp: Welchen Radius stellst du ein?",sol:function(s){ var c={x:100,y:55}; gCirc(s.ink,c,35,{w:.5}); gLine(s.marks,pol(c,35,180),pol(c,35,0),{col:GEO_BLUE,w:.45}); gLabel(s.marks,{x:118,y:59},"d = 7 cm",{col:GEO_BLUE,fs:4}); gLabel(s.marks,{x:100,y:104},"r = 3,5 cm einstellen",{col:GEO_RED,fs:4.2}); }}; },
+    function(){ return {t:"Zeichne eine <b>Zielscheibe</b> mit d = 10 cm und 5 Ringen, die alle gleich breit sind.",sol:function(s){ var c={x:100,y:55}; for(var i=5;i>=1;i--) gCirc(s.ink,c,10*i,{w:.45,fill:i%2?"rgba(200,57,43,.18)":"#FDFDF8"}); gLabel(s.marks,{x:172,y:100},"Radien: 1, 2, 3, 4, 5 cm",{col:GEO_RED,fs:3.8}); }}; },
+    function(){ return {t:"Zeichne die <b>Zirkelblume</b> mit r = 3 cm.",sol:function(s){ var c={x:100,y:55}; gCirc(s.ink,c,30,{w:.45}); for(var k=0;k<6;k++){ var Pk=pol(c,30,90+60*k), b=90+60*k+180; gArc(s.ink,Pk,30,b-60,b+60,{col:GEO_OWL,w:.45}); } }}; }]));
+ }});
+
+page({id:"c3", part:15, short:"Gerade und Kreis", title:"Passante, Tangente, Sekante",
+ lead:"Eine Gerade kann einen Kreis verfehlen, berühren oder schneiden. Was davon passiert, verrät ein einziger Vergleich.",
+ build:function(root){
+  var sh=Sheet({w:200,h:110}), M={x:100,y:56}, R=30, A={x:24,y:24}, B={x:176,y:36}, g=S("g",{},sh.given), say=sayBox(""), hs=[];
+  function L(){ return mkLine(A,B); }
+  function draw(){ clr(g); var Ln=L(), d=lineDist(M,Ln), F=lineFoot(M,Ln);
+    gCirc(g,M,R,{w:.55,col:GEO_BLUE}); gCross(g,M,"M",{s:1.1,off:{x:-3.6,y:3}}); gLabel(g,pol(M,R+5,140),"k",{it:true,col:GEO_BLUE});
+    gInf(g,Ln,sh.bounds,{w:.55}); gLabel(g,vadd(B,{x:4,y:-3}),"g",{it:true});
+    gLine(g,M,F,{col:GEO_RED,w:.4,dash:"1.2 1"}); if(d>3) gRight(g,F,Ln.d,vnorm(vsub(M,F)),{r:3,w:.3,col:GEO_RED});
+    var kind, col;
+    if(Math.abs(d-R)<.01){ kind="Tangente"; col="#7C5DC8"; gCross(g,F,"T",{col:col,off:{x:3,y:-3.4}}); gLine(g,M,F,{col:col,w:.5}); }
+    else if(d<R){ kind="Sekante"; col="#1F8A5B"; var t=Math.sqrt(R*R-d*d); [vadd(F,vmul(Ln.d,t)),vsub(F,vmul(Ln.d,t))].forEach(function(p,i){ gCross(g,p,"S"+(i+1),{col:col,off:{x:3,y:-3.4}}); }); }
+    else { kind="Passante"; col="#B45F22"; }
+    gLabel(g,vadd(vmul(vadd(M,F),.5),{x:5,y:0}),"d",{col:GEO_RED,it:true,fs:4});
+    var cmp=Math.abs(d-R)<.01?"d = r":d<R?"d &lt; r":"d &gt; r";
+    say.innerHTML="<b style='color:"+col+"'>"+kind+"</b>: "+(kind==="Passante"?"kein gemeinsamer Punkt.":kind==="Tangente"?"genau ein gemeinsamer Punkt, der Berührpunkt T.":"zwei Schnittpunkte.")+
+      " &nbsp;<b>"+cmp+"</b><small>Abstand von M zur Geraden: d = "+mm(d)+" mm. Radius: r = "+R+" mm. "+(kind==="Tangente"?"Die Tangente steht normal auf den Radius MT.":"Zieh an den Punkten der Geraden.")+"</small>"; }
+  function snap(){ var Ln=L(), d=lineDist(M,Ln); if(Math.abs(d-R)<1.6&&Math.abs(d-R)>0){ var F=lineFoot(M,Ln), n=vnorm(vsub(F,M)), sh2=vmul(n,R-d); A=vadd(A,sh2); B=vadd(B,sh2); } }
+  hs.push(dragHandle(sh,sh.marks,function(){ return A; },function(p){ if(vdist(p,B)>20){ A=p; snap(); draw(); hs[1]&&hs[1].pos(); } },{r:5}));
+  hs.push(dragHandle(sh,sh.marks,function(){ return B; },function(p){ if(vdist(p,A)>20){ B=p; snap(); draw(); hs[0].pos(); } },{r:5}));
+  draw();
+  root.append(block("probier","Schieb die Gerade über den Kreis",stage(sh.wrap,say,toolbar(seg([{label:"Passante",v:0},{label:"Tangente",v:1},{label:"Sekante",v:2}],function(v){ var y=[14,26,44][v]; A={x:24,y:y}; B={x:176,y:y}; draw(); hs.forEach(function(x){ x.pos(); }); },-1)))));
+  root.append(merk("Gerade und Kreis","<b>Passante</b>: geht am Kreis vorbei (d &gt; r).<br><b>Tangente</b>: berührt den Kreis in einem Punkt (d = r).<br><b>Sekante</b>: schneidet den Kreis in zwei Punkten (d &lt; r).",
+    "Die Tangente steht immer <b>normal</b> auf den Radius zum Berührpunkt."));
+
+  /* Tangente konstruieren */
+  var sh2=Sheet({w:200,h:120}), C={x:96,y:62}, r2=30, T0=null, gT=S("g",{},sh2.given), res=S("g",{},sh2.marks), say2=sayBox(""), cb=critBar(["1 &nbsp;Radius MP gezeichnet","2 &nbsp;Mittellinie auf MP, Kante durch P"]), haveR=false;
+  var geo=Geo(sh2,{x:100,y:190,a:0,snap:function(gg){ return haveR?snapOnLine(gg,mkLine(C,T0),[T0]):null; },onChange:up2,onMove:up2});
+  function newT(){ clr(gT); clr(res); clr(sh2.ink); haveR=false; T0=pol(C,r2,pick([20,40,60,120,140,160,200,330,-20])); gCirc(gT,C,r2,{w:.5,col:GEO_BLUE}); gCross(gT,C,"M",{s:1.1,off:{x:-3.6,y:3}}); gCross(gT,T0,"P",{off:vmul(vnorm(vsub(T0,C)),4.5)});
+    cb.set(0,""); cb.set(1,""); bR.disabled=false; bD.disabled=true; geo.set({x:100,y:190,a:0}); say2.innerHTML="Konstruiere die Tangente t im Punkt P. <small><b>Zuerst</b> brauchst du den Radius MP. Tipp auf „Radius zeichnen“.</small>"; }
+  function up2(gg){ if(!haveR) return; var m=gg.mid(), Lr=mkLine(C,T0), ang=lineAngle(m.d,Lr.d), dz=lineDist(gg.zero(),Lr), q=gg.toLocal(T0), ok=ang<.8&&dz<.6&&Math.abs(q.y)<.6;
+    cb.set(1,ok?"ok":ang<6?"near":""); bD.disabled=!ok; say2.innerHTML=ok?"Gut angelegt! Tipp auf <b>Linie ziehen</b>.":"Leg die <b>Mittellinie</b> auf den Radius MP und schieb das Geodreieck, bis die Kante durch P geht. <small>Das ist dieselbe Normale wie im Kapitel davor.</small>"; }
+  var bR=btn("Radius zeichnen",async function(){ bR.disabled=true; var ln=gLine(sh2.ink,C,C,{w:.45}), pen=pencilIcon(sh2.top); pen.setAttribute("opacity",1);
+    await animP(700,function(u){ var q=vadd(C,vmul(vsub(T0,C),ease(u))); ln.setAttribute("x2",q.x); ln.setAttribute("y2",q.y); pen.setAttribute("transform","translate("+q.x+","+q.y+")"); }); pen.remove(); haveR=true; cb.set(0,"ok"); up2(geo); },"small");
+  var bD=btn("&#9999;&#65039; Linie ziehen",async function(){ bD.disabled=true; await geo.drawEdge(-70,70,sh2.ink); var E=geo.edge(); await geoAway(geo,sh2);
+    var Lr=mkLine(C,T0), a=lineAngle(E.d,Lr.d);
+    if(a>89&&lineDist(T0,E)<.8){ gRight(res,T0,vnorm(vsub(C,T0)),E.d,{r:3.6,w:.4}); gLabel(res,vadd(T0,vmul(E.d,30)),"t",{it:true}); say2.innerHTML="Geschafft: Die Tangente t berührt den Kreis nur in P. <b>t &perp; MP</b>."; confetti(25); }
+    else say2.innerHTML="Die Linie steht nicht normal auf MP. <small>Tipp auf „Neue Aufgabe“.</small>"; },"prim");
+  newT();
+  root.append(block("probier","Tangente in einem Punkt konstruieren",stage(sh2.wrap,cb,say2,toolbar(bR,bD,h("span",{class:"sp"}),btn("Neue Aufgabe",newT,"small")),toolbar(geoControls(geo)))));
+  root.append(tafel("Wie viele Tangenten kann ein Kreis haben?","Unendlich viele.<small>In jedem Punkt der Kreislinie gibt es genau eine.</small>"));
+ }});
+
+function kThumb(kind){ var a=rnd(0,359), c={x:30,y:22}, r=17, s='<svg class="thumb" viewBox="0 0 60 44" width="90" height="66" aria-hidden="true">';
+  s+='<circle cx="30" cy="22" r="17" fill="none" stroke="currentColor" stroke-width=".8" opacity=".45"/>';
+  if(kind===0) s+='<path d="'+arcD(c,r,0,360)+' '+arcD(c,10,0,360)+'" fill="#E8A33D" fill-rule="evenodd" stroke="currentColor" stroke-width="1"/>';
+  else if(kind===1) s+='<path d="'+wedgeD(c,r,a,a+rnd(40,110))+'" fill="#E8A33D" stroke="currentColor" stroke-width="1"/>';
+  else { var w=rnd(70,140), p=pol(c,r,a), d2=arcD(c,r,a,a+w); s+='<path d="'+d2+' Z" fill="#E8A33D" stroke="currentColor" stroke-width="1"/>'; }
+  return s+'</svg>'; }
+
+page({id:"c4", part:15, short:"Kreisteile", title:"Teile eines Kreises",
+ lead:"Ring, Sehne, Sektor und Segment. Die Namen klingen schwierig, die Teile kennst du aber vom Essen.",
+ build:function(root){
+  var sh=Sheet({w:200,h:110}), M={x:100,y:56}, R=38, mode="ring", rI=20, rA=38, a1=200, a2=320, g=S("g",{},sh.given), say=sayBox(""), H=S("g",{},sh.marks), hs=[];
+  function draw(){ clr(g);
+    if(mode==="ring"){ S("path",{d:arcD(M,rA,0,360)+" "+arcD(M,rI,0,360),fill:"rgba(232,163,61,.38)","fill-rule":"evenodd"},g); gCirc(g,M,rA,{w:.55}); gCirc(g,M,rI,{w:.55});
+      gLine(g,pol(M,rI,0),pol(M,rA,0),{col:GEO_RED,w:.6}); gLabel(g,vadd(pol(M,(rI+rA)/2,0),{x:0,y:-3.5}),"b",{col:GEO_RED,it:true}); gCross(g,M,"M",{s:1,off:{x:-3.6,y:3}});
+      say.innerHTML="<b>Kreisring</b>: die Fläche zwischen zwei Kreisen mit demselben Mittelpunkt. <small>Die Breite: b = r<sub>außen</sub> − r<sub>innen</sub> = "+rA+" mm − "+rI+" mm = <b>"+(rA-rI)+" mm</b>. Zieh an den Kreisen.</small>"; }
+    else { var A=pol(M,R,a1), B=pol(M,R,a2), sw=n360(a2-a1), lo=sw<=180?a1:a2, hi=sw<=180?a2:a1+360;
+      gCirc(g,M,R,{w:.55}); gCross(g,M,"M",{s:1,off:{x:-3.6,y:3}});
+      if(mode==="sehne"){ gArc(g,M,R,lo,hi,{col:"#2B6CB0",w:1.1}); gArc(g,M,R,hi,lo+360,{col:"#E8A33D",w:1.1}); gLine(g,A,B,{col:GEO_RED,w:.7});
+        gLabel(g,pol(M,R+5,(lo+hi)/2),"b",{col:"#2B6CB0",it:true}); gLabel(g,pol(M,R+5,(hi+lo+360)/2),"c",{col:"#B45F22",it:true}); gLabel(g,vadd(vmul(vadd(A,B),.5),vmul(vnorm(vsub(M,vmul(vadd(A,B),.5))),4)),"s",{col:GEO_RED,it:true});
+        var dia=Math.abs(sw-180)<.01; say.innerHTML="Die <b>Sehne s</b> verbindet zwei Punkte der Kreislinie. Sie teilt den Kreis in zwei <b>Kreisbögen</b> b und c. "+(dia?"<b>Diese Sehne geht durch M: Sie ist ein Durchmesser, die längste Sehne.</b>":"<small>s ist "+mm(vdist(A,B))+" mm lang. Wann wird sie am längsten?</small>"); }
+      else if(mode==="sektor"){ S("path",{d:wedgeD(M,R,lo,hi),fill:"rgba(232,163,61,.42)"},g); gLine(g,M,A,{w:.6}); gLine(g,M,B,{w:.6}); gAngle(g,M,lo,hi,{r:8,col:GEO_RED,lab:"α",lr:12,fill:false});
+        say.innerHTML="Der <b>Kreissektor</b> wird von zwei Radien und einem Bogen begrenzt. Wie ein Stück Pizza. <small>Der Winkel bei M heißt <b>Zentriwinkel</b>: α = "+Math.round(hi-lo)+"°.</small>"; }
+      else { S("path",{d:arcD(M,R,lo,hi)+" Z",fill:"rgba(232,163,61,.42)"},g); gLine(g,A,B,{col:GEO_RED,w:.6});
+        say.innerHTML="Das <b>Kreissegment</b> wird von einer Sehne und einem Bogen begrenzt. Wie eine abgeschnittene Scheibe Brot vom runden Laib. <small>Es hat keine Ecke bei M.</small>"; } }
+    hs.forEach(function(x){ x.pos(); }); }
+  function ang(p){ return Math.round(n360(mdeg(vsub(p,M)))/5)*5; }
+  var hI=dragHandle(sh,H,function(){ return mode==="ring"?pol(M,rI,160):pol(M,R,a1); },function(p){ if(mode==="ring") rI=Math.max(6,Math.min(rA-4,Math.round(vdist(p,M)))); else { var t=ang(p); if(t!==a2) a1=t; } draw(); },{r:5});
+  var hA=dragHandle(sh,H,function(){ return mode==="ring"?pol(M,rA,200):pol(M,R,a2); },function(p){ if(mode==="ring") rA=Math.max(rI+4,Math.min(48,Math.round(vdist(p,M)))); else { var t=ang(p); if(t!==a1) a2=t; } draw(); },{r:5});
+  hs=[hI,hA];
+  var sg=seg([{label:"Kreisring",v:"ring"},{label:"Sehne und Bogen",v:"sehne"},{label:"Kreissektor",v:"sektor"},{label:"Kreissegment",v:"segment"}],function(v){ mode=v; draw(); }); sg.classList.add("bigseg");
+  draw();
+  root.append(block("probier","Die Kreisteile",stage(toolbar(sg),sh.wrap,say)));
+  root.append(merk("Kreisteile","<b>Kreisring</b>: zwischen zwei Kreisen mit gleichem M. Breite b = r<sub>a</sub> − r<sub>i</sub>.<br><b>Sehne</b>: verbindet zwei Punkte der Kreislinie. Die längste Sehne ist der Durchmesser.<br><b>Kreissektor</b>: zwei Radien und ein Bogen.<br><b>Kreissegment</b>: eine Sehne und ein Bogen.",
+    "Sektor: Pizzastück mit Spitze in M. Segment: abgeschnittene Scheibe ohne Spitze."));
+  var items=[]; for(var i=0;i<9;i++){ var k=i%3; items.push([kThumb(k),k,["Zwei Kreise mit gleichem Mittelpunkt: ein Kreisring.","Zwei Radien bis zum Mittelpunkt: ein Kreissektor.","Eine Sehne schneidet das Stück ab: ein Kreissegment."][k]]); }
+  root.append(block("spiel","Ring, Sektor oder Segment?",sortBins(items,[["&#9711;","Kreisring"],["&#9684;","Kreissektor"],["&#9697;","Kreissegment"]])));
+  root.append(tafel("Welche Sehne eines Kreises ist am längsten?","Der Durchmesser.<small>Er geht durch den Mittelpunkt.</small>"));
+  root.append(paperCard("Kreisteile ins Heft",[
+    function(){ return {t:"Zeichne einen <b>Kreissektor</b> mit r = 4,2 cm und α = 42°.",sol:function(s){ var c={x:70,y:90}; S("path",{d:wedgeD(c,42,0,42),fill:"rgba(232,163,61,.4)"},s.ink); gLine(s.ink,c,pol(c,42,0),{w:.5}); gLine(s.ink,c,pol(c,42,42),{w:.5}); gArc(s.ink,c,42,0,42,{w:.5}); gAngle(s.marks,c,0,42,{r:10,col:GEO_RED,lab:"42°",lr:16,fill:false,fs:3.8}); gLabel(s.marks,pol(c,26,-6),"r = 4,2 cm",{col:GEO_RED,fs:3.6}); gCross(s.marks,c,"M",{s:1,off:{x:-4,y:2}}); }}; },
+    function(){ return {t:"Zeichne einen Kreis mit r = 3 cm und darin eine <b>Sehne</b> mit s = 5 cm. <small>Tipp: Die Null des Geodreiecks auf einen Punkt der Kreislinie legen.</small>",sol:function(s){ var c={x:100,y:55}, A=pol(c,30,200), t=2*Math.asin(25/30)*180/Math.PI, B=pol(c,30,200+t); gCirc(s.ink,c,30,{w:.5}); gLine(s.ink,A,B,{col:GEO_RED,w:.55}); gLabel(s.marks,vadd(vmul(vadd(A,B),.5),{x:-3,y:4}),"s = 5 cm",{col:GEO_RED,fs:3.8}); gCross(s.marks,c,"M",{s:1,off:{x:-3.5,y:3}}); }}; },
+    function(){ return {t:"Zeichne einen <b>Kreisring</b> mit r<sub>innen</sub> = 2 cm und der Breite b = 1,5 cm.",sol:function(s){ var c={x:100,y:55}; S("path",{d:arcD(c,35,0,360)+" "+arcD(c,20,0,360),fill:"rgba(232,163,61,.38)","fill-rule":"evenodd"},s.ink); gCirc(s.ink,c,35,{w:.5}); gCirc(s.ink,c,20,{w:.5}); gLabel(s.marks,{x:160,y:100},"r außen = 2 cm + 1,5 cm = 3,5 cm",{col:GEO_RED,fs:3.8}); }}; }]));
+ }});
+
+page({id:"ch", part:15, short:"Ab ins Heft: Kreis", title:"Ab ins Heft: Kreis",
+ lead:"Alle Begriffe rund um den Kreis auf einer Heftseite.",
+ build:function(root){
+  var C="#1D2B45", R="#C8392B", Bl="#2B6CB0";
+  function fK(s){ var c={x:16,y:13}; gCirc(s,c,10,{col:C,w:.45}); gLine(s,c,pol(c,10,40),{col:R,w:.45}); gLine(s,pol(c,10,180),pol(c,10,0),{col:Bl,w:.4}); gLabel(s,pol(c,6,70),"r",{col:R,fs:3.4,it:true}); gLabel(s,{x:22,y:16},"d",{col:Bl,fs:3.4,it:true}); gLabel(s,{x:13,y:16.2},"M",{col:C,fs:3}); gLabel(s,pol(c,13,140),"k",{col:C,fs:3.4,it:true});
+    var c2={x:46,y:13}; gCirc(s,c2,8,{col:C,w:.4}); gLine(s,{x:34,y:3},{x:58,y:3},{col:"#B45F22",w:.4}); gLine(s,{x:34,y:5},{x:58,y:5},{col:"#7C5DC8",w:.4}); gLine(s,{x:34,y:11},{x:58,y:16},{col:"#1F8A5B",w:.4}); }
+  function fT(s){ [[16,0],[40,1]].forEach(function(x){ var c={x:x[0],y:12}; gCirc(s,c,9,{col:C,w:.4}); if(x[1]===0){ S("path",{d:wedgeD(c,9,20,95),fill:"rgba(232,163,61,.5)"},s); gLine(s,c,pol(c,9,20),{col:C,w:.4}); gLine(s,c,pol(c,9,95),{col:C,w:.4}); } else { S("path",{d:arcD(c,9,30,150)+" Z",fill:"rgba(232,163,61,.5)"},s); } }); }
+  root.append(heft("Der Kreis",[
+    "<b class='hn'>1</b> Alle Punkte, die von M gleich weit entfernt sind, bilden die <b>Kreislinie k</b>.",
+    "<b class='hn'>2</b> M Mittelpunkt, r Radius, d Durchmesser. &nbsp;<b>d = 2 · r</b> &nbsp; <b>r = d : 2</b>",hfig(62,26,fK),
+    "<b class='hn'>3</b> Zirkel einstellen: Nadel in die Null, Mine auf den <b>Radius</b>.",
+    "<b class='hn'>4</b> <span style='color:#B45F22'>Passante</span>: kein Punkt (d &gt; r). <span style='color:#7C5DC8'>Tangente</span>: ein Punkt (d = r). <span style='color:#1F8A5B'>Sekante</span>: zwei Punkte (d &lt; r).",
+    "<span class='hs'>Die Tangente steht normal auf den Radius zum Berührpunkt.</span>",
+    "<b class='hn'>5</b> Kreisring: Breite b = r<sub>a</sub> − r<sub>i</sub>. Sehne s: verbindet zwei Punkte von k, die längste ist der Durchmesser.",
+    "<b class='hn'>6</b> Kreissektor: zwei Radien und ein Bogen. Kreissegment: Sehne und Bogen.",hfig(56,24,fT)]));
+ }});
+
+page({id:"cf", part:15, short:"Fehlerjagd & Tafelrunde", title:"Schnapp zeichnet wieder",
+ lead:"Schnapp hat Parallelen, Winkel und Kreise gezeichnet. In jedem Bild steckt ein Fehler.",
+ build:function(root){
+  function fall(title,build,q,opts,a,w){ var sh=Sheet({w:200,h:100}); build(sh); return panel(title,sh.wrap,mcq(q,opts,a,w)); }
+  root.append(h("div",{style:"display:flex;justify-content:center;margin:10px 0"},charSvg("schnapp",130)));
+  root.append(fall("1 &nbsp;„f &#8741; g, das sieht man doch!“",function(sh){ gInf(sh.given,{p:{x:100,y:78},d:{x:1,y:0}},sh.bounds,{col:GEO_BLUE,w:.5}); gLabel(sh.given,{x:192,y:82},"g",{col:GEO_BLUE,it:true});
+      var f=mkLine({x:10,y:58},{x:190,y:52.5}); gInf(sh.given,f,sh.bounds,{w:.5}); gLabel(sh.given,{x:192,y:48},"f",{it:true});
+      [30,170].forEach(function(x){ var q=lineX({p:{x:x,y:0},d:{x:0,y:1}},f); gLine(sh.marks,q,{x:x,y:78},{col:GEO_RED,w:.4}); gLabel(sh.marks,{x:x+9,y:(q.y+78)/2},mm(78-q.y)+" mm",{col:GEO_RED,fs:4}); }); },
+    "Was stimmt nicht?",["Die Abstände sind verschieden, also ist f nicht parallel zu g.","Parallele Geraden müssen immer waagrecht sein.","Nichts, f und g sind parallel."],0,"Bei Parallelen ist der Abstand überall gleich. Hier sind es links und rechts verschiedene Werte."));
+  root.append(fall("2 &nbsp;„α = 130°“",function(sh){ var Sp={x:100,y:88}; gLine(sh.given,Sp,pol(Sp,80,0),{w:.55}); gLine(sh.given,Sp,pol(Sp,80,50),{w:.55}); gAngle(sh.given,Sp,0,50,{r:10,col:GEO_RED,lab:"α",lr:14}); Geo(sh,{x:Sp.x,y:Sp.y,a:0,active:false}); },
+    "Was ist passiert?",["Er hat in der falschen Zahlenreihe gelesen.","Er hat die Null falsch angelegt.","Der Winkel hat wirklich 130°."],0,"Der Winkel ist spitz, also kleiner als 90°. Richtig ist 50°."));
+  root.append(fall("3 &nbsp;„Mein Kreis hat d = 4 cm.“",function(sh){ var c={x:100,y:50}; gCirc(sh.ink,c,40,{w:.5}); gLine(sh.marks,c,pol(c,40,20),{col:GEO_RED,w:.45}); gLabel(sh.marks,pol(c,22,34),"4 cm",{col:GEO_RED,fs:4}); gCross(sh.marks,c,"M",{s:1,off:{x:-3.6,y:3}}); },
+    "Was hat Schnapp falsch gemacht?",["Er hat den Zirkel auf 4 cm statt auf 2 cm eingestellt.","Er hat den Mittelpunkt vergessen.","Der Kreis ist richtig."],0,"Der Zirkel braucht den Radius: r = d : 2 = 2 cm. Schnapps Kreis hat d = 8 cm."));
+  root.append(fall("4 &nbsp;„α = 110°“",function(sh){ var Sp={x:100,y:52}; gLine(sh.given,Sp,pol(Sp,62,20),{w:.55}); gLine(sh.given,Sp,pol(Sp,62,130),{w:.55}); gAngle(sh.given,Sp,130,380,{r:9,col:GEO_RED,lab:"α",lr:14}); },
+    "Stimmt das?",["Nein. α ist der große Winkel: 360° − 110° = 250°.","Nein, es sind 70°.","Ja, das stimmt."],0,"Der Winkelbogen zeigt den großen Winkel. Das Geodreieck misst den kleinen, dann rechnet man 360° minus."));
+  root.append(fall("5 &nbsp;„t ist die Tangente in P.“",function(sh){ var c={x:96,y:52}, Pp=pol(c,32,60); gCirc(sh.given,c,32,{w:.5,col:GEO_BLUE}); gCross(sh.given,c,"M",{s:1,off:{x:-3.6,y:3}}); gCross(sh.given,Pp,"P",{off:{x:-2,y:-4.5}});
+      var t={p:Pp,d:dirOf(-60+90-25)}; gInf(sh.ink,t,sh.bounds,{w:.5}); gLabel(sh.ink,vadd(Pp,vmul(t.d,-40)),"t",{it:true}); },
+    "Was ist falsch?",["t schneidet den Kreis zweimal. Eine Tangente steht normal auf den Radius MP.","Eine Tangente darf den Kreis gar nicht berühren.","Nichts, t geht ja durch P."],0,"Eine Tangente hat nur einen gemeinsamen Punkt mit dem Kreis. Dafür muss sie normal auf MP stehen."));
+  root.append(block("spiel","Tafelrunde",tafel("Was bedeutet f &#8741; g?","f ist parallel zu g.",{time:30}),
+    tafel("Wie groß ist ein gestreckter Winkel?","180°"),
+    tafel("Ein Winkel hat 95°. Welche Winkelart ist das?","Ein stumpfer Winkel."),
+    tafel("r = 7 cm. Wie groß ist d?","14 cm"),
+    tafel("Wie viele Schnittpunkte hat eine Sekante mit dem Kreis?","Zwei."),
+    tafel("Zeichne einen Kreissektor mit r = 3 cm und α = 60°.","Radius zeichnen, 60° abtragen, zweiten Radius zeichnen, Bogen mit dem Zirkel.",{time:90})));
+ }});
+
 
 PAGES.forEach(function(d){ if(d.id==="n4") d.short="Ab ins Heft: Geometrie"; });
 PAGES.forEach(function(d){ d.ch="C"; OM.pages.push(d); });
@@ -5925,8 +7537,10 @@ PAGES.forEach(function(d){ d.ch="C"; OM.pages.push(d); });
 var CH=[
  {k:"A",pre:"nz-",title:"Natürliche Zahlen",parts:{1:"Zahlen und Zahlenstrahl",2:"Vergleichen und Ordnen",3:"Große Zahlen",4:"Runden",5:"Zusammenfassung und Finale"}},
  {k:"B",pre:"rz-",title:"Rechnen mit natürlichen Zahlen",parts:{1:"Addieren",2:"Subtrahieren",3:"Multiplizieren",4:"Dividieren",5:"Textaufgaben",6:"Summanden und Subtrahenden",7:"KlaPuStri: Vorrangregeln",8:"Das große Finale"}},
- {k:"C",pre:"geo-",title:"Grundlagen der Geometrie",parts:{0:"Werkzeugkiste",11:"Strecke, Strahl, Gerade",12:"Normale"}}];
+ {k:"C",pre:"geo-",title:"Grundlagen der Geometrie",parts:{0:"Werkzeugkiste",11:"Strecke, Strahl, Gerade",12:"Normale",13:"Parallele",14:"Winkel",15:"Kreis"}},
+ {k:"E",pre:"dz-",title:"Dezimalzahlen",parts:{20:"Die Stellenwerttafel",21:"Darstellen und Vergleichen",22:"Dezimalbrüche",23:"Runden",24:"Zusammenfassung"}}];
 var CHK={}; CH.forEach(function(c){ CHK[c.k]=c; });
+var ORD={}; CH.forEach(function(c,i){ ORD[c.k]=i; }); OM.pages.sort(function(a,b){ return ORD[a.ch]-ORD[b.ch]; });
 var ALL=OM.pages;
 ALL.forEach(function(d){ d.oid=d.id; d.id=CHK[d.ch].pre+d.id; });
 var main=document.querySelector("main"), rp=document.getElementById("railParts"), lists={}, links={}, dets={};
@@ -5968,6 +7582,11 @@ function show(id){
   cur=d.id; }
 window.addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
 show(location.hash.slice(1));
+var ttsB=document.getElementById("ttsBtn");
+if(!window.OMdaz||!OMdaz.can) ttsB.style.display="none";
+else { var ttsUpd=function(){ var o=OMdaz.isOn(); ttsB.innerHTML=OMdaz.SPK+" Vorlesen: "+(o?"an":"aus"); ttsB.setAttribute("aria-pressed",o?"true":"false"); };
+  try{ if(localStorage.getItem("om-1kl-tts")==="1") OMdaz.setOn(true); }catch(e){}
+  ttsB.addEventListener("click",function(){ OMdaz.setOn(!OMdaz.isOn()); ttsUpd(); if(OMdaz.isOn()) OMdaz.speak("Vorlesen ist an. Tipp auf einen Text."); }); ttsUpd(); }
 var tb=document.getElementById("themeBtn");
 function setT(v){ document.documentElement.setAttribute("data-t",v); try{ localStorage.setItem("om-1kl-theme",v); }catch(e){} }
 try{ var saved=localStorage.getItem("om-1kl-theme"); if(saved) document.documentElement.setAttribute("data-t",saved); }catch(e){}
