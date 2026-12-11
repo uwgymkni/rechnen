@@ -648,6 +648,11 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .rdtab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 @media (max-width:620px){ .wbtns{grid-template-columns:repeat(2,1fr)} }
 .stage .bigseg button{flex-basis:150px}
+.rwwrap{line-height:0;background:#0B1530;border-bottom:2px solid var(--line-2)}
+.rwsvg{display:block;width:100%;height:auto}
+.rwhint{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.rwk{padding:2px 10px;border-radius:999px;color:#fff;font:600 14px var(--ff)}
+.rwk.s{background:#2B6CB0}.rwk.z{background:#C8392B}.rwk.g{background:#1F8A5B}
 
 /* ===== Jahres-Navigation ===== */
 .rail details.chap{margin:10px 0 4px;border-radius:14px}
@@ -6471,6 +6476,110 @@ if(window.OMdaz) page({id:"w0", part:0, short:"Wörter der Geometrie", title:"W�
    "Die Farben für der, die, das sind in allen Kapiteln gleich. Die Satzmuster eignen sich zum Nachsprechen und als Vorlage für die Antworten bei den Tafelfragen.")));
  }});
 
+/* ---------------- Strecke, Strahl, Gerade in echt (für Station s1) ---------------- */
+var RWID=0;
+function rwBlock(){
+  var id="rw"+(++RWID), svg=svgEl(200,100); svg.setAttribute("class","rwsvg");
+  var defs=S("defs",{},svg);
+  function lg(nm,stops,x2,y2){ var g=S("linearGradient",{id:id+nm,x1:0,y1:0,x2:x2==null?0:x2,y2:y2==null?1:y2},defs); stops.forEach(function(s){ S("stop",{offset:s[0],"stop-color":s[1]},g); }); }
+  lg("sky",[[0,"#08122B"],[1,"#1E2F57"]]); lg("wood",[[0,"#D79A5C"],[.55,"#B97A3F"],[1,"#94592A"]]); lg("woodT",[[0,"#E8B47A"],[1,"#D39A5E"]]);
+  lg("wall",[[0,"#F4EBDD"],[1,"#E6D8C3"]]); lg("met",[[0,"#E9EDF2"],[.5,"#9AA4B1"],[1,"#5B6573"]]); lg("tape",[[0,"#FFD43B"],[1,"#F2B705"]]);
+  var fg=S("filter",{id:id+"glow",x:"-20%",y:"-200%",width:"140%",height:"500%"},defs); S("feGaussianBlur",{stdDeviation:1.4},fg);
+  var fb=S("filter",{id:id+"soft"},defs); S("feGaussianBlur",{stdDeviation:.8},fb);
+  var scene=S("g",{},svg), over=S("g",{},svg), say=sayBox(""), mode="balken", run=0;
+  function stars(g,n,seed){ var s=seed; function r(){ s=(s*9301+49297)%233280; return s/233280; } for(var i=0;i<n;i++) S("circle",{cx:r()*200,cy:r()*92,r:.15+r()*.45,fill:"#fff",opacity:.35+r()*.6},g); }
+  function txt(x,y,t,o){ o=o||{}; return T(x,y,t,{"font-size":o.fs||4.6,"text-anchor":o.a||"middle",fill:o.c||"#1D2B45","font-family":"var(--ff)","font-weight":o.w||600,opacity:o.op==null?1:o.op},o.g||over); }
+  function line(g,x1,y1,x2,y2,c,w,extra){ var a={x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,"stroke-width":w,"stroke-linecap":"round"}; for(var k in extra||{}) a[k]=extra[k]; return S("line",a,g); }
+  function grow(el,ms){ var L=Math.hypot(el.getAttribute("x2")-el.getAttribute("x1"),el.getAttribute("y2")-el.getAttribute("y1")); el.setAttribute("stroke-dasharray",L+" "+L); el.setAttribute("stroke-dashoffset",L);
+    return animP(ms,function(u){ el.setAttribute("stroke-dashoffset",L*(1-ease(u))); }); }
+  function fadeIn(el,ms){ el.setAttribute("opacity",0); return animP(ms||500,function(u){ el.setAttribute("opacity",u); }); }
+  function bar(g,x,y,c,w){ line(g,x,y-3.2,x,y+3.2,c,w); }
+
+  /* ---- Holzbalken ---- */
+  async function balken(my){ var g=scene;
+    S("rect",{x:0,y:0,width:200,height:72,fill:"url(#"+id+"wall)"},g); S("rect",{x:0,y:72,width:200,height:28,fill:"#CDB89A"},g); line(g,0,72,200,72,"#B9A281",.5);
+    S("ellipse",{cx:100,cy:63,rx:76,ry:2.6,fill:"rgba(60,40,20,.22)",filter:"url(#"+id+"soft)"},g);
+    S("polygon",{points:"30,46 170,46 176,41 36,41",fill:"url(#"+id+"woodT)"},g);
+    S("rect",{x:30,y:46,width:140,height:14,fill:"url(#"+id+"wood)"},g);
+    S("polygon",{points:"170,46 176,41 176,55 170,60",fill:"#8C5426"},g);
+    [[.3,"M30,49 C60,48 80,50.5 110,49 S150,48 170,49.5"],[.25,"M30,53 C55,54.5 85,52 120,53.5 S155,55 170,53"],[.22,"M30,57 C70,56 95,58 130,56.6 S160,57 170,57.4"],[.3,"M78,50.5 c4,-1.6 9,-1.6 12,0 c-3,1.4 -8,1.6 -12,0z"]].forEach(function(p){ S("path",{d:p[1],fill:"none",stroke:"#7A4620","stroke-width":.35,opacity:p[0]},g); });
+    ["M172,52.6 q1.6,-2.4 2.6,-4.6","M171.4,55.4 q2.6,-3.6 3.8,-7.6","M172.8,50.4 q.8,-1.2 1.2,-2"].forEach(function(d){ S("path",{d:d,fill:"none",stroke:"#5E3414","stroke-width":.3,opacity:.7},g); });
+    say.innerHTML="Ein Holzbalken. Wo fängt er an, wo hört er auf?"; await wait(900); if(my!==run) return;
+    var tg=S("g",{},over); S("rect",{x:15,y:60,width:12,height:9,rx:2.4,fill:"#2F3640"},tg); S("circle",{cx:21,cy:64.5,r:2.2,fill:"#4A5260"},tg); S("rect",{x:26,y:61,width:4,height:3.4,fill:"url(#"+id+"tape)"},tg);
+    var tp=S("rect",{x:30,y:61,width:0,height:3.4,fill:"url(#"+id+"tape)"},tg), tk=S("g",{},tg);
+    await animP(1500,function(u){ var w=140*ease(u); tp.setAttribute("width",w); clr(tk); for(var c=0;c<=240&&c/240*140<=w;c+=10){ var x=30+c/240*140; line(tk,x,61,x,c%50===0?63.6:62.4,"#3A2A00",.3); if(c%50===0) txt(x,67.6,String(c),{fs:2.6,c:"#3A2A00",g:tk}); } });
+    if(my!==run) return; txt(100,36,"2,40 m",{fs:6.2,w:700});
+    say.innerHTML="Der Balken ist <b>2,40 m</b> lang. Man kann ihn messen, weil er zwei Enden hat."; await wait(1400); if(my!==run) return;
+    var m=S("g",{},over); line(m,30,61,30,84,"#1D2B45",.3,{"stroke-dasharray":"1 1"}); line(m,170,60,170,84,"#1D2B45",.3,{"stroke-dasharray":"1 1"});
+    var l=line(m,30,86,170,86,"#1D2B45",.9); await fadeIn(m,300); await grow(l,700); if(my!==run) return;
+    bar(m,30,86,"#1D2B45",.9); bar(m,170,86,"#1D2B45",.9); txt(30,95,"A",{g:m}); txt(170,95,"B",{g:m}); txt(100,83,"s",{g:m,fs:4.6,w:500});
+    say.innerHTML="In Mathe ist das eine <b>Strecke</b>: Anfangspunkt A, Endpunkt B. <small>Jede Strecke kann man messen.</small>"; }
+
+  /* ---- gerade Straße ---- */
+  async function strasse(my){ var g=scene;
+    S("rect",{x:0,y:0,width:200,height:100,fill:"#9DC27A"},g); for(var i=0;i<70;i++){ var x=(i*37)%200, y=(i*53)%100; if(y>36&&y<64) continue; S("path",{d:"M"+x+","+y+" l-.5,-1.8 M"+x+","+y+" l.4,-2",stroke:"#6E9A4E","stroke-width":.35},g); }
+    S("rect",{x:0,y:40,width:200,height:20,fill:"#6F757D"},g); line(g,0,40.6,200,40.6,"#fff",.5); line(g,0,59.4,200,59.4,"#fff",.5); line(g,0,50,200,50,"#fff",.6,{"stroke-dasharray":"5 4"});
+    function house(x,col,lab){ var h2=S("g",{},g); S("rect",{x:x-7,y:22,width:14,height:12,fill:col,stroke:"#5A4636","stroke-width":.3},h2); S("polygon",{points:(x-9)+",22 "+x+",14 "+(x+9)+",22",fill:"#A0412D"},h2); S("rect",{x:x-2,y:28,width:4,height:6,fill:"#5A4636"},h2); txt(x,11,lab,{fs:3.6,g:h2}); }
+    house(22,"#F2E5C9","Zuhause"); house(178,"#E8D3B0","Schule");
+    line(g,22,34,22,40,"#5A4636",.4); line(g,178,34,178,40,"#5A4636",.4);
+    var car=S("g",{},over); S("rect",{x:-6,y:-3,width:12,height:6,rx:1.6,fill:"#C8392B"},car); S("rect",{x:-1.5,y:-2.4,width:4.4,height:4.8,rx:.8,fill:"#BFD8F2"},car); S("rect",{x:-5,y:-2.6,width:2,height:5.2,rx:.6,fill:"#BFD8F2"},car);
+    var km=txt(100,96,"0,0 km",{fs:4.6,w:700,c:"#fff"});
+    say.innerHTML="Die Fahrt von zu Hause zur Schule. Die Straße ist hier ganz gerade.";
+    await animP(2600,function(u){ var x=22+156*ease(u); car.setAttribute("transform","translate("+x+",54.5)"); km.textContent=(4.8*ease(u)).toFixed(1).replace(".",",")+" km"; }); if(my!==run) return;
+    say.innerHTML="Am Ziel zeigt der Kilometerzähler <b>4,8 km</b>. Die Fahrt hat einen Start und ein Ziel."; await wait(1400); if(my!==run) return;
+    var m=S("g",{},over); S("rect",{x:14,y:63,width:172,height:14,rx:3,fill:"rgba(255,255,255,.85)"},m); var l=line(m,22,70,178,70,"#1D2B45",.9); await fadeIn(m,300); await grow(l,700); if(my!==run) return;
+    bar(m,22,70,"#1D2B45",.9); bar(m,178,70,"#1D2B45",.9); txt(16,72,"A",{g:m}); txt(184,72,"B",{g:m});
+    say.innerHTML="Die gerade Fahrtstrecke ist eine <b>Strecke</b>: Sie beginnt bei A und endet bei B. <small>Darum heißt es ja auch Fahrt-Strecke.</small>"; }
+
+  /* Laserpointer zeichnen: Spitze bei (0,0), zeigt nach rechts */
+  function pointer(g,x,y,ang,flip){ var p=S("g",{transform:"translate("+x+","+y+") rotate("+ang+")"+(flip?" scale(-1,1)":"")},g);
+    S("rect",{x:-24,y:-2.2,width:22,height:4.4,rx:1.6,fill:"url(#"+id+"met)"},p); S("rect",{x:-3,y:-1.7,width:3,height:3.4,rx:.6,fill:"#2F3640"},p);
+    S("circle",{cx:-13,cy:-2.1,r:1,fill:"#D63A2F"},p); S("rect",{x:-24,y:-2.2,width:2.4,height:4.4,rx:.8,fill:"#3E4652"},p); return p; }
+  function beam(g,x1,y1,x2,y2){ var gg=S("g",{},g); var a=line(gg,x1,y1,x2,y2,"#FF3B30",2.6,{opacity:.35,filter:"url(#"+id+"glow)"}), b=line(gg,x1,y1,x2,y2,"#FF6B5E",.7); return [a,b]; }
+
+  /* ---- Laserpointer: Strahl ---- */
+  async function laser(my){ var g=scene, ang=-24, rad=ang*Math.PI/180, P={x:34,y:80}, far={x:P.x+Math.cos(rad)*260,y:P.y+Math.sin(rad)*260};
+    S("rect",{x:0,y:0,width:200,height:100,fill:"url(#"+id+"sky)"},g); stars(g,90,7); S("path",{d:"M0,86 C40,78 80,84 120,88 S180,92 200,90 L200,100 L0,100Z",fill:"#0D1424"},g);
+    pointer(g,P.x,P.y,ang);
+    txt(100,96,"Laserpointer nie auf Menschen, Tiere oder Flugzeuge richten!",{fs:3,c:"#FFB4AC",w:500});
+    say.innerHTML="Ein Laserpointer in einer klaren Nacht. Jetzt drücken wir den Knopf …"; await wait(1000); if(my!==run) return;
+    var b=beam(over,P.x,P.y,far.x,far.y); await Promise.all([grow(b[0],900),grow(b[1],900)]); if(my!==run) return;
+    say.innerHTML="Das Licht beginnt beim Laserpointer. Und dann? Es fliegt einfach weiter, durch die Luft und hinaus ins Weltall."; await wait(1800); if(my!==run) return;
+    clr(over); clr(scene); S("rect",{x:0,y:0,width:200,height:100,fill:"#050A18"},scene); stars(scene,140,21);
+    var E={x:22,y:74}; S("circle",{cx:E.x,cy:E.y,r:9,fill:"#2B6CB0"},scene); S("path",{d:"M16,70 c3,-3 7,-2 8,1 c-2,2 -5,3 -8,-1z M21,77 c3,0 5,2 4,4 c-3,0 -5,-1 -4,-4z",fill:"#4FA35B"},scene); txt(E.x,88,"Erde",{fs:3.4,c:"#BFD8F2",g:scene});
+    var dir={x:Math.cos(rad),y:Math.sin(rad)}, st=vadd(E,vmul(dir,9)), Mo=vadd(vadd(st,vmul(dir,70)),{x:-3,y:-6}); S("circle",{cx:Mo.x,cy:Mo.y,r:2.6,fill:"#C9CED6"},scene); txt(Mo.x-1,Mo.y-5,"Mond",{fs:3.4,c:"#E1E5EA",g:scene});
+    var tm=txt(150,94,"",{fs:4.2,c:"#fff",w:700}), b2=beam(over,st.x,st.y,st.x+dir.x*240,st.y+dir.y*240);
+    var L=240; [b2[0],b2[1]].forEach(function(e){ e.setAttribute("stroke-dasharray",L+" "+L); e.setAttribute("stroke-dashoffset",L); });
+    say.innerHTML="Wir fliegen weit weg. Die Erde ist jetzt ganz klein.";
+    await animP(3000,function(u){ var k=L*(1-u); b2[0].setAttribute("stroke-dashoffset",k); b2[1].setAttribute("stroke-dashoffset",k); tm.textContent=(u*2.4).toFixed(1).replace(".",",")+" Sekunden"; }); if(my!==run) return;
+    say.innerHTML="Nach gut <b>1 Sekunde</b> ist das Licht schon am Mond vorbei. Nach 8 Minuten wäre es bei der Sonne. Es fliegt immer weiter und hört nicht auf."; await wait(2200); if(my!==run) return;
+    var m=S("g",{},over); line(m,st.x,st.y,st.x+dir.x*170,st.y+dir.y*170,"#fff",.8); bar(m,st.x,st.y,"#fff",.8);
+    var tip={x:st.x+dir.x*172,y:st.y+dir.y*172}; S("path",{d:"M0,0 L-4,-2.2 L-4,2.2Z",fill:"#fff",transform:"translate("+tip.x+","+tip.y+") rotate("+ang+")"},m); txt(tip.x-6,tip.y+8,"z",{c:"#fff",g:m,w:500}); txt(st.x-1,st.y+7,"A",{c:"#fff",g:m});
+    await fadeIn(m,500);
+    say.innerHTML="In Mathe ist das ein <b>Strahl</b>: Er hat einen Anfangspunkt A, aber kein Ende. <small>Darum heißt er ja auch Licht-Strahl.</small>"; }
+
+  /* ---- Doppel-Laser: Gerade ---- */
+  async function doppel(my){ var g=scene, ang=-12, rad=ang*Math.PI/180, C={x:100,y:52}, d={x:Math.cos(rad),y:Math.sin(rad)};
+    S("rect",{x:0,y:0,width:200,height:100,fill:"url(#"+id+"sky)"},g); stars(g,110,13);
+    var R=vadd(C,vmul(d,24)), Lp=vsub(C,vmul(d,24));
+    pointer(g,R.x,R.y,ang); pointer(g,Lp.x,Lp.y,ang+180);
+    var tape=S("g",{transform:"translate("+C.x+","+C.y+") rotate("+ang+")"},g); S("rect",{x:-3,y:-3,width:6,height:6,rx:.6,fill:"#ECE6D4",opacity:.95},tape); line(tape,-3,-1,3,-1,"#CFC6AE",.3); line(tape,-3,1.2,3,1.2,"#CFC6AE",.3);
+    say.innerHTML="Zwei Laserpointer, Rücken an Rücken zusammengeklebt. Wir schalten beide ein …"; await wait(1300); if(my!==run) return;
+    var b1=beam(over,R.x,R.y,R.x+d.x*120,R.y+d.y*120), b2=beam(over,Lp.x,Lp.y,Lp.x-d.x*120,Lp.y-d.y*120);
+    await Promise.all([grow(b1[0],900),grow(b1[1],900),grow(b2[0],900),grow(b2[1],900)]); if(my!==run) return;
+    say.innerHTML="Jetzt fliegt das Licht in <b>beide</b> Richtungen. Nach links und nach rechts hört es nie auf."; await wait(1900); if(my!==run) return;
+    var m=S("g",{},over), e=clipLine({p:C,d:d},{x0:3,y0:3,x1:197,y1:97}); line(m,e[0].x,e[0].y,e[1].x,e[1].y,"#fff",.8); txt(e[1].x-8,e[1].y+7,"g",{c:"#fff",g:m,w:500});
+    await fadeIn(m,600);
+    say.innerHTML="So kann man sich eine <b>Gerade</b> vorstellen: zwei Strahlen in entgegengesetzte Richtungen, ohne Anfang und ohne Ende. <small>Ganz genau gibt es eine Gerade in der Wirklichkeit nicht, denn jedes Ding hat irgendwo ein Ende. Die Gerade ist eine Idee in unserem Kopf, und mit dieser Idee kann man sehr gut rechnen und zeichnen.</small>"; }
+
+  var SC={balken:balken,strasse:strasse,laser:laser,doppel:doppel};
+  function play(){ run++; clr(scene); clr(over); SC[mode](run); }
+  var sg=seg([{label:"Holzbalken",v:"balken"},{label:"Gerade Straße",v:"strasse"},{label:"Laserpointer",v:"laser"},{label:"Doppel-Laser",v:"doppel"}],function(v){ mode=v; play(); }); sg.classList.add("bigseg");
+  var hint=h("div",{class:"rwhint"},h("span",{class:"rwk s"},"Strecke"),h("span",{},"Holzbalken, Straße"),h("span",{class:"rwk z"},"Strahl"),h("span",{},"Laserpointer"),h("span",{class:"rwk g"},"Gerade"),h("span",{},"Doppel-Laser"));
+  play();
+  return block("schau","Wo gibt es das in echt?",P("Tipp auf ein Bild. Achte darauf, ob es einen Anfang und ein Ende hat."),stage(toolbar(sg),h("div",{class:"rwwrap"},svg),say,toolbar(btn("&#9654; Noch einmal",play,"small"),h("span",{class:"sp"}),hint)));
+}
+
 /* ================================================================
    STATIONEN
    ================================================================ */
@@ -6584,6 +6693,7 @@ page({id:"s1", part:11, short:"Strecke, Strahl, Gerade", title:"Strecke, Strahl 
   var sg=seg([{label:"Strecke",v:"strecke"},{label:"Strahl",v:"strahl"},{label:"Gerade",v:"gerade"}],function(v){ if(zooming) return; kind=v; draw(); });
   draw();
   root.append(block("schau","Drei Arten von Linien",stage(toolbar(sg),sh.wrap,say,toolbar(bz))));
+  root.append(rwBlock());
   root.append(merk("Strecke, Strahl, Gerade","Eine <b>Strecke</b> hat einen Anfangspunkt und einen Endpunkt.<br>Ein <b>Strahl</b> hat einen Anfangspunkt, aber keinen Endpunkt.<br>Eine <b>Gerade</b> hat weder einen Anfangspunkt noch einen Endpunkt.",
     "Nur eine Strecke kann man messen. Strahl und Gerade sind unendlich lang."));
   root.append(merk("Wie man Punkte und Linien benennt","Punkte bekommen <b>Großbuchstaben</b>: A, B, P.<br>Linien bekommen <b>Kleinbuchstaben</b>: s, g, h.",
