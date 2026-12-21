@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mathe 1">
 <title>Mathematik 1. Klasse</title>
+<meta name="claude:search" content="Interaktives Mathematik-Lernmodul für die 1. Klasse AHS mit Stationen zu natürlichen Zahlen, Rechnen, Geometrie und Dezimalzahlen. Man zieht Zeiger, legt ein virtuelles Geodreieck an, zeichnet mit dem Zirkel und löst Übungen mit sofortiger Rückmeldung. Seitenleiste mit Kapiteln, Hefteinträge, Tafelfragen und Vorlesefunktion. Ähnlich einem digitalen Schulbuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&display=swap">
@@ -7155,8 +7156,30 @@ page({id:"p2", part:13, short:"Parallele konstruieren", title:"Eine Parallele ko
   function reset(){ if(busy) return; step=0; clr(m2); clr(sh2.ink); g2.set({x:100,y:170,a:0}); say2.innerHTML=TXT[0]; bN.disabled=false; }
   reset();
   root.append(block("schau","Methode 2: zwei Punkte im richtigen Abstand",stage(sh2.wrap,say2,toolbar(bN,btn("Von vorn",reset,"small")))));
+
+  /* Methode 3: zweimal die Normale (Mittellinie auf die Linie, Kante durch P, wie bei n2) */
+  var box3={x:20,y:10,w:160,h:100}, sh3=Sheet({w:200,h:120}), gT3=S("g",{},sh3.given), res3=S("g",{},sh3.marks), T3=null, st3=0, say3=sayBox(""),
+    cb3=critBar(["1 &nbsp;Normale n zu g durch P","2 &nbsp;Normale zu n durch P"]);
+  function L3(){ return st3===0?T3.L:T3.n; }
+  var geo3=Geo(sh3,{x:100,y:190,a:0,snap:function(gg){ return T3&&st3<2?snapOnLine(gg,L3(),[T3.P]):null; },onChange:up3,onMove:up3});
+  geo3.task=function(){ return {T:T3,st:st3}; };
+  function new3(){ clr(gT3); clr(res3); clr(sh3.ink); st3=0; var t=randLineTask(sh3,box3,18,40); T3={L:t.L,P:t.P};
+    gInf(gT3,T3.L,sh3.bounds,{col:GEO_BLUE,w:.5}); var e=clipLine(T3.L,{x0:box3.x+6,y0:box3.y+6,x1:box3.x+box3.w-6,y1:box3.y+box3.h-6}); gLabel(gT3,vadd(e[1],{x:-3,y:-4}),"g",{col:GEO_BLUE,it:true});
+    gCross(gT3,T3.P,"P",{off:{x:3,y:-3.4}}); cb3.set(0,""); cb3.set(1,""); geo3.set({x:100,y:190,a:0}); up3(geo3); }
+  function up3(gg){ if(!T3||st3>1) return; var L=L3(), m=gg.mid(), ang=lineAngle(m.d,L.d), ok=ang<.8&&lineDist(gg.zero(),L)<.6&&Math.abs(gg.toLocal(T3.P).y)<.6;
+    cb3.set(st3,ok?"ok":ang<6?"near":""); b3.disabled=!ok;
+    say3.innerHTML=ok?"Gut angelegt! Tipp auf <b>Linie ziehen</b>.":st3===0?"<b>Schritt 1:</b> Leg die <b>Mittellinie</b> auf g und schieb das Geodreieck, bis die Kante durch P geht. <small>So zeichnest du die Normale n zu g durch P.</small>":
+      "<b>Schritt 2:</b> Jetzt dasselbe noch einmal, aber mit n: <b>Mittellinie auf n</b>, die Kante geht wieder durch P."; }
+  var b3=btn("&#9999;&#65039; Linie ziehen",async function(){ b3.disabled=true; await geo3.drawEdge(-70,70,sh3.ink); var E=geo3.edge(); await geoAway(geo3,sh3);
+    var F=lineFoot(T3.P,T3.L), up=vnorm(vsub(T3.P,F));
+    if(st3===0){ T3.n={p:E.p,d:E.d}; st3=1; cb3.set(0,"ok"); gRight(res3,F,T3.L.d,up,{r:3,w:.35,col:GEO_RED}); gLabel(res3,vadd(vmul(vadd(F,T3.P),.5),vmul(T3.L.d,4)),"n",{it:true}); up3(geo3); }
+    else { st3=2; cb3.set(1,"ok"); gRight(res3,T3.P,vmul(up,-1),E.d,{r:3,w:.35,col:GEO_RED}); gLabel(res3,vadd(vadd(T3.P,vmul(E.d,30)),vmul(up,4)),"f",{it:true});
+      say3.innerHTML="Geschafft: <b>f &#8741; g</b>. <small>f steht normal auf n, und g steht auch normal auf n. Zwei Geraden, die normal auf dieselbe Gerade stehen, sind parallel.</small>"; confetti(25); } },"prim");
+  new3();
+  root.append(block("probier","Methode 3: zweimal die Normale",stage(sh3.wrap,cb3,say3,toolbar(b3,h("span",{class:"sp"}),btn("Neue Aufgabe",new3,"small")),toolbar(geoControls(geo3)))));
   root.append(panel("So konstruierst du eine Parallele",tips([["Methode 1","Eine Hilfslinie auf g legen. Das Geodreieck verschieben, bis die Kante durch P geht oder den richtigen Abstand hat. Zeichnen."],
     ["Methode 2","Mit der Mittellinie auf g zweimal den Abstand abmessen. Die beiden Punkte verbinden."],
+    ["Methode 3","Zuerst die Normale n zu g durch P zeichnen. Dann die Normale zu n durch P. Sie ist parallel zu g."],
     ["Kontrolle","Den Abstand an zwei Stellen nachmessen. Er muss gleich sein."]])));
   root.append(paperCard("Konstruieren im Heft",[
     function(){ return {t:"Zeichne eine Gerade g und einen Punkt P, der 3 cm von g entfernt ist. Konstruiere die Parallele f zu g durch P.",sol:function(s){ var g0={p:{x:100,y:80},d:dirOf(-10)}, nn={x:-g0.d.y,y:g0.d.x}; if(nn.y>0) nn=vmul(nn,-1); var Pp=vadd(vadd(g0.p,vmul(g0.d,-20)),vmul(nn,30));
@@ -7186,7 +7209,7 @@ page({id:"ph", part:13, short:"Ab ins Heft: Parallele", title:"Ab ins Heft: Para
     "<b class='hn'>2</b> f &#8741; g: f ist parallel zu g. &nbsp; f &#8742; h: f ist nicht parallel zu h.",
     "<b class='hn'>3</b> Der Abstand zweier Parallelen: d(f, g) = 2 cm.",
     "<b class='hn'>4</b> So konstruiere ich eine Parallele:",
-    "<span class='hs'>Methode 1: Hilfslinie auf g legen, Kante durch P schieben, zeichnen.<br>Methode 2: zweimal mit der Mittellinie den Abstand abmessen, die Punkte verbinden.</span>",
+    "<span class='hs'>Methode 1: Hilfslinie auf g legen, Kante durch P schieben, zeichnen.<br>Methode 2: zweimal mit der Mittellinie den Abstand abmessen, die Punkte verbinden.<br>Methode 3: Normale n zu g durch P zeichnen, dann die Normale zu n durch P.</span>",
     "<b class='hn'>5</b> Alle Punkte, die von g den Abstand d haben, liegen auf <b>zwei</b> Parallelen zu g.",hfig(56,22,fSet),
     "<b class='hn'>6</b> Kontrolle: Abstand an zwei Stellen messen."]));
  }});
