@@ -584,8 +584,8 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .crit span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
 .crit span.ok{border-color:var(--ok);color:var(--ok)} .crit span.ok::before{background:var(--ok)}
 .crit span.near{border-color:var(--roll-d);color:var(--roll-d)} .crit span.near::before{background:var(--roll)}
-.lupe{position:absolute;right:10px;top:10px;width:150px;height:150px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.28);overflow:hidden;background:#FDFDF8;pointer-events:none;line-height:0}
-.lupe svg{width:100%;height:100%;display:block}
+.glupe{position:absolute;right:10px;top:10px;width:150px;height:150px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.28);overflow:hidden;background:#FDFDF8;pointer-events:none;line-height:0}
+.glupe svg{width:100%;height:100%;display:block}
 .calhint{font:500 15.5px/1.4 var(--ff);color:var(--ok);padding:9px 14px;border-top:2px solid var(--line-2)}
 .calhint.warn{color:var(--hop-d)}
 .calhint a{color:inherit;font-weight:700}
@@ -620,7 +620,7 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .hfig{display:block;height:auto;margin:2px 0 6px 1.6em;max-width:70%}
 .thumb{display:block;color:var(--ink)}
 .chip .thumb{color:inherit}
-@media (max-width:620px){ .lupe{width:110px;height:110px} .stmt b{font-size:21px} }
+@media (max-width:620px){ .glupe{width:110px;height:110px} .stmt b{font-size:21px} }
 
 /* ================= Geometrie 2: Parallele, Winkel, Kreis ================= */
 .tag.heftauf i{background:var(--fall)}
@@ -646,7 +646,7 @@ body.menu .scrim{opacity:1;pointer-events:auto}
 .duel>div{flex:1 1 150px;border-radius:14px;padding:8px 12px;background:var(--panel-2);border:3px solid transparent;font:600 17px var(--ff)}
 .duel>div.on{border-color:currentColor}
 .duel b{display:block;font-size:26px}
-.rdtab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.rdtab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px}
 @media (max-width:620px){ .wbtns{grid-template-columns:repeat(2,1fr)} }
 .stage .bigseg button{flex-basis:150px}
 .rwwrap{line-height:0;background:#0B1530;border-bottom:2px solid var(--line-2)}
@@ -2815,7 +2815,7 @@ function sortBins(items,bins,o){ o=o||{}; /* items: [[html,binIndex,erklärung?]
 
 /* ============ Multiple Choice ============ */
 function mcq(q,opts,a,w){ var box=h("div",{class:"mc"}), fb=h("div",{class:"fb"}), done=false;
-  opts.forEach(function(o,i){ var b=h("button",{class:"chip",type:"button",html:o});
+  shuffle(opts.map(function(o,i){ return [o,i]; })).forEach(function(x){ var i=x[1], b=h("button",{class:"chip",type:"button",html:x[0]});
     b.onclick=function(){ if(done) return;
       if(i===a){ done=true; b.classList.add("ok"); fb.className="fb ok"; fb.innerHTML="&#10003; "+w; }
       else { b.classList.add("no"); fb.className="fb no"; fb.innerHTML="&#10007; Das ist es nicht. Schau noch einmal genau hin."; } };
@@ -2963,7 +2963,7 @@ page({id:"a4", part:1, short:"Geschickt addieren", title:"Geschickt addieren",
   root.append(block("spiel","Noch eine Runde",paarFinder({nums:[43,45,57,25,19,81],op:"+",good:function(a,b){ return (a+b)%10===0; },tip:"Die Einer müssen zusammen 10 ergeben."})));
   root.append(block("probier","Vorteilhaft rechnen",prose("Such dir zuerst die passenden Paare, dann rechne."),
     trainer({gen:function(i){ var L=[[32,36,29,34,51,68],[320,560,280,340],[27,38,52,13],[304,209,301,406],[11,12,13,14,16,17,18],[45,99,55,1]];
-      var a=i<L.length?L[i]:(function(){ var x=rnd(11,49), y=rnd(11,49); return shuffle([x,10*rnd(2,6)-x,y,10*rnd(6,9)-y]); })();
+      var a=i<L.length?L[i]:(function(){ var x=rnd(11,49), y=rnd(11,49); return shuffle([x,10*rnd(Math.floor(x/10)+1,6)-x,y,10*rnd(6,9)-y]); })();
       return {q:a.join(" + ")+" =",a:a.reduce(function(x,y){ return x+y; },0),hint:"Such Zahlen, deren Einer sich auf 10 ergänzen."}; }})));
   root.append(tafel("Das Publikum ruft 12, 30 und 55. Ottilie schreibt 88 und 70 dazu und sagt sofort: 255. Wie macht sie das?","12 + 88 = 100 und 30 + 70 = 100. Also 100 + 100 + 55 = 255.",{time:60}));
   root.append(sheet("knobel","Das Geheimnis des Zaubertricks aus Station 1",prose("Ottilie ergänzt jede Ziffer der ersten Zahl auf 9. Aus 312 wird 687, denn 3 + 6 = 9, 1 + 8 = 9 und 2 + 7 = 9. Zusammen ergeben die beiden Zahlen also 999. Dasselbe macht sie mit der zweiten Zahl.",
@@ -3383,19 +3383,19 @@ page({id:"c2", part:3, short:"Mal 10, 100, 1000", title:"Mal 10, 100, 1000",
   function reset(){ N=parseN(inp.value); if(isNaN(N)) N=37; z=0; draw(N,0); say.innerHTML="Tipp auf <b>· 10</b>, <b>· 100</b> oder <b>· 1000</b>."; }
   inp.addEventListener("change",reset); reset();
   root.append(stage(h("div",{class:"scroll"},tb),say,toolbar(inp,btn("· 10",function(){ mul(10); },"prim"),btn("· 100",function(){ mul(100); },"prim"),btn("· 1000",function(){ mul(1000); },"prim"),btn("Neu",function(){ inp.value=String(rnd(2,99)); reset(); },"ghost"))));
-  root.append(merk("Mal 10, 100, 1000, …","19 · 10 = 190 &nbsp;&nbsp; 19 · 100 = 1 900 &nbsp;&nbsp; 19 · 1 000 = 19 000","Man hängt so viele Nullen an, wie der Faktor 10, 100, 1 000 … Nullen hat."));
+  root.append(merk("Mal 10, 100, 1000, …","19 · 10 = 190 &nbsp;&nbsp; 19 · 100 = 1 900 &nbsp;&nbsp; 19 · 1 000 = 19 000","Jede Ziffer rutscht nach links: bei · 10 um eine Stelle, bei · 100 um zwei, bei · 1 000 um drei. Die leeren Stellen rechts füllt man mit Nullen."));
   root.append(block("schau","Zehnerzahlen malnehmen",(function(){ var L=[[300,40],[700,30],[50,80],[7000,9000]], i=0, out=h("div",{style:"padding:22px;text-align:center;font:600 clamp(24px,3vw,34px)/1.6 var(--ff)"}), say2=sayBox();
     function z0(v){ var s=String(v), m=s.match(/0*$/)[0]; return "<span>"+s.slice(0,s.length-m.length)+"</span><span style='color:var(--hop-d)'>"+m+"</span>"; }
     function show(){ var a=L[i][0], b=L[i][1], A=+String(a).replace(/0+$/,""), B=+String(b).replace(/0+$/,""), za=String(a).length-String(A).length, zb=String(b).length-String(B).length;
       out.innerHTML=z0(a)+" · "+z0(b)+"<br><span style='font-size:.8em'>"+A+" · "+B+" = "+(A*B)+", dazu "+(za+zb)+" Null"+(za+zb>1?"en":"")+"</span><br>= <span style='color:var(--ok)'>"+fmt(a*b)+"</span>";
-      say2.innerHTML=(A*B)%10===0?"Achtung, Falle! "+A+" · "+B+" = "+(A*B)+" hat schon selbst eine Null. Die bleibt natürlich stehen, die "+(za+zb)+" angehängten kommen noch dazu.":"Erst die Zahlen ohne Nullen malnehmen, dann alle Nullen zusammenzählen und anhängen."; }
+      say2.innerHTML=(A*B)%10===0?"Achtung, Falle! "+A+" · "+B+" = "+(A*B)+" hat schon selbst eine Null. Die bleibt natürlich stehen, die "+(za+zb)+" anderen kommen noch dazu.":"Erst die Zahlen ohne Nullen malnehmen, dann alle Nullen zusammenzählen. Um so viele Stellen rutscht das Ergebnis nach links."; }
     show(); return stage(out,say2,toolbar(btn("Nächstes Beispiel",function(){ i=(i+1)%L.length; show(); },"prim"))); })()));
   root.append(block("probier","Training",trainer({gen:function(i){ var A=rnd(2,9), B=rnd(2,9), a=A*Math.pow(10,rnd(1,3)), b=B*Math.pow(10,rnd(0,2)); if(i===3){ a=500; b=800; } return {q:fmt(a)+" · "+fmt(b)+" =",a:a*b,hint:A+" · "+B+" rechnen, dann die Nullen zählen."}; }})));
   root.append(block("probier","Richtig oder falsch?",richtigFalsch([
     {s:"2 300 · 2 000 = 4 600",r:false,w:"23 · 2 = 46, dazu 5 Nullen: 4 600 000."},
     {s:"80 000 · 5 000 = 400 000 000",r:true,w:"8 · 5 = 40, dazu 7 Nullen."},
     {s:"800 000 · 6 000 = 480 000 000",r:false,w:"8 · 6 = 48, dazu 8 Nullen: 4 800 000 000."}])));
-  root.append(tafel("4 · 400 und 400 · 4: Welches ist größer?","Gleich groß, beide sind 1 600.<small>Tipp: Mit 4 multiplizieren und dann die beiden Nullen anhängen.</small>"));
+  root.append(tafel("4 · 400 und 400 · 4: Welches ist größer?","Gleich groß, beide sind 1 600.<small>Tipp: 4 · 4 = 16. Mal 100: Die Ziffern rutschen zwei Stellen nach links.</small>"));
  }});
 
 /* ══════════ cr · Runden mit Rolli ══════════ */
@@ -4552,7 +4552,7 @@ function randEx(o){ o=o||{}; for(var tries=0;tries<400;tries++){ var n=o.n||rnd(
 
 /* ══════════ k1 · Wer hat recht? ══════════ */
 page({id:"k1", part:7, short:"Wer hat recht?", title:"Lena oder Max?",
- lead:"3 + 2 · 4: Lena rechnet 20, Max rechnet 11. Beide haben richtig gerechnet, aber nur einer hat die Regel beachtet. Welche Regel?",
+ lead:"3 + 2 · 4: Lena rechnet 20, Max rechnet 11. Verrechnet hat sich niemand. Trotzdem stimmt nur ein Ergebnis, denn es kommt auf die Reihenfolge an.",
  build:function(root){
   var W=1000,H=330, svg=svgEl(W,H), g=S("g",{},svg), say=sayBox("Tipp auf <b>Lena rechnet</b> und auf <b>Max rechnet</b>."), busy=false;
   T(500,62,"3 + 2 \u00b7 4",{"text-anchor":"middle","font-size":56,"font-weight":600,fill:"var(--ink)"},svg);
@@ -4857,7 +4857,7 @@ page({id:"k7", part:7, short:"Textaufgaben mit KlaPuStri", title:"Textaufgaben m
   var det=stage(toolbar(sg),h("div",{class:"pad"},story),say,toolbar(prog,h("span",{class:"sp"}),btn("Alle Spuren zeigen",showAll,"small ghost"),bPlan),
     h("div",{class:"pad0"},plan,dec),h("details",{class:"akwrap"},h("summary",{class:"akh"},"Deine Ermittlungsakte: alle Spuren mit Erklärung"),akte));
   root.append(block("probier","Der Klammer-Detektiv",h("div",{class:"detc"},h("div",{class:"detgrid"},det,WBX.el))));
-  root.append(merk("Brauche ich eine Klammer?","Mach zuerst einen <b>Rechenplan</b>: Was muss zuerst passieren?<br>Muss eine <span class='stri'>Strichrechnung</span> (+ oder &minus;) <b>vor</b> einer <span class='pu'>Punktrechnung</span> (&middot; oder :) passieren, dann braucht sie eine <b>Klammer</b>.<br>Kommen die Punktrechnungen sowieso zuerst, ist keine Klammer nötig.",
+  root.append(merk("Brauche ich eine Klammer?","Mach zuerst einen <b>Rechenplan</b>: Was muss zuerst passieren?<br>Eine <b>Klammer</b> brauchst du, wenn<br>&bull; eine <span class='stri'>Strichrechnung</span> <b>vor</b> einer <span class='pu'>Punktrechnung</span> drankommen muss: <span style='white-space:nowrap'>(35 + 25) &middot; 2</span><br>&bull; mehrere Zahlen <b>gemeinsam</b> abgezogen werden: <span style='white-space:nowrap'>140 &minus; (36 + 24)</span><br>Sonst ist keine Klammer nötig.",
     "Sag es laut: „Zuerst zähle ich zusammen, dann nehme ich mal. Weil KlaPuStri sonst zuerst mal rechnen würde, setze ich eine Klammer.“"));
 
   /* selbst probieren */
@@ -4867,7 +4867,7 @@ page({id:"k7", part:7, short:"Textaufgaben mit KlaPuStri", title:"Textaufgaben m
     if(!t){ tfb.className="fb no"; tfb.innerHTML="Diese Rechnung kann ich nicht lesen. Schreib zum Beispiel (35 + 25) &middot; 2 oder 35+25*2."; return; }
     var v=evalEx(t), vb=evalEx(s.bare);
     if(v===want){ tin.className="in ok"; tfb.className="fb ok"; tfb.innerHTML="&#10003; Richtig! "+fmt(v)+". "+s.ans; confetti(15); }
-    else if(s.need&&v===vb){ tin.className="in no"; tfb.className="fb no"; tfb.innerHTML="&#10007; Da fehlt eine Klammer. Ohne Klammer rechnet KlaPuStri zuerst die Punktrechnung."; }
+    else if(s.need&&v===vb){ tin.className="in no"; tfb.className="fb no"; tfb.innerHTML="&#10007; Da fehlt eine Klammer. Schau auf deinen Rechenplan: Was muss zuerst passieren?"; }
     else { tin.className="in no"; tfb.className="fb no"; tfb.innerHTML="&#10007; Das ergibt "+(v==null?"keine natürliche Zahl":fmt(v))+". Mach zuerst einen Rechenplan."; } }
   tin.addEventListener("keydown",function(e){ if(e.key==="Enter") checkT(); });
   showT();
@@ -4980,7 +4980,7 @@ page({id:"e5", part:8, short:"Das große Finale", title:"Das große Finale",
       "<b class='hn'>3</b> Faktor &middot; Faktor = <b>Produkt</b> &nbsp;&nbsp; 7 &middot; 3 = 21 &nbsp;(Mal ist schnelles Plus)",
       "<b class='hn'>4</b> Dividend : Divisor = <b>Quotient</b> &nbsp;&nbsp; 26 : 6 = 4 Rest 2<br><span class='hs'>Probe: 4 &middot; 6 + 2 = 26</span>",
       "<b class='hn'>5</b> Bei + und &middot; darf man vertauschen und Klammern verschieben. Bei &minus; und : nicht!<br><span class='hs'>Nur die Subtrahenden darf man untereinander tauschen.</span>",
-      "<b class='hn'>6</b> &middot; 10, 100, 1"+N+"000: Nullen anhängen. &nbsp; : 10, 100, 1"+N+"000: gleich viele Nullen streichen.",
+      "<b class='hn'>6</b> &middot; 10, 100, 1"+N+"000: Jede Ziffer rutscht 1, 2, 3 Stellen nach links.<br><span class='hs'>: 10, 100, 1"+N+"000: bei beiden Zahlen gleich viele Nullen streichen.</span>",
       "<b class='hn'>7</b> 0 : 5 = 0 &nbsp;&nbsp; 5 : 1 = 5 &nbsp;&nbsp; <b>Durch 0 darf man nicht dividieren.</b>",
       "<b class='hn'>8</b> Schriftlich dividieren: Teilen, Malnehmen, Abziehen, Herunterholen.",
       "<b class='hn'>9</b> Zuerst ein <b>Überschlag</b>: 327 &middot; 39 &asymp; 300 &middot; 40 = 12"+N+"000"])); }});
@@ -5347,7 +5347,7 @@ function sortBins(items,bins,o){ o=o||{}; /* items: [[html,binIndex,erklärung?]
 
 /* ============ Multiple Choice ============ */
 function mcq(q,opts,a,w){ var box=h("div",{class:"mc"}), fb=h("div",{class:"fb"}), done=false;
-  opts.forEach(function(o,i){ var b=h("button",{class:"chip",type:"button",html:o});
+  shuffle(opts.map(function(o,i){ return [o,i]; })).forEach(function(x){ var i=x[1], b=h("button",{class:"chip",type:"button",html:x[0]});
     b.onclick=function(){ if(done) return;
       if(i===a){ done=true; b.classList.add("ok"); fb.className="fb ok"; fb.innerHTML="&#10003; "+w; }
       else { b.classList.add("no"); fb.className="fb no"; fb.innerHTML="&#10007; Das ist es nicht. Schau noch einmal genau hin."; } };
@@ -6035,7 +6035,7 @@ function sortBins(items,bins,o){ o=o||{}; /* items: [[html,binIndex,erklärung?]
 
 /* ============ Multiple Choice ============ */
 function mcq(q,opts,a,w){ var box=h("div",{class:"mc"}), fb=h("div",{class:"fb"}), done=false;
-  opts.forEach(function(o,i){ var b=h("button",{class:"chip",type:"button",html:o});
+  shuffle(opts.map(function(o,i){ return [o,i]; })).forEach(function(x){ var i=x[1], b=h("button",{class:"chip",type:"button",html:x[0]});
     b.onclick=function(){ if(done) return;
       if(i===a){ done=true; b.classList.add("ok"); fb.className="fb ok"; fb.innerHTML="&#10003; "+w; }
       else { b.classList.add("no"); fb.className="fb no"; fb.innerHTML="&#10007; Das ist es nicht. Schau noch einmal genau hin."; } };
@@ -6317,7 +6317,7 @@ function critBar(list){ var bar=h("div",{class:"crit"}), els=list.map(function(t
 function lupe(sh,size){ var s=svgEl(16,16), u=S("use",{href:"#"+sh.id},s);
   u.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href","#"+sh.id);
   S("circle",{cx:8,cy:8,r:.35,fill:"none",stroke:"#E5484D","stroke-width":.08},s);
-  var el=h("div",{class:"lupe hide"},s); sh.wrap.append(el); var z=size||8;
+  var el=h("div",{class:"glupe hide"},s); sh.wrap.append(el); var z=size||8;
   return {el:el,focus:function(p){ s.setAttribute("viewBox",(p.x-z)+" "+(p.y-z)+" "+(2*z)+" "+(2*z)); var c=s.querySelector("circle"); c.setAttribute("cx",p.x); c.setAttribute("cy",p.y); c.setAttribute("r",z*.06); c.setAttribute("stroke-width",z*.012); },
     show:function(b){ el.classList.toggle("hide",!b); }}; }
 
@@ -7265,7 +7265,7 @@ function angTask(kind){ var al=kind==="spitz"?rnd(3,17)*5+rnd(-2,2):kind==="stum
   return {al:al,t0:rnd(-30,40)}; }
 
 page({id:"k2", part:14, short:"Winkel messen", title:"Winkel messen",
- lead:"Die Winkelskala hat zwei Zahlenreihen. Welche ist die richtige? Das hängt davon ab, an welchem Schenkel die Null liegt.",
+ lead:"Die Winkelskala hat zwei Zahlenreihen. Welche ist die richtige? Das hängt davon ab, welcher Schenkel an der Kante liegt.",
  build:function(root){
   /* A: welche Zahlenreihe */
   var shA=Sheet({w:200,h:96}), SA={x:100,y:84}, aA=50, gA=S("g",{},shA.given), geoA=Geo(shA,{x:SA.x,y:SA.y,a:0,active:false}), sayA=sayBox("");
@@ -7546,17 +7546,17 @@ page({id:"c3", part:15, short:"Gerade und Kreis", title:"Passante, Tangente, Sek
     if(Math.abs(d-R)<.01){ kind="Tangente"; col="#7C5DC8"; gCross(g,F,"T",{col:col,off:{x:3,y:-3.4}}); gLine(g,M,F,{col:col,w:.5}); }
     else if(d<R){ kind="Sekante"; col="#1F8A5B"; var t=Math.sqrt(R*R-d*d); [vadd(F,vmul(Ln.d,t)),vsub(F,vmul(Ln.d,t))].forEach(function(p,i){ gCross(g,p,"S"+(i+1),{col:col,off:{x:3,y:-3.4}}); }); }
     else { kind="Passante"; col="#B45F22"; }
-    gLabel(g,vadd(vmul(vadd(M,F),.5),{x:5,y:0}),"d",{col:GEO_RED,it:true,fs:4});
-    var cmp=Math.abs(d-R)<.01?"d = r":d<R?"d &lt; r":"d &gt; r";
+    gLabel(g,vadd(vmul(vadd(M,F),.5),Math.abs(F.x-M.x)>Math.abs(F.y-M.y)?{x:0,y:-3}:{x:9,y:0}),"Abstand",{col:GEO_RED,fs:3.6});
+    var cmp=Math.abs(d-R)<.01?"Abstand = r":d<R?"Abstand &lt; r":"Abstand &gt; r";
     say.innerHTML="<b style='color:"+col+"'>"+kind+"</b>: "+(kind==="Passante"?"kein gemeinsamer Punkt.":kind==="Tangente"?"genau ein gemeinsamer Punkt, der Berührpunkt T.":"zwei Schnittpunkte.")+
-      " &nbsp;<b>"+cmp+"</b><small>Abstand von M zur Geraden: d = "+mm(d)+" mm. Radius: r = "+R+" mm. "+(kind==="Tangente"?"Die Tangente steht normal auf den Radius MT.":"Zieh an den Punkten der Geraden.")+"</small>"; }
+      " &nbsp;<b>"+cmp+"</b><small>Abstand von M zur Geraden: "+mm(d)+" mm. Radius: r = "+R+" mm. "+(kind==="Tangente"?"Die Tangente steht normal auf den Radius MT.":"Zieh an den Punkten der Geraden.")+"</small>"; }
   function snap(){ var Ln=L(), d=lineDist(M,Ln); if(Math.abs(d-R)<1.6&&Math.abs(d-R)>0){ var F=lineFoot(M,Ln), n=vnorm(vsub(F,M)), sh2=vmul(n,R-d); A=vadd(A,sh2); B=vadd(B,sh2); } }
   hs.push(dragHandle(sh,sh.marks,function(){ return A; },function(p){ if(vdist(p,B)>20){ A=p; snap(); draw(); hs[1]&&hs[1].pos(); } },{r:5}));
   hs.push(dragHandle(sh,sh.marks,function(){ return B; },function(p){ if(vdist(p,A)>20){ B=p; snap(); draw(); hs[0].pos(); } },{r:5}));
   draw();
   root.append(block("probier","Schieb die Gerade über den Kreis",stage(sh.wrap,say,toolbar(seg([{label:"Passante",v:0},{label:"Tangente",v:1},{label:"Sekante",v:2}],function(v){ var y=[14,26,44][v]; A={x:24,y:y}; B={x:176,y:y}; draw(); hs.forEach(function(x){ x.pos(); }); },-1)))));
-  root.append(merk("Gerade und Kreis","<b>Passante</b>: geht am Kreis vorbei (d &gt; r).<br><b>Tangente</b>: berührt den Kreis in einem Punkt (d = r).<br><b>Sekante</b>: schneidet den Kreis in zwei Punkten (d &lt; r).",
-    "Die Tangente steht immer <b>normal</b> auf den Radius zum Berührpunkt."));
+  root.append(merk("Gerade und Kreis","<b>Passante</b>: geht am Kreis vorbei (Abstand &gt; r).<br><b>Tangente</b>: berührt den Kreis in einem Punkt (Abstand = r).<br><b>Sekante</b>: schneidet den Kreis in zwei Punkten (Abstand &lt; r).",
+    "Gemeint ist der Normalabstand von M zur Geraden. Die Tangente steht immer <b>normal</b> auf den Radius zum Berührpunkt."));
 
   /* Tangente konstruieren */
   var sh2=Sheet({w:200,h:120}), C={x:96,y:62}, r2=30, T0=null, gT=S("g",{},sh2.given), res=S("g",{},sh2.marks), say2=sayBox(""), cb=critBar(["1 &nbsp;Radius MP gezeichnet","2 &nbsp;Mittellinie auf MP, Kante durch P"]), haveR=false;
@@ -7630,8 +7630,8 @@ page({id:"ch", part:15, short:"Ab ins Heft: Kreis", title:"Ab ins Heft: Kreis",
     "<b class='hn'>1</b> Alle Punkte, die von M gleich weit entfernt sind, bilden die <b>Kreislinie k</b>.",
     "<b class='hn'>2</b> M Mittelpunkt, r Radius, d Durchmesser. &nbsp;<b>d = 2 · r</b> &nbsp; <b>r = d : 2</b>",hfig(62,26,fK),
     "<b class='hn'>3</b> Zirkel einstellen: Nadel in die Null, Mine auf den <b>Radius</b>.",
-    "<b class='hn'>4</b> <span style='color:#B45F22'>Passante</span>: kein Punkt (d &gt; r). <span style='color:#7C5DC8'>Tangente</span>: ein Punkt (d = r). <span style='color:#1F8A5B'>Sekante</span>: zwei Punkte (d &lt; r).",
-    "<span class='hs'>Die Tangente steht normal auf den Radius zum Berührpunkt.</span>",
+    "<b class='hn'>4</b> <span style='color:#B45F22'>Passante</span>: kein Punkt (Abstand &gt; r). <span style='color:#7C5DC8'>Tangente</span>: ein Punkt (Abstand = r). <span style='color:#1F8A5B'>Sekante</span>: zwei Punkte (Abstand &lt; r).",
+    "<span class='hs'>Abstand: Normalabstand von M zur Geraden.<br>Die Tangente steht normal auf den Radius zum Berührpunkt.</span>",
     "<b class='hn'>5</b> Kreisring: Breite b = r<sub>a</sub> − r<sub>i</sub>. Sehne s: verbindet zwei Punkte von k, die längste ist der Durchmesser.",
     "<b class='hn'>6</b> Kreissektor: zwei Radien und ein Bogen. Kreissegment: Sehne und Bogen.",hfig(56,24,fT)]));
  }});
