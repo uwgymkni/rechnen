@@ -854,7 +854,7 @@ window.OM={pages:[]};
 "use strict";
 var D=window.OMdaz={}, synth=window.speechSynthesis||null, voice=null, on=false;
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
-function pickVoice(){ if(!synth) return; var vs=synth.getVoices()||[];
+function pickVoice(){ if(!synth) return; var vs=(synth.getVoices()||[]).filter(function(v){ return v.localService; });
   voice=vs.filter(function(v){ return /de[-_]AT/i.test(v.lang); })[0]||vs.filter(function(v){ return /^de/i.test(v.lang)&&/Anna|Helena|Petra|Google/i.test(v.name); })[0]||vs.filter(function(v){ return /^de/i.test(v.lang); })[0]||null; }
 if(synth){ pickVoice(); try{ synth.addEventListener("voiceschanged",pickVoice); }catch(e){} }
 var GR={"α":"Alpha","β":"Beta","γ":"Gamma","δ":"Delta","ε":"Epsilon"};
