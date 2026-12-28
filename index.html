@@ -6338,9 +6338,9 @@ function bTrainer(gen,o){ o=o||{}; var i=0, sc=0, c, q=h("div",{class:"btq"}), b
   function st(){ stars.innerHTML=[0,1,2,3,4].map(function(k){ return starSvg(k<(sc%5||(sc?5:0))); }).join(""); }
   function load(){ c=gen(i); q.innerHTML=c.q; clr(bild); if(c.bild) bild.append(c.bild); [G,Zi,N].forEach(function(x){ x.value=""; x.className="in"; }); G.classList.toggle("hide",!c.gz); fb.textContent=""; fb.className="fb"; }
   function check(){ var g=c.gz&&G.value.trim()?parseN(G.value):0, z=Zi.value.trim()===""&&c.gz&&G.value.trim()?0:parseN(Zi.value), n=N.value.trim()===""&&z===0?1:parseN(N.value); if(isNaN(g)||isNaN(z)||isNaN(n)||!n){ fb.className="fb"; fb.textContent="Schreib oben den Zähler und unten den Nenner."; return; }
-    var A=c.a, l=(g*n+z)*A[2], r=(A[0]*A[2]+A[1])*n, gl=l===r, ok=gl&&(!c.kurz||ggt(z,n)===1)&&(!c.gz||z<n)&&(!c.genau||n===c.genau);
+    var A=c.a, l=(g*n+z)*A[2], r=(A[0]*A[2]+A[1])*n, gl=l===r, ganz=c.gz&&!A[1]&&!g&&z%n===0, ok=gl&&(!c.kurz||ganz||ggt(z,n)===1)&&(!c.gz||z<n||ganz)&&(!c.genau||n===c.genau);
     [G,Zi,N].forEach(function(x){ x.className="in "+(ok?"ok":"no")+(x===G&&!c.gz?" hide":""); });
-    if(ok){ sc++; fb.className="fb ok"; fb.innerHTML="&#10003; Richtig! "+(c.probe||""); if(sc%5===0) confetti(35); }
+    if(ok){ sc++; fb.className="fb ok"; fb.innerHTML="&#10003; Richtig! "+(ganz&&n>1?br(z,n)+(z===n?" ist genau 1 Ganzes. ":" sind "+z/n+" Ganze. "):!ganz&&z&&A[1]&&n<A[2]&&!c.kurz?"Und gleich gekürzt. Ungekürzt: "+br(A[1],A[2])+". ":"")+(c.probe||""); if(sc%5===0) confetti(35); }
     else if(gl){ fb.className="fb no"; fb.innerHTML=c.genau?"Der Wert stimmt, aber der Nenner soll "+c.genau+" sein.":c.gz&&z>=n?"Der Wert stimmt, aber im Bruch stecken noch Ganze.":"Der Wert stimmt schon. Du kannst den Bruch aber noch kürzen."; return; }
     else { sc=0; fb.className="fb no"; fb.innerHTML="&#10007; Noch nicht. "+(c.f&&c.f(z,n,g)||c.hint||""); } st(); }
   [G,Zi,N].forEach(function(x){ x.addEventListener("keydown",function(e){ if(e.key==="Enter") check(); }); });
