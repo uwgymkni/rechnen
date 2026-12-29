@@ -1431,9 +1431,9 @@ page({id:"s3", part:1, short:"Der Zahlenstrahl", title:"Hopsi auf dem Zahlenstra
     /* Strichabstand-Klammer */
     var a=X(Math.max(i0,1)), b=a+gap();
     if(b<W-40){ S("path",{d:"M"+a+","+(y+56)+" v8 H"+b+" v-8",fill:"none",stroke:"var(--ray)","stroke-width":2.5},gT);
-      T((a+b)/2,y+68+18,cm+" cm",{"text-anchor":"middle","font-size":17,"font-weight":600,fill:"var(--ray)"},gT); }
+      T((a+b)/2,y+77,cm+" cm",{"text-anchor":"middle","font-size":17,"font-weight":600,fill:"var(--ray)"},gT); }
     place(gH,X(pos),Y-4,.95); }
-  function info(){ say.innerHTML="Strichabstand <b>"+cm+" cm</b>, Schrittweite <b>"+fmt(sw)+"</b>.<small>Hopsi steht auf "+fmt(pos*sw)+". "+(pos>0?"Das sind "+pos+" Sprünge zu je "+fmt(sw)+".":"Das ist der Anfang des Strahls.")+"</small>"; }
+  function info(){ say.innerHTML="Strichabstand <b>"+cm+" cm</b>, Schrittweite <b>"+fmt(sw)+"</b>.<small>Hopsi steht auf "+fmt(pos*sw)+". "+(pos>0?(pos===1?"Das ist ":"Das sind ")+pos+(pos===1?" Sprung":" Sprünge")+" zu je "+fmt(sw)+".":"Das ist der Anfang des Strahls.")+"</small>"; }
   async function hop(){ if(busy) return; busy=true; clr(gB);
     if(X(pos+1)>W-90){ var o0=off, o1=pos-1; await animP(500,function(u){ off=o0+(o1-o0)*ease(u); draw(); }); off=o1; }
     await hopTo(gH,X(pos),X(pos+1),Y-4,cm===1?55:85,420,.95); pos++; draw(); info();
@@ -1952,7 +1952,7 @@ page({id:"s11", part:3, short:"Wie groß ist eine Million?", title:"Wie groß is
     var d=hh/24; if(d<2) return "mehr als einen Tag und eine Nacht"; if(d<365) return "etwa "+Math.round(d)+" Tage und Nächte"; return "etwa "+Math.round(d/365)+" Jahre"; }
   function render(k){ clr(g); var b=box(k), x=(W-b[0])/2, y=(H-b[1])/2-10; drawLevel(k,x,y,b[0],b[1],0,g); info(k); return [x,y,b[0],b[1]]; }
   function info(k){ var n=Math.pow(10,k);
-    say.innerHTML="Das sind <b>"+NAMES[k]+"</b> Kästchen.<small>Wenn du jede Sekunde eine Zahl weiterzählst, ohne Pause, brauchst du bis "+NAMES[k]+": "+dur(n)+".</small>"; }
+    say.innerHTML=(k?"Das sind <b>"+NAMES[k]+"</b> Kästchen.":"Das ist <b>ein</b> Kästchen.")+"<small>Wenn du jede Sekunde eine Zahl weiterzählst, ohne Pause, brauchst du bis "+NAMES[k]+": "+dur(n)+".</small>"; }
   async function up(){ if(busy||lv>=9) return; busy=true;
     var b0=box(lv), b1=box(lv+1), row=((lv+1)%2===1);
     var x1=(W-b1[0])/2, y1=(H-b1[1])/2-10, fx=x1, fy=y1, fw=row?b1[0]/10:b1[0], fh=row?b1[1]:b1[1]/10;
@@ -2037,7 +2037,7 @@ page({id:"s12", part:3, short:"Dekadische Einheiten", title:"Zahlen aus Baustein
     var ls=[], rs=[], sel=-1, done=0, fb=h("div",{class:"fb"}), lc=h("div",{style:"display:grid;gap:8px"}), rc=h("div",{style:"display:grid;gap:8px"});
     L.forEach(function(t,i){ var b=h("button",{class:"chip",type:"button",style:"justify-content:flex-start"},t); b.onclick=function(){ if(b.dataset.d) return; ls.forEach(function(x){ x.classList.remove("sel"); }); sel=i; b.classList.add("sel"); }; ls.push(b); lc.append(b); });
     R.forEach(function(v,j){ var b=h("button",{class:"chip",type:"button",style:"justify-content:flex-start;font-size:18px"},String.fromCharCode(65+j)+"  "+fmt(v)); b.onclick=function(){ if(sel<0||b.dataset.d) return;
-      if(SOL[j]===sel){ b.dataset.d=ls[sel].dataset.d=1; b.classList.add("ok"); ls[sel].classList.remove("sel"); ls[sel].classList.add("ok"); ls[sel].textContent=L[sel]+"  →  "+String.fromCharCode(65+j); done++; sel=-1;
+      if(SOL[sel]===j){ b.dataset.d=ls[sel].dataset.d=1; b.classList.add("ok"); ls[sel].classList.remove("sel"); ls[sel].classList.add("ok"); ls[sel].textContent=L[sel]+"  →  "+String.fromCharCode(65+j); done++; sel=-1;
         fb.className="fb ok"; fb.innerHTML=done===4?"&#10003; Alle vier richtig zugeordnet!":"&#10003; Passt!"; if(done===4) confetti(30); }
       else { b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle"); fb.className="fb no"; fb.innerHTML="&#10007; Das passt nicht. Stell dir die Stellenwerttafel vor."; } }; rs.push(b); rc.append(b); });
     return panel(null,h("div",{class:"grid2"},lc,rc),fb); })()));
@@ -2122,6 +2122,7 @@ page({id:"s14", part:4, short:"Runden in 4 Schritten", title:"Runden in vier Sch
   function start(){ st=0; res.innerHTML=""; draw(dsOf(n)); say.innerHTML="Wir runden <b>"+fmt(n)+"</b> auf <b>"+UNITN[e]+"</b>. Tipp auf <b>Nächster Schritt</b>."; nb.disabled=false; }
   var rounded, carry;
   async function next(){ if(busy) return; busy=true; var ds=dsOf(n), L=ds.length, mk={};
+    if(e===L){ ds.unshift(0); L++; } /* 99 999 auf HT: Vor der ersten Ziffer steht eine 0 */
     if(e>=L){ say.innerHTML="Die Zahl hat gar keine "+UNITN[e]+"-Stelle. Gerundet ist sie 0 &ndash; oder du wählst eine kleinere Stelle."; busy=false; return; }
     var dn=ds[L-e], up=dn>=5;
     if(st===0){ mk[e]="r"; draw(ds,mk); say.innerHTML="<b>Schritt 1:</b> Finde die Rundungsstelle. Das ist die "+UNITN[e]+"-Stelle mit der Ziffer <b>"+ds[L-1-e]+"</b>."; }
@@ -2878,7 +2879,7 @@ function paarFinder(o){ /* o: {nums, op:"+"|"·", good(a,b)->bool, tip} */
     var parts=pairs.map(function(p){ return "("+fmt(p[0])+" "+o.op+" "+fmt(p[1])+")"; }).concat(left.map(fmt));
     var vals=pairs.map(function(p){ return f(p[0],p[1]); }).concat(left), tot=vals.reduce(f);
     out.innerHTML="Alle Paare gefunden!<br>"+parts.join(" "+o.op+" ")+" = "+vals.map(fmt).join(" "+o.op+" ")+" = <b>"+fmt(tot)+"</b>"; confetti(30); }
-  function reset(){ cards.forEach(function(c){ c.className="chip"; }); pairs=[]; sel=null; fb.textContent=""; out.innerHTML="Tipp zwei Zahlen an, die zusammen eine schöne runde Zahl ergeben."; }
+  function reset(){ cards.forEach(function(c){ c.className="chip"; }); pairs=[]; sel=null; fb.textContent=""; out.innerHTML="Tipp zwei Zahlen an, die "+(o.op==="+"?"zusammen":"miteinander malgenommen")+" eine schöne runde Zahl ergeben."; }
   reset();
   return stage(wrap,h("div",{style:"padding:0 18px"},fb),out,toolbar(btn("Von vorn",reset,"ghost"))); }
 
@@ -3032,7 +3033,7 @@ page({id:"a3", part:1, short:"Schriftlich addieren", title:"Untereinander addier
       panel("Fall b",h("div",{class:"scroll"},vB),mcq("Was ist hier falsch?",["Die Zahlen stehen nicht stellenwertrichtig.","Bei den Tausendern wurde der Übertrag vergessen.","Bei den Einern wurde falsch gerechnet."],1,"Genau! Bei den Tausendern: 9 + 1 + 7 + Übertrag 1 = 18. Richtig ist 978 813."))); })()));
   root.append(block("probier","Jetzt du: Training",prose("Rechne in deinem Heft und gib das Ergebnis ein. Wenn es nicht klappt, zeigt dir der Rechenweg jeden Schritt."),
     trainer({gen:function(i){ var n=i<4?2:3, a=[]; for(var k=0;k<n;k++) a.push(i<2?rnd(100,999):i<6?rnd(1000,99999):rnd(10000,999999));
-      var s=a.reduce(function(x,y){ return x+y; },0); return {q:a.map(fmt).join(" + ")+" =",a:s,nums:a,hint:"Hast du alle Überträge mitgezählt?"}; },
+      var s=a.reduce(function(x,y){ return x+y; },0); return {q:a.map(fmt).join(" + ")+" =",a:s,nums:a,hint:"Einer unter Einer, Zehner unter Zehner. Gibt es irgendwo einen Übertrag?"}; },
       steps:function(c){ return addSteps(c.nums); }})));
   root.append(tafel("Wie viele Ziffern kann die Summe von zwei vierstelligen Zahlen höchstens haben?","Fünf.<small>Die größte Summe ist 9 999 + 9 999 = 19 998.</small>"));
   root.append(sheet("wissen","Man kann auch in der Zeile addieren",prose("Bei 412 + 918 + 784 rechnest du Stelle für Stelle im Kopf und schreibst das Ergebnis gleich hin. Einer: 4 + 8 + 2 = 14, schreib 4, merk dir 1. Zehner: 1 + 8 + 1 + 1 = 11, schreib 1, merk dir 1. Hunderter: 1 + 7 + 9 + 4 = 21. Ergebnis: 2 114. Das braucht Übung, spart aber Platz.")));
@@ -3476,7 +3477,7 @@ page({id:"c2", part:3, short:"Mal 10, 100, 1000", title:"Mal 10, 100, 1000",
       out.innerHTML=z0(a)+" · "+z0(b)+"<br><span style='font-size:.8em'>"+A+" · "+B+" = "+(A*B)+", dazu "+(za+zb)+" Null"+(za+zb>1?"en":"")+"</span><br>= <span style='color:var(--ok)'>"+fmt(a*b)+"</span>";
       say2.innerHTML=(A*B)%10===0?"Achtung, Falle! "+A+" · "+B+" = "+(A*B)+" hat schon selbst eine Null. Die bleibt natürlich stehen, die "+(za+zb)+" anderen kommen noch dazu.":"Erst die Zahlen ohne Nullen malnehmen, dann alle Nullen zusammenzählen. Um so viele Stellen rutscht das Ergebnis nach links."; }
     show(); return stage(out,say2,toolbar(btn("Nächstes Beispiel",function(){ i=(i+1)%L.length; show(); },"prim"))); })()));
-  root.append(block("probier","Training",trainer({gen:function(i){ var A=rnd(2,9), B=rnd(2,9), a=A*Math.pow(10,rnd(1,3)), b=B*Math.pow(10,rnd(0,2)); if(i===3){ a=500; b=800; } return {q:fmt(a)+" · "+fmt(b)+" =",a:a*b,hint:A+" · "+B+" rechnen, dann die Nullen zählen."}; }})));
+  root.append(block("probier","Training",trainer({gen:function(i){ var A=rnd(2,9), B=rnd(2,9), a=A*Math.pow(10,rnd(1,3)), b=B*Math.pow(10,rnd(0,2)); if(i===3){ A=5; B=8; a=500; b=800; } return {q:fmt(a)+" · "+fmt(b)+" =",a:a*b,hint:A+" · "+B+" rechnen, dann die Nullen zählen."}; }})));
   root.append(block("probier","Richtig oder falsch?",richtigFalsch([
     {s:"2 300 · 2 000 = 4 600",r:false,w:"23 · 2 = 46, dazu 5 Nullen: 4 600 000."},
     {s:"80 000 · 5 000 = 400 000 000",r:true,w:"8 · 5 = 40, dazu 7 Nullen."},
@@ -3818,16 +3819,16 @@ page({id:"d1", part:4, short:"Gerecht teilen", title:"Nussi teilt gerecht",
   async function go(){ if(busy) return; setup(); busy=true; stop=false; var full=Math.floor(n/k), r=n%k, idx=n-1;
     if(mode==="ver"){
       for(var round=0;round<full;round++){ for(var j=0;j<k;j++){ if(stop) { busy=false; return; } var nut=nuts[idx], p=pilePos(idx); idx--; await fly(nut,p,slotV(j,round)); }
-        say.innerHTML="Runde "+(round+1)+": Jeder hat jetzt <b>"+(round+1)+"</b> "+(round?"Nüsse":"Nuss")+"."; }
+        if(stop){ busy=false; return; } say.innerHTML="Runde "+(round+1)+": Jeder hat jetzt <b>"+(round+1)+"</b> "+(round?"Nüsse":"Nuss")+"."; }
       say.innerHTML="<b>"+n+" : "+k+" = "+full+(r?" Rest "+r:"")+"</b>. Jeder Freund bekommt "+full+(full===1?" Nuss.":" Nüsse.")+(r?"<small>"+r+(r>1?" Nüsse bleiben":" Nuss bleibt")+" bei Nussi. Für eine weitere ganze Runde reicht das nicht: Das ist der <b>Rest</b>.</small>":"<small>Es bleibt nichts übrig. "+n+" ist durch "+k+" teilbar.</small>");
     } else {
       for(var b=0;b<full;b++){ bagSvg(b); for(var c=0;c<k;c++){ if(stop){ busy=false; return; } var nut2=nuts[idx], p2=pilePos(idx); idx--; await fly(nut2,p2,slotB(b,c)); }
-        say.innerHTML="<b>"+(b+1)+"</b> Säckchen voll."; }
+        if(stop){ busy=false; return; } say.innerHTML="<b>"+(b+1)+"</b> Säckchen voll."; }
       say.innerHTML="<b>"+n+" : "+k+" = "+full+(r?" Rest "+r:"")+"</b>. Nussi kann "+full+" Säckchen füllen."+(r?"<small>"+r+(r>1?" Nüsse bleiben":" Nuss bleibt")+" übrig, zu wenig für ein ganzes Säckchen.</small>":"");
     }
     busy=false; }
   rN.oninput=function(){ if(!busy) setup(); }; rK.oninput=function(){ if(!busy) setup(); };
-  var sg=seg([{label:"Verteilen",v:"ver"},{label:"Aufteilen",v:"auf"}],function(v){ if(busy) return; mode=v; setup(); },0);
+  var sg=seg([{label:"Verteilen",v:"ver"},{label:"Aufteilen",v:"auf"}],function(v){ mode=v; setup(); },0);
   setup();
   root.append(stage(svg,say,toolbar(btn("Los, Nussi!",go,"prim"),sg,h("span",{class:"sp"}),btn("Neu",function(){ busy=false; setup(); },"ghost small")),
     toolbar(h("label",{class:"lbl"},"Nüsse ",lN),rN,h("label",{class:"lbl"},lKt,lK),rK)));
@@ -3923,13 +3924,11 @@ page({id:"d5", part:4, short:"Die vergessene Null", title:"Die vergessene Null",
       else { fb.className="fb no"; fb.innerHTML="&#10007; Such die erste Zahl von links, in die "+d+" hineinpasst."; } }
     load(); return stage(q,h("div",{style:"display:flex;gap:10px;justify-content:center;flex-wrap:wrap"},[1,2,3,4,5].map(function(x){ return btn(String(x),function(){ ans(x); },"prim"); })),fb,toolbar(cnt)); })()));
   root.append(block("spiel","Schnapp in der Fehlergalerie","Drei Kinder, drei Fehler. Was ist schiefgegangen?",(function(){
-    var sp=stepper({ph:true}), spBox=h("div",{class:"hide"},sp);
-    function card(who,calc,opts,a,w,fix){ return panel(who+": &nbsp;<span style='font-family:var(--ff-chalk);font-size:26px;color:var(--ray)'>"+calc+"</span>",mcq(null,opts,a,w),btn("Richtig rechnen",function(){ spBox.classList.remove("hide"); sp.load(divSteps(fix[0],fix[1])); spBox.scrollIntoView({behavior:"smooth",block:"nearest"}); },"ghost small")); }
+    function card(who,calc,opts,a,w,fix){ var sp=stepper({ph:true}), spBox=h("div",{class:"hide"},sp); return panel(who+": &nbsp;<span style='font-family:var(--ff-chalk);font-size:26px;color:var(--ray)'>"+calc+"</span>",mcq(null,opts,a,w),btn("Richtig rechnen",function(){ spBox.classList.remove("hide"); sp.load(divSteps(fix[0],fix[1])); spBox.scrollIntoView({behavior:"smooth",block:"nearest"}); },"ghost small"),spBox); }
     return h("div",{},
       card("Julia","458 : 6 = 75 Rest 8",["Der Rest 8 ist größer als der Divisor 6.","Eine 0 im Ergebnis fehlt.","Julia hat die Zahl 458 falsch abgeschrieben."],0,"Genau! Ein Rest von 8 bedeutet: Da passt noch einmal 6 hinein. Richtig: 76 Rest 2.",[458,6]),
       card("Tom","730 : 9 = 8 Rest 1",["Der Rest ist zu groß.","Tom hat die 0 vergessen.","9 geht in 73 nur 7-mal."],1,"Genau! Nach 73 : 9 = 8 Rest 1 kommt die 0 herunter: 10 : 9 = 1 Rest 1. Richtig: 81 Rest 1.",[730,9]),
-      card("Leontina","1 809 : 9 = 21",["Leontina hat die 0 im Ergebnis vergessen.","Der Rest fehlt.","Leontina hätte mit 1 anfangen müssen."],0,"Genau! 9 geht in 0 nullmal, das muss als 0 ins Ergebnis. Richtig: 201.",[1809,9]),
-      spBox); })()));
+      card("Leontina","1 809 : 9 = 21",["Leontina hat die 0 im Ergebnis vergessen.","Der Rest fehlt.","Leontina hätte mit 1 anfangen müssen."],0,"Genau! 9 geht in 0 nullmal, das muss als 0 ins Ergebnis. Richtig: 201.",[1809,9])); })()));
   root.append(tafel("Wie merkst du mit einem Überschlag, dass 1 809 : 9 = 21 nicht stimmen kann?","1 800 : 9 = 200<small>Das Ergebnis muss also ungefähr 200 sein, nicht 21.</small>",{time:60}));
   root.append(tafel("Rechne: 7 008 : 8 und 3 005 : 5","876 &nbsp;und&nbsp; 601<small>Bei 3 005 : 5 geht 5 in 0 nullmal. Diese 0 gehört ins Ergebnis!</small>",{time:60}));
  }});
@@ -4654,7 +4653,7 @@ page({id:"k1", part:7, short:"Wer hat recht?", title:"Lena oder Max?",
     say.innerHTML="Max rechnet zuerst das Malzeichen: 2 \u00b7 4."; await line(gm,750,210,"2 \u00b7 4 = 8"); await wait(700);
     say.innerHTML="Dann zählt er die 3 dazu."; await line(gm,750,260,"3 + 8 = 11","var(--nut)"); lM.textContent="Max: 11"; busy=false; }
   root.append(stage(svg,say,toolbar(btn("Lena rechnet",lena,"prim"),btn("Max rechnet",max,"prim"))));
-  root.append(tafel("Was meint ihr: Wer hat recht? Begründet eure Meinung.","Max hat recht: 11.<small>Die Geschichte unten zeigt, warum Mal zuerst drankommt.</small>",{time:60}));
+  root.append(tafel("Was meint ihr: Wer hat recht? Begründet eure Meinung.","Max hat recht: 11.<small>Die Geschichte mit Andi zeigt gleich, warum Mal zuerst drankommt.</small>",{time:60}));
 
   /* Geschichte mit Geld */
   var W2=1000,H2=260, s2=svgEl(W2,H2), gC=S("g",{},s2), sum=T(900,150,"",{"text-anchor":"middle","font-size":54,"font-weight":700,fill:"var(--ok)"},s2), say2=sayBox("Andi hat <b>3 €</b> in der Tasche. Dazu bekommt er <b>2 Packungen</b> Sticker im Wert von <b>je 4 €</b>. Wie viel ist das zusammen?");
@@ -4787,10 +4786,9 @@ page({id:"k5", part:7, short:"Fehlerjagd", title:"Schnapp jagt "+KPS+"-Fehler",
     ["Jonas","24 : 4 \u00b7 2 = 24 : 8 = 3",["Jonas hat nicht von links nach rechts gerechnet.","Bei Punktrechnungen darf man immer zuerst mal rechnen.","Jonas hat sich beim Dividieren verrechnet."],0,"Von links nach rechts: 6 \u00b7 2 = 12.","24 : 4 \u00b7 2"],
     ["Ella","12 \u2212 (3 + 2) = 12 \u2212 3 + 2 = 11",["Ella hat die Klammer weggelassen.","Ella hat 3 + 2 falsch zusammengezählt.","Das ist richtig."],0,"Die Klammer muss zuerst: 12 \u2212 5 = 7.","12 \u2212 (3 + 2)"],
     ["Martin","413 \u2212 21 \u2212 9 = 413 \u2212 12 = 401",["Martin hat 21 \u2212 9 gerechnet statt 21 + 9.","Martin hat Punkt vor Strich vergessen.","Das ist richtig."],0,"Beide Zahlen werden abgezogen: 413 \u2212 30 = 383.","413 \u2212 21 \u2212 9"]];
-  var sp=h("div",{});
-  root.append(h("div",{},L.map(function(x){ return panel(x[0]+" rechnet: &nbsp;<span style='font-family:var(--ff-chalk);font-size:27px;color:var(--ray)'>"+x[1]+"</span>",mcq(null,x[2],x[3],x[4]),
+  root.append(h("div",{},L.map(function(x){ var sp=h("div",{}); return panel(x[0]+" rechnet: &nbsp;<span style='font-family:var(--ff-chalk);font-size:27px;color:var(--ray)'>"+x[1]+"</span>",mcq(null,x[2],x[3],x[4]),
     btn("Richtig vorrechnen",function(){ clr(sp); var t=tokenize(x[5]); var area=h("div",{class:"exl"}); solveEx(t,false).forEach(function(l,k){ area.append(h("span",{class:"eq"},k?"=":""),h("div",{class:"row"},exEl(l.t,l.hl,{noNew:true,fin:l.fin}),l.why?l.why.map(whyEl):null)); });
-      sp.append(stage(h("div",{class:"pad",style:"padding:12px 18px 0;font-weight:600"},"So stimmt es:"),area)); sp.scrollIntoView({behavior:"smooth",block:"nearest"}); },"ghost small")); })),sp);
+      sp.append(stage(h("div",{class:"pad",style:"padding:12px 18px 0;font-weight:600"},"So stimmt es:"),area)); sp.scrollIntoView({behavior:"smooth",block:"nearest"}); },"ghost small"),sp); })));
   root.append(block("spiel","Die Quizshow",prose("In einer Quizshow wird gefragt: Wie viel ist 4 mal 4 plus 4 durch 2 minus 2?"),panel(null,mcq(null,["A: 8","B: 16","C: 20","D: 14"],1,"4 \u00b7 4 + 4 : 2 \u2212 2 = 16 + 2 \u2212 2 = 16. Wer von links nach rechts tippt, landet bei 8."))));
   root.append(block("probier","Max, Susi und Toni",prose("Gegeben ist 12 + 13 \u00b7 4 \u2212 4 : 2. Drei Kinder erklären, wie sie vorgehen. Stimmt das?"),richtigFalsch([
     {s:"Max: Ich rechne zuerst 12 + 13. Dann multipliziere ich mit 4, ziehe 4 ab und dividiere durch 2.",r:false,w:"Max rechnet einfach von links nach rechts. Punkt vor Strich fehlt."},
@@ -4874,7 +4872,7 @@ var KSTORIES=[
    tQ("Wie viel Geld bleibt ihm übrig?","„übrig bleiben“ heißt minus: Vom Geld werden alle Ausgaben abgezogen.","kausgaben","minus")],
   plan:[["mal","Spiele: zwei zu je 18 €.","2 · 18 = 36"],["mal","Bücher: vier zu je 9 €.","4 · 9 = 36"],["plus","Alle Ausgaben zusammen.","36 + 36 + 34 + 24 = 130"],["minus","Was übrig bleibt.","140 − 130 = 10"]],
   expr:"140 − (2 · 18 + 4 · 9 + 34 + 24)",bare:"140 − 2 · 18 + 4 · 9 + 34 + 24",need:true,
-  why:"Alle Ausgaben werden <b>gemeinsam</b> abgezogen. Ohne Klammer würde man nur das erste Spiel abziehen und alles andere dazuzählen. Darum kommen alle Ausgaben in eine <b>Klammer</b>. In der Klammer gilt wieder KlaPuStri: zuerst mal, dann plus.",
+  why:"Alle Ausgaben werden <b>gemeinsam</b> abgezogen. Ohne Klammer würde man nur die Spiele abziehen und alles andere dazuzählen. Darum kommen alle Ausgaben in eine <b>Klammer</b>. In der Klammer gilt wieder KlaPuStri: zuerst mal, dann plus.",
   ans:"Max bleiben 10 € übrig."},
  {name:"Ausflug nach Mariazell",parts:[tN("Zwei","2 Lehrerinnen.")," Lehrerinnen fahren mit ",tN("26","26 Kinder.")," Kindern nach Mariazell und bleiben ",tN("drei Nächte","3 Nächte."),". Die Buskosten von ",
    tN("896 €","So viel kostet der ganze Bus.")," werden auf ",tO("alle Personen","plus","Alle Personen: Kinder und Lehrerinnen zusammen, also 26 + 2.","kalle")," ",tO("aufgeteilt","durch","aufteilen heißt durch.","verteilen"),
@@ -5588,7 +5586,7 @@ page({id:"d2", part:20, short:"Die Stellenwerttafel", title:"Die Stellenwerttafe
         st[K[j]]--; for(var q=j+1;q<i;q++) st[K[q]]=9; st[k]=9; say.innerHTML="<b>Entbündeln:</b> 1 "+NM[K[j]]+" wird zu 10 "+NM[K[j+1]]+". Davon nehmen wir eines weg."; } }
     say.innerHTML+=" <small>Jetzt: "+dz(val())+"</small>"; draw(); }
   draw(); say.innerHTML="Drück + und −. Was passiert, wenn eine Stelle über 9 kommt?";
-  root.append(block("probier","Die Zahlen-Werkstatt",stage(h("div",{class:"pad",style:"padding-bottom:0"},tab),toolbar(num,spk(function(){ return dz(val()); }),h("span",{class:"sp"}),btn("Neu: 0",function(){ K.forEach(function(k){ st[k]=0; }); draw(); },"small ghost")),h("div",{class:"dzwrap"},svg),say)));
+  root.append(block("probier","Die Zahlen-Werkstatt",stage(h("div",{class:"pad",style:"padding-bottom:0"},tab),toolbar(num,spk(function(){ return dz(val()); }),h("span",{class:"sp"}),btn("Neu: 0",function(){ K.forEach(function(k){ st[k]=0; }); draw(); say.innerHTML="Alles auf 0. Drück + und −."; },"small ghost")),h("div",{class:"dzwrap"},svg),say)));
   root.append(merk("Die Stellenwerttafel","Nach dem Komma kommen die <b style='color:"+DZC.z+"'>Zehntel z</b>, die <b style='color:"+DZC.h+"'>Hundertstel h</b> und die <b style='color:"+DZC.t+"'>Tausendstel t</b>.<br>10 t = 1 h &nbsp; 10 h = 1 z &nbsp; 10 z = 1 E",
     "So liest man: 23,405 &rarr; „dreiundzwanzig Komma vier null fünf“. Nach dem Komma liest man jede Ziffer einzeln."));
 
@@ -5657,16 +5655,16 @@ page({id:"d4", part:21, short:"Welche Zahl ist größer?", title:"Welche Zahl is
  build:function(root){
   var PAIRS=[[500,450],[300,250],[2100,2090],[700,700],[1050,1500],[80,800],[1200,1020],[990,1000],[350,305],[600,590],[40,400],[2500,2050]];
   var cur=null, q=h("div",{class:"cmpq"}), vis=h("div",{class:"cmpv hide"}), fb=h("div",{class:"fb"}), n=0, good=0, cnt=h("span",{class:"lbl"});
-  function al(t,dec){ var s=dz(t,2), a=s.split(","); return "<span class='ali'><span>"+a[0]+"</span>,<span>"+a[1].slice(0,dec)+"</span><span class='gz'>"+a[1].slice(dec)+"</span></span>"; }
+  function al(t,dec){ var s=dz(t,dec), a=s.split(","); return "<span class='ali'><span>"+a[0]+"</span>,<span>"+a[1].slice(0,dec)+"</span><span class='gz'>"+a[1].slice(dec)+"</span></span>"; }
   function decs(t){ return dz(t).split(",")[1]?dz(t).split(",")[1].length:0; }
   function newQ(){ var p=pick(PAIRS); cur=Math.random()<.5?p:[p[1],p[0]]; vis.classList.add("hide"); fb.textContent=""; clr(q);
     q.append(h("b",{},dz(cur[0])),h("span",{class:"slot"},"?"),h("b",{},dz(cur[1]))); bs.forEach(function(b){ b.disabled=false; }); cnt.textContent=good+" von "+n+" richtig"; }
   var bs=["&lt;","=","&gt;"].map(function(sym,i){ return btn(sym,function(){ var r=cur[0]<cur[1]?0:cur[0]===cur[1]?1:2, ok=i===r; n++; if(ok) good++;
-    bs.forEach(function(b){ b.disabled=true; }); q.querySelector(".slot").innerHTML=["&lt;","=","&gt;"][r]; q.querySelector(".slot").className="slot "+(ok?"ok":"no");
-    var d=Math.max(decs(cur[0]),decs(cur[1]),1); clr(vis); vis.classList.remove("hide");
-    vis.append(h("div",{class:"cmpr"},h("span",{class:"lbl"},"Gleich viele Stellen:"),h("span",{html:al(cur[0],2)}),h("span",{html:["&lt;","=","&gt;"][r]}),h("span",{html:al(cur[1],2)})));
+    cnt.textContent=good+" von "+n+" richtig"; bs.forEach(function(b){ b.disabled=true; }); q.querySelector(".slot").innerHTML=["&lt;","=","&gt;"][r]; q.querySelector(".slot").className="slot "+(ok?"ok":"no");
+    var d=Math.max(decs(cur[0]),decs(cur[1]),2); clr(vis); vis.classList.remove("hide");
+    vis.append(h("div",{class:"cmpr"},h("span",{class:"lbl"},"Gleich viele Stellen:"),h("span",{html:al(cur[0],d)}),h("span",{html:["&lt;","=","&gt;"][r]}),h("span",{html:al(cur[1],d)})));
     vis.append(h("div",{class:"cmpr"},hqSvg(cur[0],"#2B6CB0"),h("span",{html:["&lt;","=","&gt;"][r]}),hqSvg(cur[1],"#C8392B")));
-    fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=(ok?"&#10003; ":"")+"Mit angehängten Nullen sieht man es: "+dz(cur[0],2)+(r===0?" ist kleiner als ":r===1?" ist gleich ":" ist größer als ")+dz(cur[1],2)+".";
+    fb.className="fb "+(ok?"ok":"no"); fb.innerHTML=(ok?"&#10003; ":"")+"Mit angehängten Nullen sieht man es: "+dz(cur[0],d)+(r===0?" ist kleiner als ":r===1?" ist gleich ":" ist größer als ")+dz(cur[1],d)+".";
     if(n%8===0&&good>=7) confetti(30); },"big"); });
   newQ();
   root.append(block("spiel","Größer, kleiner oder gleich?",stage(h("div",{class:"pad"},q),h("div",{class:"wbtns"},bs),vis,h("div",{class:"pad0"},fb),toolbar(cnt,h("span",{class:"sp"}),btn("Nächstes Paar",newQ,"prim")))));
@@ -6375,7 +6373,7 @@ function treppe(o){ var n=o.u.length, W=200, H=86, svg=dzSvg(W,96), g=S("g",{},s
   function draw(){ clr(g); o.u.forEach(function(u,i){ rect(g,6+i*sw,Y(i),sw-.8,H-Y(i),F[i%7],{"fill-opacity":i===k?.95:.4,rx:1.2}); txt(g,X(i),93,u,7.4,i===k?"#1D2B45":"#4B5B73",null,700); });
     mal(n-1,function(i){ var x=6+(i+1)*sw-.4, t="· "+fmt(o.f[i]), w=t.length*2.5+4; rect(g,x-w/2,Y(i+1)-1.6,w,6.8,"#fff",{rx:3.4,stroke:"#1D2B45","stroke-width":.4}); txt(g,x,Y(i+1)+3.5,t,4.8,"#1D2B45",null,700); }); }
   function stand(){ place(gh,X(k)-2,Y(k)+.6,.21,false); clr(gb); var t=zf(v)+" "+o.u[k], bw=Math.max(22,t.length*4.5+6), bx=Math.max(2,Math.min(W-bw-2,X(k)-bw/2)); rect(gb,bx,1.6,bw,11.4,"#fff",{rx:3.4,stroke:"#1D2B45","stroke-width":.6}); txt(gb,bx+bw/2,9.9,t,7.6,"#1D2B45",null,700); b1.disabled=k===0; b2.disabled=k===n-1; }
-  async function geh(d){ if(busy) return; var k2=k+d; if(k2<0||k2>=n) return; var fa=d>0?o.f[k]:o.f[k-1], v2=Zr(d>0?v*fa:v/fa); if(String(zf(v2)).replace(/[^\d]/g,"").length>10){ say.innerHTML="Die Zahl würde zu lang. Spring wieder zurück."; return; }
+  async function geh(d){ if(busy) return; var k2=k+d; if(k2<0||k2>=n) return; var fa=d>0?o.f[k]:o.f[k-1], v2=Zr(d>0?v*fa:v/fa); if(d<0&&Math.abs(v2*fa-v)>1e-12*Math.max(1,v)){ say.innerHTML="<b>"+zf(v)+" "+o.u[k]+" : "+fmt(fa)+"</b> geht sich nicht schön aus. Nach dem Komma ginge es immer weiter.<small>Lass Hopsi in die andere Richtung springen oder nimm eine andere Zahl.</small>"; return; } if(String(zf(v2)).replace(/[^\d]/g,"").length>10){ say.innerHTML="Die Zahl würde zu lang. Spring wieder zurück."; return; }
     busy=true; clr(gb); var x0=X(k)-2, y0=Y(k)+.6, x1=X(k2)-2, y1=Y(k2)+.6; await animP(520,function(u){ place(gh,x0+(x1-x0)*u,y0+(y1-y0)*u-56*u*(1-u)*.42,.21,d<0); });
     var a=zf(v)+" "+o.u[k]; v=v2; k=k2; draw(); stand(); busy=false;
     say.innerHTML="<b>"+a+" = "+zf(v)+" "+o.u[k]+"</b><small>"+(d>0?"Kleinere Einheit, also braucht man <b>mehr</b> davon: · "+fmt(fa):"Größere Einheit, also braucht man <b>weniger</b> davon: : "+fmt(fa))+"."+(o.bez&&o.bez[k]?" "+o.bez[k]:"")+"</small>"; }
@@ -6437,7 +6435,7 @@ pg("D",{id:"d1", part:16, short:"Was ist ein Bruch?", title:"Was ist ein Bruch?"
   root.append(block("probier","Die Bruch-Küche",stage(toolbar(seg([{label:"Pizza",v:0},{label:"Schokolade",v:1}],function(v){ form=v; draw(); }),R,h("span",{class:"sp"}),btn("Gib mir einen Auftrag",function(){ var m=pick([3,4,5,6,8,10]); ziel=[rnd(1,m-1),m]; if(n===m&&z()===ziel[0]) a=an(n,0); draw(); },"prim")),wrap(svg),say)));
   root.append(merk("Bruch","Der <b style='color:#2F7FC9'>Nenner</b> sagt, in wie viele <b>gleich große</b> Teile man das Ganze teilt.<br>Der <b style='color:#BE6A24'>Zähler</b> sagt, wie viele Teile man nimmt.","Der Bruchstrich bedeutet „geteilt durch“: "+br(3,4)+" = 3 : 4."));
   function ungl(){ var s=svgEl(60,40), q=S("g",{},s); rect(q,2,4,56,32,"#fff",{stroke:"#3A4150"}); rect(q,2,4,12,32,"#7C5DC8",{stroke:"#3A4150"}); line(q,30,4,30,36,"#3A4150",1); line(q,44,4,44,36,"#3A4150",1); s.style.width="190px"; return s; }
-  root.append(block("knobel","Welcher Teil ist gefärbt?",bTrainer(function(i){ var m=i%6<2?rnd(3,6):rnd(4,12), y=rnd(1,m-1); return {q:"Welcher Bruchteil ist gefärbt?",bild:bSvg(y,m,pick(["#7C5DC8","#E48A3A","#1F8A5B"]),170),a:[0,y,m],probe:"Das sind "+brW(y,m)+".",f:function(p,q){ return p===m-y&&q===m?"Das ist der weiße Teil. Zähl die gefärbten Stücke.":q===m-y?"Im Nenner stehen <b>alle</b> Teile, auch die gefärbten.":p===m&&q===y?"Zähler und Nenner sind vertauscht.":""; },hint:"Unten: alle Teile. Oben: die gefärbten."}; }),
+  root.append(block("knobel","Welcher Teil ist gefärbt?",bTrainer(function(i){ var m=i%6<2?rnd(3,6):rnd(4,12), y=rnd(1,m-1); return {q:"Welcher Bruchteil ist gefärbt?",bild:bSvg(y,m,pick(["#7C5DC8","#E48A3A","#1F8A5B"]),170),a:[0,y,m],probe:(y===1?"Das ist ":"Das sind ")+brW(y,m)+".",f:function(p,q){ return p===m-y&&q===m?"Das ist der weiße Teil. Zähl die gefärbten Stücke.":q===m-y?"Im Nenner stehen <b>alle</b> Teile, auch die gefärbten.":p===m&&q===y?"Zähler und Nenner sind vertauscht.":""; },hint:"Unten: alle Teile. Oben: die gefärbten."}; }),
    panel("Schnapp sagt: „Das ist ein Viertel.“",h("div",{style:"display:flex;gap:20px;flex-wrap:wrap;align-items:center"},ungl(),h("div",{style:"flex:1;min-width:240px"},mcq("Hat Schnapp recht?",["Nein, die Teile sind nicht gleich groß.",["Ja, es ist einer von vier Teilen.","Zähl nicht nur, schau auf die Größe der Teile."]],0,"Bei einem Bruch müssen alle Teile <b>gleich groß</b> sein."))))));
   root.append(tafel("Eine Torte hat 8 gleich große Stücke. 3 sind schon weg. Welcher Bruchteil ist noch da?",br(5,8)+"<small>8 − 3 = 5 Stücke von 8</small>"));
  }});
@@ -6459,9 +6457,9 @@ pg("D",{id:"d3", part:16, short:"Mehr als ein Ganzes", title:"Mehr als ein Ganze
  lead:"Wenn man genug Stücke hat, werden ganze Pizzen daraus. Leg Stück für Stück dazu und schau, was passiert.",
  build:function(root){ var n=4, z=5, svg=dzSvg(200,76), g=S("g",{},svg), say=sayBox("");
   function draw(){ clr(g); var gz=Math.max(1,Math.ceil(z/n)), r=gz<3?26:gz<4?25:20, a=200/(gz+.2); mal(gz,function(k){ torte(g,a*.6+k*a*(gz>1?.96:1)+(gz===1?16:0),33,r,n,an(n,Math.max(0,Math.min(n,z-k*n)))); });
-    var G=Math.floor(z/n), R=z%n; txt(g,100,72,z<n?"weniger als 1 Ganzes":R===0?G+" Ganze, nichts bleibt übrig":G+(G===1?" Ganzes und ":" Ganze und ")+R+" "+(R===1&&n===2?"Halbe":brN(n)),6.4,"#4B5B73");
+    var G=Math.floor(z/n), R=z%n; txt(g,100,72,z<n?"weniger als 1 Ganzes":R===0?G+" Ganze, nichts bleibt übrig":G+(G===1?" Ganzes und ":" Ganze und ")+R+" "+(R===1&&n===2?"Halbes":brN(n)),6.4,"#4B5B73");
     say.innerHTML="<b style='font-size:1.25em'>"+br(z,n)+(z<n?"":" = "+gem(G,R,n))+"</b><small>"+(z<n?"<b>Echter Bruch:</b> Der Zähler ist kleiner als der Nenner. So ein Bruch ist kleiner als 1.":z===n?"<b>Unechter Bruch:</b> Zähler und Nenner sind gleich, das ist genau 1.":z+" : "+n+" = "+G+(R?", Rest "+R+". Der Rest bleibt ein Bruch: "+br(R,n)+".":", Rest 0."))+"</small>"; }
-  draw(); root.append(block("probier","Stück für Stück",stage(toolbar(regler("Stücke pro Pizza",2,8,4,function(v){ n=v; z=Math.min(z,4*n); draw(); })),wrap(svg),say,toolbar(btn("+ ein Stück",function(){ if(z<4*n){ z++; draw(); } },"prim"),btn("− ein Stück",function(){ if(z>1){ z--; draw(); } }),h("span",{class:"sp"}),btn("Neu",function(){ n=rnd(2,6); z=rnd(n+1,3*n); draw(); },"small")))));
+  draw(); root.append(block("probier","Stück für Stück",stage(toolbar(regler("Stücke pro Pizza",2,8,4,function(v){ n=v; z=Math.min(z,4*n); draw(); })),wrap(svg),say,toolbar(btn("+ ein Stück",function(){ if(z<4*n){ z++; draw(); } },"prim"),btn("− ein Stück",function(){ if(z>1){ z--; draw(); } }),h("span",{class:"sp"}),btn("Neu",function(){ var z0=z; do { z=rnd(n+1,3*n); } while(z===z0); draw(); },"small")))));
 
   root.append(merk("Gemischte Zahl",br(7,4)+" = 1 "+br(3,4)+" &nbsp; denn 7 : 4 = 1, Rest 3<br>1 "+br(3,4)+" = "+br(7,4)+" &nbsp; denn 1 · 4 + 3 = 7","1 "+br(3,4)+" bedeutet 1 + "+br(3,4)+"."));
   root.append(merk("Drei Arten","<b>Echter Bruch:</b> Zähler kleiner als Nenner, kleiner als 1. &nbsp;"+br(3,4)+"<br><b>Unechter Bruch:</b> Zähler gleich groß wie der Nenner oder größer. &nbsp;"+br(7,4)+" &nbsp;"+br(4,4)+"<br><b>Gemischte Zahl:</b> Ganze und ein Bruch. &nbsp;"+gem(1,3,4)));
@@ -6483,7 +6481,7 @@ pg("D",{id:"d4", part:17, short:"Erweitern und Kürzen", title:"Gleich viel, and
   function draw(t){ clr(g); var z=TS[i][0], n=TS[i][1], X=10, Y=8, W=96, H=64, a=W/n, b=H/k; rect(g,X,Y,W,H,"#fff"); rect(g,X,Y,a*z,H,"#8A5230"); mal(k,function(r){ mal(n,function(c){ rect(g,X+c*a+1,Y+r*b+1,a-2,b-2,c<z?"#A0663E":"#F4EEE6",{rx:1}); }); });
     mal(n+1,function(c){ line(g,X+c*a,Y,X+c*a,Y+H,"#3A2212",.9); }); mal(k+1,function(r){ line(g,X,Y+r*b,X+W*(r===0||r===k?1:t==null?1:t),Y+r*b,r===0||r===k?"#3A2212":"#C8392B",.9); });
     var x=132; txt(g,x,36,String(z),20,"#BE6A24",null,700); line(g,x-11,41,x+11,41,"#1D2B45",1.2); txt(g,x,60,String(n),20,"#2460A0",null,700); if(k>1){ txt(g,154,45,"=",14); txt(g,178,36,String(z*k),20,"#BE6A24",null,700); line(g,165,41,191,41,"#1D2B45",1.2); txt(g,178,60,String(n*k),20,"#2460A0",null,700); txt(g,154,30,"·"+k,8,"#C8392B"); txt(g,154,60,"·"+k,8,"#C8392B"); }
-    say.innerHTML=k===1?br(z,n)+" der Tafel sind braun. Schneide jetzt waagrecht durch.":"<b>"+br(z,n)+" = "+br(z*k,n*k)+"</b><small>Es gibt "+k+"-mal so viele Teile, und "+k+"-mal so viele sind braun. Die braune Fläche ist <b>gleich groß</b> geblieben.</small>"; b2.disabled=k===1; }
+    say.innerHTML=k===1?br(z,n)+" der Tafel "+(z===1?"ist":"sind")+" braun. Schneide jetzt waagrecht durch.":"<b>"+br(z,n)+" = "+br(z*k,n*k)+"</b><small>Es gibt "+k+"-mal so viele Teile, und "+k+"-mal so viele sind braun. Die braune Fläche ist <b>gleich groß</b> geblieben.</small>"; b2.disabled=k===1; }
   async function set(v){ k=v; await animP(400,function(u){ draw(ease(u)); }); draw(); }
   var b1=btn("Feiner schneiden",function(){ if(k<6) set(k+1); },"prim"), b2=btn("Wieder zusammenfassen",function(){ if(k>1) set(k-1); }); draw();
   root.append(block("probier","Die Schokoladentafel",stage(wrap(svg),say,toolbar(b1,b2,h("span",{class:"sp"}),btn("Anderer Bruch",function(){ i=(i+1)%TS.length; k=1; draw(); },"small")))));
@@ -6518,7 +6516,7 @@ pg("D",{id:"d6", part:18, short:"Brüche vergleichen", title:"Welcher Bruch ist 
   root.append(block("schau","Drei Fälle",sg,stage(wrap(svg),say,toolbar(bg,h("span",{class:"sp"}),btn("Andere Brüche",function(){ i=(i+1)%M[m].p.length; neu(); },"small")))));
   root.append(merk("Brüche vergleichen","<b>Gleicher Nenner:</b> Der größere Zähler gewinnt. &nbsp;"+br(3,8)+" &lt; "+br(5,8)+"<br><b>Gleicher Zähler:</b> Der kleinere Nenner gewinnt. &nbsp;"+br(3,4)+" &gt; "+br(3,8)+"<br><b>Sonst:</b> gleichnamig machen, dann vergleichen.","Oft hilft auch der Vergleich mit "+br(1,2)+" oder mit 1."));
   root.append(block("spiel","Größer, kleiner oder gleich?",wTrainer(function(i){ var a,b,c,d,k=i%5; if(k===0){ b=d=rnd(4,11); a=rnd(1,b-1); do c=rnd(1,b-1); while(c===a); } else if(k===1){ a=c=rnd(1,5); b=rnd(a+1,10); do d=rnd(a+1,11); while(d===b); } else if(k===2){ b=rnd(2,5); a=rnd(1,b-1); var t=rnd(2,4); c=a*t; d=b*t; } else if(k===3){ do { b=rnd(3,9); a=rnd(1,b-1); d=rnd(3,9); c=rnd(1,d-1); } while(!((2*a<b&&2*c>d)||(2*a>b&&2*c<d))); } else { do { b=pick([2,3,4]); d=b*pick([2,3]); a=rnd(1,b-1); c=rnd(1,d-1); } while(a*d===c*b); }
-    var r=a*d===c*b?1:a*d<c*b?0:2; return {q:"<span class='vgl'>"+br(a,b)+" <i>?</i> "+br(c,d)+"</span>",o:["&lt; &nbsp;kleiner","= &nbsp;gleich","&gt; &nbsp;größer"],a:r,reihe:1,w:k===0?"Gleicher Nenner: Vergleich die Zähler.":k===1?"Gleicher Zähler: "+brN(Math.min(b,d))+" sind größere Stücke.":k===2?"Erweitere mit "+d/b+": "+br(a,b)+" = "+br(c,d)+".":k===3?"Ein Bruch ist größer als "+br(1,2)+", der andere kleiner.":"Gleichnamig: "+br(a*d/b,d)+" und "+br(c,d)+".",hint:k===1?"Gleich viele Stücke. Aber welche Stücke sind größer?":k===3?"Vergleich beide mit "+br(1,2)+".":"Mach die Brüche gleichnamig."}; })));
+    var r=a*d===c*b?1:a*d<c*b?0:2; return {q:"<span class='vgl'>"+br(a,b)+" <i>?</i> "+br(c,d)+"</span>",o:["&lt; &nbsp;kleiner","= &nbsp;gleich","&gt; &nbsp;größer"],a:r,reihe:1,w:k===0?"Gleicher Nenner: Vergleich die Zähler.":k===1?"Gleicher Zähler: "+brN(Math.min(b,d))+" sind größere Stücke.":k===2?"Erweitere mit "+d/b+": "+br(a,b)+" = "+br(c,d)+".":k===3?"Ein Bruch ist größer als "+br(1,2)+", der andere kleiner.":"Gleichnamig: "+br(a*d/b,d)+" und "+br(c,d)+".",hint:k===1?"Gleich viele Stücke. Aber welche Stücke sind größer?":k===3?"Vergleich beide mit "+br(1,2)+".":k===0?"Der Nenner ist gleich, also sind die Stücke gleich groß. Wo sind mehr davon?":"Mach die Brüche gleichnamig."}; })));
   root.append(tafel("Nenne einen Bruch, der zwischen "+br(1,2)+" und 1 liegt.","Zum Beispiel "+br(3,4)+", "+br(2,3)+", "+br(9,10)+"<small>Der Zähler ist größer als die Hälfte des Nenners, aber kleiner als der Nenner.</small>"));
  }});
 
@@ -6624,7 +6622,7 @@ pg("G",{id:"w", part:28, short:"Wörter für Größen", title:"Wörter für Grö
 pg("G",{id:"g1", part:28, short:"Uhrzeit und Zeitdauer", title:"Wie spät ist es? Wie lange dauert es?",
  lead:"Zieh am großen Zeiger. Der kleine Zeiger wandert mit, genau wie bei einer echten Uhr.",
  build:function(root){ var m=8*60+15, svg=dzSvg(200,84), g=S("g",{},svg), say=sayBox(""), ziel=null, last=null;
-  function wort(m){ var q=m%60, H=Math.floor(m/60)%12||12, N=H%12+1; return q===0?"genau "+H+" Uhr":q===15?"Viertel nach "+H:q===30?"halb "+N:q===45?"drei viertel "+N+" oder Viertel vor "+N:q<30?q+" Minuten nach "+H:(60-q)+" Minuten vor "+N; }
+  function wort(m){ var q=m%60, H=Math.floor(m/60)%12||12, N=H%12+1; return q===0?"genau "+H+" Uhr":q===15?"Viertel nach "+H:q===30?"halb "+N:q===45?"drei viertel "+N+" oder Viertel vor "+N:q<30?q+(q===1?" Minute":" Minuten")+" nach "+H:(60-q)+(q===59?" Minute":" Minuten")+" vor "+N; }
   function draw(){ clr(g); uhr(g,52,43,31,m,{min:1}); rect(g,112,20,72,27,"#1D2B45",{rx:4}); txt(g,148,40,hm(m),18,"#8CF0B4"); txt(g,148,58,m<720?"vormittags":"nachmittags",5.6,"#4B5B73");
     if(ziel!=null&&m%720===ziel%720){ say.innerHTML="<b>Richtig!</b> Es ist "+wort(m)+"."; ziel=null; confetti(20); } else if(ziel!=null) say.innerHTML="Stell die Uhr auf <b>"+hm(ziel)+"</b>."; else say.innerHTML="Es ist <b>"+hm(m)+" Uhr</b>: "+wort(m)+".<small>Der kleine rote Zeiger zeigt die Stunden, der große die Minuten.</small>"; }
   zieh(svg,function(p){ var a=Math.atan2(p.x-52,43-p.y); if(a<0) a+=2*Math.PI; var q=Math.round(a/(2*Math.PI)*12)*5%60; if(last==null){ last=m%60; } var d=q-last; if(d>30) d-=60; if(d<-30) d+=60; m=((m+d)%1440+1440)%1440; last=q; draw(); },function(p){ var ok=Math.hypot(p.x-52,p.y-43)<44; if(ok) last=null; return ok; });
@@ -6638,7 +6636,7 @@ pg("G",{id:"g1", part:28, short:"Uhrzeit und Zeitdauer", title:"Wie spät ist es
   var b1=btn("Hopsi springt",async function(){ var L=spr(); if(busy||ph>=L.length-1) return; busy=true; await hopTo(gh,X(L[ph],L),X(L[ph+1],L),43,22,650,.24); ph++; busy=false; dr(); },"prim"); dr();
   root.append(block("schau","Zeitdauer: von Haltepunkt zu Haltepunkt",stage(wrap(sv),say2,toolbar(b1,btn("Von vorn",function(){ if(busy) return; ph=0; dr(); }),h("span",{class:"sp"}),btn("Andere Zeiten",function(){ if(busy) return; t=(t+1)%TS.length; ph=0; dr(); },"small")))));
   root.append(merk("Uhrzeit und Zeitdauer","Die <b>Uhrzeit</b> sagt, <b>wann</b> etwas ist: 8:45 Uhr.<br>Die <b>Zeitdauer</b> sagt, <b>wie lange</b> etwas dauert: 1 h 35 min.","Rechne in Sprüngen: zuerst bis zur vollen Stunde, dann ganze Stunden, dann der Rest."));
-  root.append(block("probier","Wie viele Minuten dauert es?",zTrainer(function(i){ var a=rnd(6,18)*60+rnd(0,11)*5, d=i%6<2?rnd(2,10)*5:i%6<4?rnd(13,30)*5:rnd(65,170), b=a+d; return {q:hm(a)+" bis "+hm(b)+" &nbsp;=&nbsp; ? min",a:d,f:[[(Math.floor(b/60)*100+b%60)-(Math.floor(a/60)*100+a%60),"Vorsicht: Eine Stunde hat 60 Minuten, nicht 100."],[d-60,"Da fehlt eine Stunde, also 60 Minuten."],[d+60,"Das ist um eine Stunde zu viel."]],probe:"Das sind "+dauer(d)+".",hint:a%60?"Bis "+hm(Math.ceil(a/60)*60)+" sind es "+(60-a%60)+" Minuten.":"Zähl zuerst die ganzen Stunden."}; })));
+  root.append(block("probier","Wie viele Minuten dauert es?",zTrainer(function(i){ var a=rnd(6,18)*60+rnd(0,11)*5, d=i%6<2?rnd(2,10)*5:i%6<4?rnd(13,30)*5:rnd(65,170), b=a+d; return {q:hm(a)+" bis "+hm(b)+" &nbsp;=&nbsp; ? min",a:d,f:[[(Math.floor(b/60)*100+b%60)-(Math.floor(a/60)*100+a%60),"Vorsicht: Eine Stunde hat 60 Minuten, nicht 100."],[d-60,"Da fehlt eine Stunde, also 60 Minuten."],[d+60,"Das ist um eine Stunde zu viel."]],probe:"Das sind "+dauer(d)+".",hint:Math.floor(a/60)===Math.floor(b/60)?"Die Stunde bleibt gleich. Schau nur auf die Minuten.":a%60?"Bis "+hm(Math.ceil(a/60)*60)+" sind es "+(60-a%60)+" Minuten.":"Zähl zuerst die ganzen Stunden."}; })));
   root.append(tafel("Die Schularbeit beginnt um 9:55 und dauert 50 Minuten. Wann ist sie aus?","10:45<small>5 Minuten bis 10:00, dann noch 45 Minuten</small>"));
  }});
 
@@ -6661,7 +6659,7 @@ function schein(t){ var s=svgEl(64,40), f={5000:["#C9CFD6","#8E99A6"],10000:["#F
 function geldKnopf(t,on){ var b=h("button",{class:"rk-coin"+(t>=5000?" sch":""),type:"button","aria-label":t>=1000?t/1000+" Euro":t/10+" Cent"},t>=5000?schein(t):muenzSvg(t,56)); b.onclick=on; return b; }
 pg("G",{id:"g3", part:29, short:"Geld: Euro und Cent", title:"Euro und Cent",
  lead:"1 Euro hat 100 Cent. Darum hat ein Geldbetrag immer zwei Stellen nach dem Komma. Bezahl passend.",
- build:function(root){ var TS=[["ein Kinoticket",9500],["ein Fußball",24990],["ein Eis",3200],["ein Buch",17450],["ein T-Shirt",12050],["eine Jause",4080]], i=0, L=[], say=sayBox(""), tisch=h("div",{class:"gtisch"}), kasse=h("div",{class:"rk-coins gk"});
+ build:function(root){ var TS=[["ein Kinoticket",9500],["einen Fußball",24990],["ein Eis",3200],["ein Buch",17450],["ein T-Shirt",12050],["eine Jause",4080]], i=0, L=[], say=sayBox(""), tisch=h("div",{class:"gtisch"}), kasse=h("div",{class:"rk-coins gk"});
   GELD.forEach(function(x){ kasse.append(geldKnopf(x[0],function(){ leg(x[0]); })); });
   function s(){ return sum(L); }
   function leg(t){ var z=TS[i][1]; if(s()===z) return; if(s()+t>z){ say.innerHTML="Das ist zu viel. Es fehlen nur noch <b>"+eur(z-s())+"</b>."; return; } L.push(t); draw(); }
@@ -6818,7 +6816,7 @@ pg("H",{id:"s1", part:32, short:"Umfrage und Strichliste", title:"Macht eine Umf
   root.append(block("probier","Eure Umfrage",stage(h("div",{class:"rk-two stz"},tab,h("div",{},wrap(svg),h("div",{class:"pad",style:"text-align:center"},seg([{label:"Säulen",v:0},{label:"Balken",v:1},{label:"Piktogramm",v:2},{label:"Streifen",v:3}],function(v){ art=v; dr(); })))),say,toolbar(btn("Alles auf 0",function(){ V=V.map(function(){ return 0; }); dr(); }),h("span",{class:"lbl"},"dann in der Klasse abstimmen")))));
   root.append(merk("Daten erfassen","<b>Strichliste:</b> für jede Antwort ein Strich, jeder fünfte Strich quer.<br><b>Absolute Häufigkeit:</b> wie oft etwas vorkommt.<br><b>Diagramm:</b> zeigt die Häufigkeiten als Bild."));
   root.append(block("probier","Striche zählen",zTrainer(function(i){ var n=rnd(i%6<3?6:14,i%6<3?16:34), d=striche(n); return {q:"<span class='stq'>"+d.outerHTML+"</span>",a:n,f:[[Math.floor(n/5)*4+n%5,"Der schräge Strich zählt auch mit: Ein Bündel sind 5."]],probe:Math.floor(n/5)+" · 5 + "+n%5+".",hint:"Zähl die Bündel. Jedes Bündel ist 5."}; })));
-  root.append(tafel("Wie viele Kinder in unserer Klasse haben ein Haustier? Schätze zuerst, dann zählen wir.","Abstimmen mit der Strichliste oben"));
+  root.append(tafel("Wie viele Kinder in unserer Klasse haben ein Haustier? Schätze zuerst, dann zählen wir.","Abstimmen mit der Strichliste bei „Eure Umfrage“"));
  }});
 
 pg("H",{id:"s2", part:32, short:"Diagramme lesen", title:"Diagramme lesen und zeichnen",
@@ -6932,7 +6930,7 @@ function kugel(g,x,y,r){ kreis(g,x,y,r,"#2F7FC9"); kreis(g,x-r*.3,y-r*.35,r*.3,"
 pg("I",{id:"w", part:35, short:"Wörter für Variablen", title:"Wörter für Variablen", lead:WLEAD,
  build:function(root){ woerter(root,[
   {a:"die",w:"Variable",pl:"die Variablen",s:"Die Variable x ist ein Platzhalter für eine Zahl."},
-  {a:"der",w:"Platzhalter",pl:"die Platzhalter",s:"Statt dem Platzhalter setze ich eine Zahl ein."},
+  {a:"der",w:"Platzhalter",pl:"die Platzhalter",s:"Statt des Platzhalters setze ich eine Zahl ein."},
   {a:"der",w:"Term",pl:"die Terme",s:"x plus 5 ist ein Term."},
   {a:"die",w:"Gleichung",pl:"die Gleichungen",pic:sv0("<path d='M20 13h20M20 21h20'/>"),s:"In einer Gleichung steht ein Ist-gleich-Zeichen."},
   {a:"die",w:"Lösung",pl:"die Lösungen",s:"Die Lösung der Gleichung ist x gleich 4."},
@@ -6945,7 +6943,7 @@ pg("I",{id:"v1", part:35, short:"x ist ein Platzhalter", title:"x ist ein Platzh
  lead:"Im Sack ist eine Zahl von Kugeln versteckt. Weil wir sie nicht kennen, nennen wir sie x. Mit x kann man trotzdem rechnen.",
  build:function(root){ var TE=[["2 · x + 3",2,3],["x + 5",1,5],["3 · x",3,0],["3 · x + 1",3,1]], i=0, x=4, offen=false, svg=dzSvg(200,64), g=S("g",{},svg), say=sayBox("");
   function draw(){ R.classList.toggle("hide",!offen); clr(g); var a=TE[i][1], b=TE[i][2], X=12; mal(a,function(k){ if(offen){ rect(g,X,12,32,34,"#F6E7D2",{rx:3,stroke:"#C98B4E","stroke-width":.7,"stroke-dasharray":"2 1.6"}); mal(x,function(j){ kugel(g,X+5.6+(j%4)*7,40-Math.floor(j/4)*7.4,3); }); } else sack(g,X+16,46,1.7); txt(g,X+16,57,offen?String(x):"x",8,"#7E4F1F"); X+=36; if(k<a-1){ txt(g,X-.6,34,"+",8,"#4B5B73"); X+=2; } }); if(b){ txt(g,X+1,34,"+",10,"#4B5B73"); X+=8; mal(b,function(j){ kugel(g,X+3+(j%3)*7.4,40-Math.floor(j/3)*7.6,3.1); }); txt(g,X+9,57,String(b),8,"#2460A0"); }
-    var w=a*x+b; say.innerHTML="<b>"+TE[i][0]+"</b>"+(offen?" = "+TE[i][0].replace("x","<span style='color:var(--hop-d)'>"+x+"</span>")+" = <b>"+w+"</b><small>Wir haben für x die Zahl "+x+" eingesetzt.</small>":"<small>"+(a===1?"Ein Sack":a+" gleiche Säcke")+(b?" und "+b+" Kugeln":"")+". So einen Ausdruck nennt man <b>Term</b>. In jedem Sack sind gleich viele Kugeln.</small>"); }
+    var w=a*x+b; say.innerHTML="<b>"+TE[i][0]+"</b>"+(offen?" = "+TE[i][0].replace("x","<span style='color:var(--hop-d)'>"+x+"</span>")+" = <b>"+w+"</b><small>Wir haben für x die Zahl "+x+" eingesetzt.</small>":"<small>"+(a===1?"Ein Sack":a+" gleiche Säcke")+(b?" und "+b+(b===1?" Kugel":" Kugeln"):"")+". So einen Ausdruck nennt man <b>Term</b>. In jedem Sack sind gleich viele Kugeln.</small>"); }
   var R=regler("x =",0,12,4,function(v){ x=v; offen=true; bo.innerHTML="Säcke zumachen"; draw(); }), bo=btn("Säcke aufmachen",function(){ offen=!offen; bo.innerHTML=offen?"Säcke zumachen":"Säcke aufmachen"; draw(); },"prim"); draw();
   root.append(block("probier","Der Kugelsack",stage(toolbar(seg(TE.map(function(t,k){ return {label:t[0],v:k}; }),function(v){ i=v; draw(); })),wrap(svg),say,toolbar(bo,R))));
   root.append(merk("Variable und Term","Eine <b>Variable</b> ist ein Platzhalter für eine Zahl. Meist schreibt man x, y oder a.<br>Ein <b>Term</b> ist ein Rechenausdruck: &nbsp;2 · x + 3","Kommt x zweimal vor, steht beide Male dieselbe Zahl."));
@@ -6964,7 +6962,7 @@ pg("I",{id:"v2", part:35, short:"Gleichungen auf der Waage", title:"Gleichungen 
   async function schwenk(){ var d=Math.max(-1,Math.min(1,(a*x()+b-c)/3)), k0=kip; await animP(500,function(u){ kip=k0+(d-k0)*(1-Math.pow(1-u,3))+Math.sin(u*9)*(1-u)*.1; draw(); }); kip=d; draw(); }
   function gl(){ return a*x()+b===c; }
   function zeile(s){ log.append(h("div",{html:s})); log.scrollTop=9999; }
-  function stand(){ say.innerHTML=!gl()?"<b>Die Waage kippt!</b> Links und rechts muss dasselbe passieren. Mach es auf der anderen Seite auch.":a===1&&b===0?"<b>x = "+c+"</b> Ein Sack ist gleich schwer wie "+c+" Kugeln.<small>Probe: "+t(TS[i][0],TS[i][1],TS[i][2]).replace("x","<b>"+c+"</b>")+" &#10003;</small>":b>0?"Nimm die einzelnen Kugeln weg, bis links nur mehr Säcke stehen.":"Links stehen "+a+" gleiche Säcke. Teile beide Seiten in "+a+" gleiche Teile."; bT.innerHTML="beide Seiten : "+TS[i][0]; bT.classList.toggle("hide",TS[i][0]===1); if(gl()&&a===1&&b===0) confetti(20); }
+  function stand(){ say.innerHTML=!gl()?"<b>Die Waage kippt!</b> "+(a*x()+b<c?"Rechts":"Links")+" liegt zu viel. Links und rechts muss dasselbe passieren.<small>Tipp auf <b>nur "+(a*x()+b<c?"rechts":"links")+" − 1</b>, bis die Waage wieder gerade steht.</small>":a===1&&b===0?"<b>x = "+c+"</b> Ein Sack ist gleich schwer wie "+c+" Kugeln.<small>Probe: "+t(TS[i][0],TS[i][1],TS[i][2]).replace("x","<b>"+c+"</b>")+" &#10003;</small>":b>0?"Nimm die einzelnen Kugeln weg, bis links nur mehr Säcke stehen.":"Links stehen "+a+" gleiche Säcke. Teile beide Seiten in "+a+" gleiche Teile."; bT.innerHTML="beide Seiten : "+TS[i][0]; bT.classList.toggle("hide",TS[i][0]===1); if(gl()&&a===1&&b===0) confetti(20); }
   async function weg(l,r){ if(busy) return; if(l&&!b){ say.innerHTML="Links liegen keine einzelnen Kugeln mehr."; return; } if(r&&!c) return; busy=true; if(l) b--; if(r) c--; await schwenk(); if(gl()){ if(l&&r&&log.lastChild&&log.lastChild._m){ log.removeChild(log.lastChild); } else mw=0; if(l&&r) mw++; zeile("<b>"+t(a,b,c)+"</b>"+(l&&r?"<i>| − "+mw+"</i>":"")); log.lastChild._m=l&&r; } stand(); busy=false; } var mw=0;
   async function teilen(){ if(busy) return; if(!gl()){ stand(); return; } if(b){ say.innerHTML="Nimm zuerst die einzelnen Kugeln weg. Dann stehen links nur noch Säcke."; return; } if(a===1) return; busy=true; c=c/a; a=1; await schwenk(); zeile("<b>"+t(a,b,c)+"</b><i>| : "+TS[i][0]+"</i>"); stand(); busy=false; }
   var bT=btn("",teilen,"prim"); function load(){ a=TS[i][0]; b=TS[i][1]; c=TS[i][2]; kip=0; mw=0; clr(log); zeile("<b>"+t(a,b,c)+"</b>"); draw(); stand(); } load();
@@ -7099,7 +7097,7 @@ pg("J",{id:"j2", part:37, short:"Rechteck konstruieren", title:"Ein Rechteck kon
   root.append(block("schau","Schritt für Schritt",F));
   root.append(h("div",{class:"tips"},[["Spitzer Bleistift","Eine dicke Mine macht einen halben Millimeter Fehler."],["Bei 0 beginnen","Die Null liegt beim Geodreieck in der Mitte der langen Kante."],["Hilfslinien dünn","Normale zuerst dünn und länger zeichnen, erst am Schluss nachziehen."]].map(function(t,i){ return h("div",{class:"tip"},h("b",{class:"h"},h("span",{class:"c"},String(i+1)),t[0]),h("div",{},t[1])); })));
   root.append(h("p",{class:"xref",html:"Wie das Geodreieck richtig liegt, übst du in Kapitel C bei <a href='#geo-n2'>Normale konstruieren</a>."}));
-  root.append(block("knobel","Bring die Schritte in Ordnung",wTrainer(function(i){ var L=["Skizze machen und beschriften","Seite AB zeichnen","in A die Normale zeichnen","b auf der Normalen abmessen","in B die Normale zeichnen und b abmessen","D und C verbinden"], k=i%5; return {q:"Was kommt nach „"+L[k]+"“?",o:[L[k+1]].concat(shuffle(L.filter(function(x,j){ return j!==k&&j!==k+1; })).slice(0,2).map(function(x){ return [x,"Schau dir die Bildfolge oben noch einmal an."]; })),a:0,w:"Schritt "+(k+2)+"."}; })));
+  root.append(block("knobel","Bring die Schritte in Ordnung",wTrainer(function(i){ var L=["Skizze machen und beschriften","Seite AB zeichnen","in A die Normale zeichnen","b auf der Normalen abmessen","in B die Normale zeichnen und b abmessen","D und C verbinden"], k=i%5; return {q:"Was kommt nach „"+L[k]+"“?",o:[L[k+1]].concat(shuffle(L.filter(function(x,j){ return j!==k&&j!==k+1; })).slice(0,2).map(function(x){ return [x,"Schau dir die Bildfolge „Schritt für Schritt“ noch einmal an."]; })),a:0,w:"Schritt "+(k+2)+"."}; })));
   root.append(tafel("Konstruiere im Heft ein Quadrat mit a = 4,5 cm. Miss die Diagonalen. Wie lang sind sie ungefähr?","Beide ungefähr 6,4 cm",{time:60}));
  }});
 
@@ -7268,14 +7266,14 @@ pg("K",{id:"w", part:41, short:"Wörter für Körper", title:"Wörter für Körp
 pg("K",{id:"k1", part:41, short:"Welche Körper gibt es?", title:"Welche Körper gibt es?",
  lead:"Nimm einen Körper in die Hand: Zieh mit dem Finger, dann dreht er sich. Zähl Ecken, Kanten und Flächen.",
  build:function(root){ var k=0, a=.55, b=.42, ec=false, svg=dzSvg(200,82), g=S("g",{},svg), say=sayBox(""), p0;
-  function draw(){ clr(g); S("ellipse",{cx:70,cy:74,rx:34,ry:4,fill:"#1D2B45","fill-opacity":.12},g); koerper(g,KOERP[k],a,b,70,40,1.05,{ecken:ec}); var K=KOERP[k]; txt(g,134,20,K.n,11,"#1D2B45","start",700); [["Flächen",K.f],[K.n==="Kegel"?"Spitze":"Ecken",K.e],["Kanten",K.k]].forEach(function(x,i){ txt(g,134,36+i*13,String(x[1]),10,"#C8392B","start",700); txt(g,150,36+i*13,x[0],7,"#4B5B73","start"); }); }
+  function draw(){ clr(g); S("ellipse",{cx:70,cy:74,rx:34,ry:4,fill:"#1D2B45","fill-opacity":.12},g); koerper(g,KOERP[k],a,b,70,40,1.05,{ecken:ec}); var K=KOERP[k]; txt(g,134,20,K.n,11,"#1D2B45","start",700); [[K.f===1?"Fläche":"Flächen",K.f],[K.n==="Kegel"?"Spitze":"Ecken",K.e],[K.k===1?"Kante":"Kanten",K.k]].forEach(function(x,i){ txt(g,134,36+i*13,String(x[1]),10,"#C8392B","start",700); txt(g,150,36+i*13,x[0],7,"#4B5B73","start"); }); }
   function text(){ say.innerHTML="<b>"+KOERP[k].n+"</b><small>"+KOERP[k].s+"</small>"; }
   svg.addEventListener("pointerdown",function(e){ p0=svgPt(svg,e); },true); zieh(svg,function(p){ a+=(p.x-p0.x)*.025; b=Math.max(-1.2,Math.min(1.2,b+(p.y-p0.y)*.025)); p0=p; draw(); }); draw(); text();
   var sg=seg(KOERP.map(function(x,i){ return {label:x.n,v:i}; }),function(v){ k=v; draw(); text(); }), be=btn("Ecken zeigen",function(){ ec=!ec; be.innerHTML=ec?"Ecken verstecken":"Ecken zeigen"; draw(); });
   root.append(block("probier","Dreh den Körper",sg,stage(wrap(svg),say,toolbar(be,btn("Gerade hinstellen",function(){ a=.55; b=.42; draw(); }),h("span",{class:"lbl"},"Unsichtbare Kanten sind strichliert.")))));
   root.append(merk("Würfel und Quader","<b>Quader:</b> 6 Flächen (Rechtecke), 12 Kanten, 8 Ecken. Gegenüberliegende Flächen sind gleich groß und parallel.<br><b>Würfel:</b> ein Quader, bei dem alle Kanten gleich lang sind."));
   root.append(block("spiel","Welcher Körper ist das?",sortBins([["Ziegel",0,"Ein Quader."],["Schuhschachtel",0,"Ein Quader."],["Konservendose",1,"Ein Zylinder."],["Baumstamm",1,"Ungefähr ein Zylinder."],["Fußball",2,"Eine Kugel."],["Murmel",2,"Eine Kugel."],["Eistüte",3,"Ein Kegel."],["Verkehrshütchen",3,"Ein Kegel."]],[["Quader",""],["Zylinder",""],["Kugel",""],["Kegel",""]])));
-  root.append(block("probier","Ecken, Kanten, Flächen",wTrainer(function(i){ var A=shuffle([0,1,2,3,4,5,6]), k=A[0], K=KOERP[k], F=[K.f+" Flächen, "+K.k+" Kanten, "+K.e+" "+(k===5?"Spitze":"Ecken")]; if(i%2) return {q:"Welcher Körper hat "+F[0]+"?",o:[mini3(k),mini3(A[1]===1&&k===0||A[1]===0&&k===1?A[3]:A[1]),mini3(A[2]===1&&k===0||A[2]===0&&k===1?A[4]:A[2])],a:0,w:"Das ist "+(k===3||k===6?"eine ":k===2?"ein ":"ein ")+K.n+".",hint:"Zähl auch die verdeckten Teile mit."}; var fl=[5,6,3,2,1].filter(function(x){ return x!==K.f; }); return {q:"Wie viele Flächen hat dieser Körper?",bild:mini3(k,170),reihe:1,o:[String(Math.min(K.f,fl[0],fl[1])),String([K.f,fl[0],fl[1]].sort(function(x,y){ return x-y; })[1]),String(Math.max(K.f,fl[0],fl[1]))],a:[K.f,fl[0],fl[1]].sort(function(x,y){ return x-y; }).indexOf(K.f),w:K.s,hint:"Vergiss Boden und Rückseite nicht."}; })));
+  root.append(block("probier","Ecken, Kanten, Flächen",wTrainer(function(i){ var A=shuffle([0,1,2,3,4,5,6]), k=A[0], K=KOERP[k], F=[K.f+(K.f===1?" Fläche, ":" Flächen, ")+K.k+(K.k===1?" Kante, ":" Kanten, ")+K.e+" "+(k===5?"Spitze":"Ecken")]; if(i%2) return {q:"Welcher Körper hat "+F[0]+"?",o:[mini3(k),mini3(A[1]===1&&k===0||A[1]===0&&k===1?A[3]:A[1]),mini3(A[2]===1&&k===0||A[2]===0&&k===1?A[4]:A[2])],a:0,w:"Das ist "+(k===3||k===6?"eine ":k===2?"ein ":"ein ")+K.n+".",hint:"Zähl auch die verdeckten Teile mit."}; var fl=[5,6,3,2,1].filter(function(x){ return x!==K.f; }); return {q:"Wie viele Flächen hat dieser Körper?",bild:mini3(k,170),reihe:1,o:[String(Math.min(K.f,fl[0],fl[1])),String([K.f,fl[0],fl[1]].sort(function(x,y){ return x-y; })[1]),String(Math.max(K.f,fl[0],fl[1]))],a:[K.f,fl[0],fl[1]].sort(function(x,y){ return x-y; }).indexOf(K.f),w:K.s,hint:"Vergiss Boden und Rückseite nicht."}; })));
   root.append(tafel("Ein Körper hat 12 gleich lange Kanten zu je 5 cm. Man baut ihn aus Draht. Wie viel Draht braucht man?","60 cm<small>Es ist ein Würfel: 12 · 5</small>"));
  }});
 
@@ -8525,11 +8523,11 @@ page({id:"s2", part:11, short:"Messen: Wo ist die Null?", title:"Strecken messen
   var sh=Sheet({w:200,h:110}), task=null, gT=S("g",{},sh.given), lp=lupe(sh,7), score=0;
   var cb=critBar(["Null liegt auf einem Endpunkt","Kante liegt auf der Strecke"]);
   var inp=inputMm("?"), fb=h("div",{class:"fb"}), stars=h("span",{class:"stars",html:starsHtml(0)});
-  function newTask(){ var len=rnd(25,70), ang=rnd(-32,32), c={x:rnd(88,112),y:rnd(36,52)}, d=dirOf(ang);
+  function newTask(){ var len=rnd(25,70), ang=rnd(-32,32), c={x:rnd(88,112),y:rnd(74,80)}, d=dirOf(ang);
     task={len:len,A:vsub(c,vmul(d,len/2)),B:vadd(c,vmul(d,len/2)),d:d}; clr(gT); var n={x:-d.y,y:d.x};
     gLine(gT,task.A,task.B,{col:GEO_BLUE,w:.5}); gBar(gT,task.A,d,{col:GEO_BLUE,w:.5}); gBar(gT,task.B,d,{col:GEO_BLUE,w:.5});
     gLabel(gT,vadd(task.A,vmul(n,-5)),"A",{col:GEO_BLUE}); gLabel(gT,vadd(task.B,vmul(n,-5)),"B",{col:GEO_BLUE});
-    inp.value=""; inp.className="in"; fb.textContent=""; geo.set({x:100,y:160,a:0}); }
+    inp.value=""; inp.className="in"; fb.textContent=""; geo.set({x:100,y:172,a:0}); }
   function snapM(gg){ if(!task) return null; var z=gg.zero(), P0=vdist(z,task.A)<=vdist(z,task.B)?task.A:task.B, Q=P0===task.A?task.B:task.A;
     if(vdist(z,P0)>4) return null; var dd=mkLine(P0,Q).d; if(lineAngle(gg.edge().d,dd)>6) return null;
     var a1=normA(dirDeg(dd),gg.st.a), a2=normA(dirDeg(dd)+180,gg.st.a), a=Math.abs(a1-gg.st.a)<Math.abs(a2-gg.st.a)?a1:a2;
@@ -8915,8 +8913,8 @@ page({id:"p2", part:13, short:"Parallele konstruieren", title:"Eine Parallele ko
       if(a<1&&dP<.8){ gLabel(res,vadd(clipLine(E,{x0:box.x+8,y0:box.y+8,x1:box.x+box.w-8,y1:box.y+box.h-8})[1],{x:-3,y:-4}),"f",{it:true}); say.innerHTML="Geschafft: <b>f &#8741; g</b> und P &isin; f. <small>Durch P gibt es genau eine Parallele zu g.</small>"; confetti(25); }
       else say.innerHTML="Fast. Deine Linie "+(a>=1?"ist um "+a.toFixed(1).replace(".",",")+"° schief":"geht "+dP.toFixed(1).replace(".",",")+" mm an P vorbei")+". <small>Tipp auf „Radieren“ und versuch es noch einmal.</small>"; }
     else { if(a<1&&Math.abs(d-T0.d)<.8){ sides[side]=true; var n=Object.keys(sides).length;
-        say.innerHTML=n<2?"Richtig: Die Linie ist parallel zu g und "+cm1(T0.d)+" cm entfernt. <small>Es gibt aber noch eine zweite Lösung! Wo?</small>":"Beide Lösungen gefunden! <b>Alle Punkte im Abstand "+cm1(T0.d)+" cm von g</b> liegen auf diesen zwei Parallelen."; if(n===2) confetti(30);
-        if(n<2){ drawn=false; bDraw.disabled=false; if(mode==="screen") geo.set({x:100,y:190,a:0}); } }
+        if(n<2){ drawn=false; bDraw.disabled=false; if(mode==="screen") geo.set({x:100,y:190,a:0}); }
+        say.innerHTML=n<2?"Richtig: Die Linie ist parallel zu g und "+cm1(T0.d)+" cm entfernt. <small>Es gibt aber noch eine zweite Lösung! Wo?</small>":"Beide Lösungen gefunden! <b>Alle Punkte im Abstand "+cm1(T0.d)+" cm von g</b> liegen auf diesen zwei Parallelen."; if(n===2) confetti(30); }
       else say.innerHTML="Noch nicht. Deine Linie "+(a>=1?"ist nicht parallel ("+a.toFixed(1).replace(".",",")+"° schief).":"ist "+mm(d)+" mm von g entfernt, verlangt sind "+mm(T0.d)+" mm.")+" <small>Tipp auf „Radieren“.</small>"; } }
   var pad=penPad(sh,{onStroke:function(pts,el){ var f=fitLine(pts); if(f.dev>1.4){ el.setAttribute("stroke",GEO_RED); say.innerHTML="Die Linie ist nicht ganz gerade. Zieh den Stift an der Kante entlang."; return; } evaluate({p:f.p,d:f.d}); }});
   function txtReal(){ say.innerHTML="Leg dein <b>echtes Geodreieck</b> aufs iPad: eine Hilfslinie auf g, die Kante "+(kind==="P"?"durch P":"im Abstand "+cm1(T0.d)+" cm")+". Dann zieh mit dem Stift die Parallele."; }
@@ -9024,12 +9022,12 @@ page({id:"k1", part:14, short:"Winkel und Winkelarten", title:"Was ist ein Winke
     val.innerHTML="α = "+al+"°"+(showB&&al<360?" &nbsp; <span style='color:#7C5DC8'>β = "+(360-al)+"°</span>":"");
     say.innerHTML="<b style='color:"+A.col+"'>"+A.n.charAt(0).toUpperCase()+A.n.slice(1)+"</b>: "+A.t+"."+(showB&&al<360?"<small>α und β ergeben zusammen den vollen Winkel: "+al+"° + "+(360-al)+"° = 360°.</small>":"<small>Zieh am Kreis am Ende des roten Schenkels. Der Winkel springt in 5°-Schritten.</small>"); }
   var last=al;
-  dragHandle(sh,sh.marks,function(){ return pol(Sp,44,al>=360?0:al); },function(p){ var t=n360(mdeg(vsub(p,Sp))), d=normA(t-n360(last),0), na=Math.max(5,Math.min(360,last+d)); last=na; var r=Math.round(na/5)*5; if(r!==al){ al=r; draw(); } },{r:5.5,end:function(){ last=al; }});
+  var hd=dragHandle(sh,sh.marks,function(){ return pol(Sp,44,al>=360?0:al); },function(p){ var t=n360(mdeg(vsub(p,Sp))), d=normA(t-n360(last),0), na=Math.max(5,Math.min(360,last+d)); last=na; var r=Math.round(na/5)*5; if(r!==al){ al=r; draw(); } },{r:5.5,end:function(){ last=al; }});
   draw();
   var bB=btn("Den anderen Winkel zeigen",function(){ showB=!showB; bB.innerHTML=showB?"Nur α zeigen":"Den anderen Winkel zeigen"; draw(); },"small");
   var bP=btn("Teile benennen",function(){ parts=!parts; draw(); },"small");
   root.append(block("probier","Die Winkelscheibe",stage(sh.wrap,toolbar(val),say,toolbar(bP,bB,h("span",{class:"sp"}),
-    seg([{label:"30°",v:30},{label:"90°",v:90},{label:"135°",v:135},{label:"180°",v:180},{label:"250°",v:250},{label:"360°",v:360}],function(v){ al=v; last=v; draw(); },-1)))));
+    seg([{label:"30°",v:30},{label:"90°",v:90},{label:"135°",v:135},{label:"180°",v:180},{label:"250°",v:250},{label:"360°",v:360}],function(v){ al=v; last=v; draw(); hd.pos(); },-1)))));
   root.append(merk("Winkel","Ein Winkel besteht aus dem <b>Scheitel</b> S und zwei <b>Schenkeln</b>. Der <b>Winkelbogen</b> zeigt, welcher Winkel gemeint ist.",
     "Winkel bekommen griechische Buchstaben: &alpha; Alpha, &beta; Beta, &gamma; Gamma, &delta; Delta, &epsilon; Epsilon."));
   var grid=h("div",{class:"artgrid"}); [[50],[90],[130],[180],[250],[360]].forEach(function(x){ var A=wArt(x[0]); grid.append(h("div",{},artIcon(x[0]),h("b",{style:"color:"+A.col},A.n.charAt(0).toUpperCase()+A.n.slice(1)),h("span",{},A.t))); });
