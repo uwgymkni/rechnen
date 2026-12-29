@@ -3602,7 +3602,8 @@ page({id:"cu", part:3, short:"Der Überschlag", title:"Der Überschlag: ungefäh
     var a=327,b=39,P,E,WR,wType="null",names=["Kim","Ben"],wrongFirst=true, step=0;
     var cA=eqChip("327"), cB=eqChip("39"), cE=eqChip("?","plain"), row=h("div",{class:"eqrow"});
     var Wd=1000,Hd=200, svg=svgEl(Wd,Hd), gL=S("g",{},svg), gP=S("g",{},svg), say=sayBox();
-    var b1=btn("1. Überschlag machen",over,"prim"), b2=btn("2. Vergleichen",cmp,"prim");
+    var b1=btn("1. Überschlag machen",function(){ lauf(over); },"prim"), b2=btn("2. Vergleichen",function(){ lauf(cmp); },"prim"), bN;
+    async function lauf(f){ bN.disabled=true; try{ await f(); } finally{ bN.disabled=false; } }   // sonst mischen sich alte und neue Zahlen
     function setup(){ P=a*b; E=ueRound(a)*ueRound(b); WR=wType==="null"?usForgot(a,b):P*10; step=0;
       clr(row); cA.innerHTML=fmt(a); cB.innerHTML=fmt(b); cA.className="ec"; cB.className="ec"; cE.innerHTML="?"; cE.className="ec plain";
       row.append(cA,eqChip("·","plain"),cB,eqChip("≈","plain"),cE); clr(gL); clr(gP); b2.disabled=true; b1.disabled=false;
@@ -3628,7 +3629,7 @@ page({id:"cu", part:3, short:"Der Überschlag", title:"Der Überschlag: ungefäh
       say.innerHTML="<b>"+rn+"</b> liegt nah am Überschlag (Abstand "+fmt(dr)+"). <b>"+wn+"</b> ist weit weg (Abstand "+fmt(dw)+"): Das kann nicht stimmen!<small>"+(wType==="null"?wn+" hat wahrscheinlich in der zweiten Zeile die Null vergessen. Das Ergebnis ist ungefähr zehnmal zu klein.":wn+" hat eine Null zu viel angehängt. Das Ergebnis ist zehnmal zu groß.")+" Richtig ist "+fmt(a)+" · "+fmt(b)+" = "+fmt(P)+".</small>"; }
     var NP=[["Kim","Ben"],["Lena","Max"],["Mia","Jonas"],["Ella","Paul"]];
     setup();
-    return stage(row,svg,say,toolbar(b1,b2,h("span",{class:"sp"}),btn("Neues Beispiel",function(){ var pr=usPair(); a=pr[0]; b=pr[1]; wType=Math.random()<.65?"null":"zehn"; names=pick(NP); wrongFirst=Math.random()<.5; setup(); },"ghost small"))); })()));
+    return stage(row,svg,say,toolbar(b1,b2,h("span",{class:"sp"}),bN=btn("Neues Beispiel",function(){ var pr=usPair(); a=pr[0]; b=pr[1]; wType=Math.random()<.65?"null":"zehn"; names=pick(NP); wrongFirst=Math.random()<.5; setup(); },"ghost small"))); })()));
   root.append(merk("Überschlagsrechnung","Runde jeden Faktor auf seine höchste Stelle und rechne im Kopf.<br>327 · 39 &nbsp;&rarr;&nbsp; 300 · 40 = 12&#8239;000",
     "Der Überschlag sagt dir, wie groß das Ergebnis <b>ungefähr</b> sein muss. Liegt dein genaues Ergebnis weit davon weg, hast du dich verrechnet."));
   root.append(tafel("Mach einen Überschlag:<br>48 · 21","50 · 20 = 1&#8239;000<small>Genau sind es 1&#8239;008. Ganz knapp daneben.</small>"));
